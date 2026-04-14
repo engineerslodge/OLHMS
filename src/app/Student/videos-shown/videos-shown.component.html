@@ -1,0 +1,79 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-student-nav></app-student-nav>
+    <app-studentbread></app-studentbread>
+    <div class="content">
+		<div class="container">
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-student-sidebar></app-student-sidebar>
+                    </div>
+			<div class="col-lg-9">
+                      <div class="card shadow-lg border-0 rounded-4">
+  <!-- Card Header -->
+  <div class="card-header bg-primary text-white text-center rounded-top-4">
+    <h5 class="mb-0 text-white">⚡ Available Learning Videos</h5>
+    <small class="fst-italic">Select a test to challenge your brain 🧠</small>
+  </div>
+
+  <!-- Card Body -->
+  <div class="card-body">
+    <!-- Instruction -->
+    <div class="alert alert-info d-flex align-items-center" role="alert">
+      <i class="bi bi-info-circle-fill me-2 fs-4 text-primary"></i>
+      <div>
+        Educational resources, including videos and materials, carefully selected for learners of all classes and subjects!
+      </div>
+
+      <input type="text" class="form-control" placeholder="Search"  #searchText (input)="onInputChange2(searchText.value)">
+    </div>
+
+<div class="">
+    <div class="row">
+        <div class="col-md-6" *ngFor="let itm of info " >          
+             <div class="card video-card" data-bs-toggle="modal" data-bs-target="#videoModal" (click)="openVideoModal(itm.VideoUrl)">
+           <img src="assets/img/12.jpg" class="card-img" alt="Video Thumbnail">
+
+            <span class="play-button">
+            <i class="fas fa-play-circle"></i>
+            </span>      
+                  
+           <div class="p-3 bg-light fw-bold fs-16 text-black d-flex align-items-center gap-2">
+                ✨🎬 {{ itm.Title || 'Untitled Video' }} 
+            </div>
+
+        </div>
+      
+        </div>
+    </div>
+</div>
+
+     
+  </div>
+</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Modal -->
+<div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true" (hidden.bs.modal)="closeVideoModal()">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-dark border-0">
+      <div class="modal-body p-0">
+        <div class="ratio ratio-16x9">
+          <iframe [src]="currentVideoUrl" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+        <!-- {{currentVideoUrl}}b/ -->
+      </div>
+    </div>
+  </div>
+</div>

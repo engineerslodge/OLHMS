@@ -1,0 +1,124 @@
+	<!-- Header -->
+	<header class="header-two bg-light">
+				<div class="container">
+					<div class="header-nav ">
+						<div class="navbar-header">
+							<a id="mobile_btn" href="javascript:void(0);">
+								<span class="bar-icon">
+									<span></span>
+									<span></span>
+									<span></span>
+								</span>
+							</a>
+						<div class="navbar-logo">
+								<a class="logo-white header-logo" href="StudentBoard">
+									<img src="assets/img/schlogo2.png" style="width:19%" class="logo" alt="Logo">
+								</a>
+								<a class="logo-dark header-logo" href="StudentBoard">
+									<img src="assets/img/schlogo2.png" style="width:10%" class="logo" alt="Logo">
+								</a>
+							</div>
+						</div>
+						<div class="main-menu-wrapper">								
+							<div class="menu-header">
+								<a href="StudentBoard" class="menu-logo">
+									<img src="assets/img/schlogo2.png" class="assets/img-fluid" style="width:10%" alt="Logo">
+								</a>
+								<a id="menu_close" class="menu-close" href="javascript:void(0);">
+									<i class="fas fa-times"></i>
+								</a>
+							</div>
+							<ul class="main-nav">
+								<li class="has-submenu megamenu">
+									<a href="StudentBoard">Dashboard <i class="isax isax-add"></i></a>								
+								</li>
+								<li class="has-submenu">
+									<a href="#">Academics <i class="isax isax-add"></i></a>
+									<ul class="submenu">
+										<li><a href="StudentTimeTable">Academic Timetable</a></li>
+										<li><a href="StudentAnnoucement">School Announcement</a></li>
+										<li><a href="Invoicing">School Bills</a></li>									
+									</ul>
+								</li>
+								<li class="has-submenu active">
+									<a href="javascript:void(0);">Students <i class="isax isax-add"></i></a>
+									<ul class="submenu">
+										<li><a href="MyProfile">My Profile</a></li>
+										<li><a href="Reportcards">ReportCards</a></li>
+										<li><a href="Invoicing">School Invoice</a></li>
+										<li><a href="Trans">Payment History</a></li>
+										<li><a href="StoreProduct">School Store</a></li>										
+									</ul>
+								</li>								
+								<li class="has-submenu">
+									<a href="#">e-Learning <i class="isax isax-add"></i></a>
+									<ul class="submenu">
+										<li><a href="WorkPlan">WorkSheet</a></li>
+										<li><a href="QuickTest">Quick Practice</a></li>
+										<li><a href="Videos">Learning Videos</a></li>	
+										<li><a href="LearningReport">Grading & Comment</a></li>	
+										<li><a href="CBTExam">CBT Exam</a></li>									
+									
+									</ul>
+								</li>
+							</ul>
+						</div>
+						<div class="header-btn d-flex align-items-center">
+							<div class="icon-btn me-2">
+								<a href="javascript:void(0);" id="dark-mode-toggle" class="theme-toggle activate">
+									<i class="isax isax-sun-15"></i>
+								</a>
+								<a href="javascript:void(0);" id="light-mode-toggle" class="theme-toggle">
+									<i class="isax isax-moon"></i>
+								</a>
+							</div>
+							<div class="icon-btn me-3">
+								<a href="javascript:void(0);" class="position-relative">
+									<i class="isax isax-shopping-cart5"></i>
+									<span class="count-icon bg-success p-1 rounded-pill text-white fs-10 fw-bold"></span>
+								</a>
+							</div>
+							<div class="dropdown profile-dropdown">
+                                <a href="javascript:void(0);" class="d-flex align-items-center" data-bs-toggle="dropdown">
+                                    <span class="avatar">
+										<img src="assets/img/schlogo2.png" alt="Img" class="assets/img-fluid rounded-circle">
+									</span>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-end">
+									<div class="profile-header d-flex align-items-center">
+										<div class="avatar">
+											<img src="assets/img/schlogo2.png" alt="Img" class="assets/img-fluid rounded-circle">
+										</div>
+										<div>
+											<h6>{{name}} </h6>
+											<p><a href="javascript:void(0)" class="__cf_email__" >{{email}}</a></p>
+										</div>
+									</div>
+									<ul class="profile-body">
+										<li>
+											<a class="dropdown-item d-inline-flex align-items-center rounded fw-medium" href="/MyProfile"><i class="isax isax-security-user me-2"></i>My Profile</a>
+										</li>
+										<!-- <li>
+											<a class="dropdown-item d-inline-flex align-items-center rounded fw-medium" href="javascript:void(0)"><i class="isax isax-teacher me-2"></i>Courses</a>
+										</li> -->
+										<!-- <li>
+											<a class="dropdown-item d-inline-flex align-items-center rounded fw-medium2" href="javascript:void(0)"><i class="isax isax-dollar-circle me-2"></i>Earnings</a>
+										</li>
+										
+										<li>
+											<a class="dropdown-item d-inline-flex align-items-center rounded fw-medium" href="javascript:void(0)"><i class="isax isax-messages-3 me-2"></i>Messages<span class="message-count">2</span></a>
+										</li> -->
+										<li>
+											<a class="dropdown-item d-inline-flex align-items-center rounded fw-medium" href="javascript:void(0)"><i class="isax isax-setting-2 me-2"></i>Settings</a>
+										</li>										
+									</ul>
+									<div class="profile-footer">									
+										<a href="javascript:void(0)" (click)="LogOut()" class="btn btn-secondary d-inline-flex align-items-center justify-content-center w-100" (click)="LogOut()"><i class="isax isax-logout me-2"></i>Logout</a>
+									</div>
+                                </div>
+                            </div>
+						</div>
+					</div>
+				</div>
+			</header>
+			<!-- /Header -->

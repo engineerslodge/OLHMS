@@ -1,0 +1,172 @@
+<div class="row">
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-teacher-nav-bar></app-teacher-nav-bar>
+	<app-bread-cumb></app-bread-cumb>
+    <div class="content">
+		<div class="container">
+			<app-hero-section></app-hero-section>
+
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-teacher-side-bar></app-teacher-side-bar>
+                    </div>
+                    <div class="col-lg-9">
+                        <div class="page-title d-flex align-items-center justify-content-between">
+								<h5 class="fw-bold">Academic Timetable & Schedules</h5>
+								<div>
+									<a href="javascript:void(0);" class="btn btn-info d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#add_announcement">
+										<i class="isax isax-add-circle me-1"></i>Add Schedules
+									</a>
+								</div>
+							</div>
+                            <div class="row">
+								<div class="col-md-8">
+									<div class="mb-3">
+										<div class="dropdown">
+                                                <a href="javascript:void(0);" class="dropdown-toggle btn rounded border d-inline-flex align-items-center" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    Status
+                                                </a>
+                                                <ul class="dropdown-menu dropdown-menu-end p-3">
+                                                    <li>
+                                                    <a href="javascript:void(0);" (click)="GetTimeTable()" class="dropdown-item rounded-1">All</a>
+                                                    </li>
+                                                    <li>
+                                                    <a href="javascript:void(0);" (click)="onInputChange('Monday')" class="dropdown-item rounded-1">Monday</a>
+                                                    </li>
+                                                    <li>
+                                                    <a href="javascript:void(0);" (click)="onInputChange('Tuesday')" class="dropdown-item rounded-1">Tuesday</a>
+                                                    </li>
+                                                    <li>
+                                                    <a href="javascript:void(0);" (click)="onInputChange('Wednesday')" class="dropdown-item rounded-1">Wednesday</a>
+                                                    </li>
+                                                    <li>
+                                                    <a href="javascript:void(0);" (click)="onInputChange('Thursday')" class="dropdown-item rounded-1">Thursday</a>
+                                                    </li>
+                                                    <li>
+                                                    <a href="javascript:void(0);" (click)="onInputChange('Friday')" class="dropdown-item rounded-1">Friday</a>
+                                                    </li>
+                                                </ul>
+                                        </div>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div class="input-icon mb-3">
+										<span class="input-icon-addon">
+											<i class="isax isax-search-normal-14"></i>
+										</span>
+										<input type="email" class="form-control form-control-md" placeholder="Search" #searchText (input)="onInputChange2(searchText.value)">
+									</div>
+								</div>
+							</div>
+							<div class="table-responsive custom-table">
+								<table class="table">
+									<thead class="thead-light">
+										<tr>
+											<th>Duration</th>
+											<th>Schedules</th>
+											<th>Status</th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody >
+										<tr class="" *ngFor="let itm of timetable">
+											<td class="text-primary fw-medium">{{this.formatTo12Hour(itm.StartTime)}} - {{this.formatTo12Hour(itm.EndTime)}} </td>
+											<td>
+												<div>
+													<h6 class="mb-1"><a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#view_announcement">{{itm.Day}}: {{itm.Subjects}}</a></h6>
+													<small class="text-black">{{itm.Remarks}}</small>
+												</div>
+											</td>
+											<td>
+												<div class="d-flex align-items-center">
+													<!-- <a href="javascript:void(0);" class="d-inline-flex fs-14 me-1 action-icon"><i class="isax isax-edit-2" data-bs-toggle="modal" data-bs-target="#edit_announcement"></i></a> -->
+													<a href="javascript:void(0);" class="d-inline-flex fs-14 action-icon text-danger" (click)="RemoveTimeTable(itm.Id)"><i class="isax isax-trash"></i> &nbsp;Delete</a>
+												</div>
+											</td>
+										</tr>
+																		
+									</tbody>
+								</table>
+							</div>
+						</div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+
+
+<app-adminfooter></app-adminfooter>
+
+		<!-- Add Announcement -->
+			<div class="modal fade" id="add_announcement">
+				<div class="modal-dialog modal-dialog-centered modal-lg">
+                    <section *ngIf="loader2">
+                        <div class="overlay-spinner">
+                            <div class="spinner"></div>
+                        </div>    
+                    </section>
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="fw-bold">Add Subjects to TimeTable</h5>
+							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+								<i class="isax isax-close-circle5"></i>
+							</button>
+						</div>
+						<div>
+							<div class="modal-body">
+								<div class="row">
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Choose Days of the Week <span class="text-danger"> *</span></label>
+											<select class="select" class="form-control" #daysofweek>
+												<option>Select</option>
+												<option value="Monday">Monday</option>
+                                                <option value="Tuesday">Tuesday</option>
+                                                <option value="Wednesday">Wednesday</option>
+                                                <option value="Thursday">Thursday</option>
+                                                <option value="Friday">Friday</option>
+											</select>
+										</div>
+									</div>
+                                    <div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Choose  Academic Subjects <span class="text-danger"> *</span></label>
+											<select class="select" class="form-control" #course>
+												<option>Select</option>
+												<option value="{{itm.Title}}" *ngFor="let itm of subjects">{{itm.Title}}</option>                              
+											</select>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Period Start Time <span class="text-danger"> *</span></label>
+											<input type="time" class="form-control" placeholder="" #startTime>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Period End Time</label>
+											<input type="time" class="form-control" placeholder="" #endTime>
+										</div>
+									</div>
+									<div class="col-md-8">
+										<div class="mb-0">
+											<label class="form-label">Remarks <span class="text-danger"> *</span></label>
+											<input type="text" class="form-control" #remarks>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="modal-footer">
+								<button class="btn bg-gray-100 rounded-pill me-2" type="button" data-bs-dismiss="modal">Cancel</button>
+								<button class="btn btn-primary rounded-pill" type="submit" (click)="CreateSchedule(daysofweek.value,startTime.value,endTime.value,course.value,remarks.value)"> <i class="fa fa-check-circle"></i> Submit</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- /Add Announcement -->

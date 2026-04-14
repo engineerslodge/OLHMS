@@ -1,0 +1,155 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-teacher-nav-bar></app-teacher-nav-bar>
+	<app-bread-cumb></app-bread-cumb>
+    <div class="content">
+		<div class="container">
+			<app-hero-section></app-hero-section>
+
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-teacher-side-bar></app-teacher-side-bar>
+                    </div>
+					<div class="col-lg-9">
+                        <div class="page-title bg-primary p-3 d-flex align-items-center justify-content-between">
+								<h5 class="fw-bold text-white">Submissions & Grading</h5>
+								<!-- <div>
+									<a href="#" class="btn btn-light text-black" data-bs-toggle="modal" data-bs-target="#add_quiz">Create Assignment</a>
+								</div> -->
+						</div>
+
+                <div class="container">
+                 <div class="col-md-12 mt-3">
+        <div class="card shadow-sm border-0">
+          <!-- Card Header -->
+          <div class="card-header bg-primary text-white text-center fw-bold fs-16">
+            🎉 Submission & Grading
+          </div>
+  			<div class="card-body bg-light">
+            <div class="row g-3">
+				<div class="container mt-2">
+                  <div class="">
+                    	<div class="table-responsive custom-table">
+								<table class="table">
+									<thead class="thead-light">
+										<tr>
+                      <th></th>
+                      <th>Student Name</th>
+											<th>Asignment Title</th>
+											<th>Grading</th>
+											<th>Score</th>										
+											<th>Entry Date</th>
+                                            <th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr *ngFor="let itm of info3; let i=index">
+                      <td>
+                        {{i+1}}
+                      </td>
+                      <td class="text-primary">{{itm.StudentName}}</td>
+											<td class="text-primary">{{itm.AssignmentTitle}}</td>
+											
+											<td>{{itm.Grading}}</td>
+											<td>{{itm.Score}}</td>
+                      <td>{{itm.EntryDate |date}}</td>
+                      <td>
+                        <td>
+                             <button class="btn btn-primary btn-sm" data-bs-toggle="modal" 
+        data-bs-target="#exampleModalCenter" 
+        (click)="look(itm)">
+                                <i class="fa fa-eye"></i> Comments
+                            </button>
+                        </td>
+                    
+											
+										</tr>
+                                </tbody>
+                            </table>
+                    </div>
+                  </div>
+                </div>
+			</div>
+			</div>
+		  </div>
+		  </div>
+                </div>
+<!-- NgFor -->
+</div>
+</div>
+        </div>
+        </div>
+
+
+
+
+<div class="modal fade bg-primary" data-bs-backdrop="static" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <section *ngIf="loader2">
+    <div class="overlay-spinner">
+    <div class="spinner"></div>
+    </div>    
+	</section>
+  	<div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+    <div class="modal-header bg-primary">
+        <h5 class="modal-title text-white" id="exampleModalLongTitle">Assignment Grading</h5>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+		<div class="row g-3">
+			    <!-- Tile -->
+              <div class="col-md-12">
+				
+				<div class="p-3 bg-white rounded action-tile">
+                  <h3 class="fw-bold text-black fs-16">📢 Assignment: {{datas?.AssignmentTitle}}</h3>
+				   <hr> 
+				  <div class="row">
+					<div class="fw-medium text-black">Student Name: {{datas?.StudentName}} </div>
+					<small class="text-black mt-1"> Student ID: {{datas?.StudentID}}</small>
+					<div class="mt-3">
+						<a href="{{datas.FileUpload}}" target="_blank" class="btn btn-info btn-sm">
+						 <i class="fa fa-eye"></i>	Preview Assignment Submitted
+						</a>
+					</div>
+				  </div>        
+              </div>
+		</div>
+
+		 <div class="col-md-12">
+				
+				<div class="p-3 bg-white rounded action-tile">
+                  <h5 class="fw-bold text-black fs-16">Grading Here</h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="">Enter Score</label>
+                            <input type="number" class="form-control" #score>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="">Enter Comments</label>
+                            <input type="text" class="form-control" name="" id="" #grade>
+                        </div>                     
+                    </div>
+
+				   <button class="btn btn-md btn-dark mt-4" (click)="Upload(score.value,grade.value)">
+					Upload Submission
+				   </button>
+              </div>
+		</div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>     
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+</div>

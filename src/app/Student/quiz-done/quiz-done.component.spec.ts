@@ -1,0 +1,21 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { QuizDoneComponent } from './quiz-done.component';
+
+describe('QuizDoneComponent', () => {
+  let component: QuizDoneComponent;
+  let fixture: ComponentFixture<QuizDoneComponent>;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      declarations: [QuizDoneComponent]
+    });
+    fixture = TestBed.createComponent(QuizDoneComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

@@ -1,0 +1,157 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-student-nav></app-student-nav>
+    <app-studentbread></app-studentbread>
+    <div class="content">
+		<div class="container">
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-student-sidebar></app-student-sidebar>
+                    </div>
+					<div class="col-lg-9 container">
+
+<!-- Header / Welcome Bar -->
+ 
+
+  <div class="card">
+     <div class="container mb-4">
+    <div class="d-flex flex-column mb-2 flex-md-row justify-content-between align-items-center bg-primary p-3" style="border-radius: 12px;">
+      <div class="d-flex align-items-center">
+        <img src="assets/img/logo1.png" alt="Logo" style="width:90px;" class="me-3">
+        <h6 class="text-white mb-0">Welcome to OLHMS Student Worksheet!</h6>       
+      </div>
+     
+  </div>
+  <!-- Welcome Cartoon Section -->
+  <div class="container  text-center mb-5">
+    <img src="assets/img/cartoon.png" class="img-fluid mb-3" alt="Cartoon Welcome" style="max-width:350px;">
+    <h3 class="mb-2" style="color:#ff6f61; font-weight:700;">Hi, {{name}}! 👋</h3>
+    <p style="font-size:1.1rem; color:#151414;">
+      Welcome! Start by clicking any subject below to starting a <strong>worksheet</strong> and your  <strong>study plan</strong>.
+    </p>
+   <div class="row g-3 mt-1 d-flex justify-content-center mb-4">
+
+  <!-- Active Term Card -->
+  <div class="col-md-4">
+    <div class="info-card p-3 h-100">
+      <div class="d-flex align-items-center">
+        <div class="icon-box bg-secondary-transparent d-flex justify-content-center align-items-center me-3">
+          <img src="assets/img/icon/book.svg" alt="Book Icon">
+        </div>
+        <div>
+          <span class="d-block text-muted">Active Term</span>
+          <h5 class="fs-16 mt-1">{{info[0]?.SectionName}} Term</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Session Card -->
+  <div class="col-md-4">
+    <div class="info-card p-3 h-100">
+      <div class="d-flex align-items-center">
+        <div class="icon-box bg-primary-transparent d-flex justify-content-center align-items-center me-3">
+          <img src="assets/img/icon/graduation.svg" alt="Graduation Icon">
+        </div>
+        <div>
+          <span class="d-block text-muted">Active Session</span>
+          <h5 class="fs-16 mt-1">{{info[0]?.SessionName}}</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+
+   <div class="col-md-4">
+    <div class="info-card p-3 h-100">
+      <div class="d-flex align-items-center">
+        <div class="icon-box bg-primary-transparent d-flex justify-content-center align-items-center me-3">
+          <img src="assets/img/icon/graduation.svg" alt="Graduation Icon">
+        </div>
+        <div>
+          <span class="d-block text-danger fw-bold">Switch Term</span>
+           <select
+                class="form-select"
+                [(ngModel)]="selectedTerm"
+                (change)="onTermChange($event)"
+              >
+                <option value="">Select Term</option>
+                <option value="First">First Term</option>
+                <option value="Second">Second Term</option>
+                <option value="Third">Third Term</option>
+              </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<hr>
+  <!-- Subjects Grid -->
+  <div class="container">
+    <div class="row g-3" *ngIf="courseinfo.length>0; else noCourses">
+
+   <div class="grid">
+  
+  <div class="card" *ngFor="let subject of courseinfo" [style.background]="subject.color">
+      <a href="LearningView?Id={{subject.CourseID}}">
+            <div class="circle">
+            {{ subject.Subject.charAt(0) }}
+            </div>
+            <div class="subject-name">
+            {{ subject.Subject }}
+            </div>
+      </a>    
+  </div>
+</div>
+
+
+    </div>
+   <ng-template #noCourses>
+    <div class="row justify-content-center align-items-center"  >
+  <div class="col-md-10 text-center">
+    <div style="background: linear-gradient(135deg, #FFE082, #FFB74D); border-radius:20px; padding:40px; box-shadow:0 10px 20px rgba(0,0,0,0.2);">
+
+      <!-- Cartoon Warning Icon -->
+      <div style="font-size:80px; margin-bottom:20px;">
+        ⚠️
+      </div>
+
+      <!-- Main Message -->
+      <h2 style="color:#BF360C; font-weight:700; margin-bottom:15px;">
+        Ooops!
+      </h2>
+      <p style="font-size:1.2rem; color:#5D4037; margin-bottom:20px; font-weight:bold">
+          There are no Lessons Plan Uploaded for this Term!
+      </p>
+
+      <!-- Suggestion / Action -->
+      <p style="font-size:1rem; color:#5D4037; margin-bottom:25px;">
+        Please Contact your Teachers or School Admin For Support
+      </p>
+
+      <!-- Upload Button -->
+      <button class="btn" data-bs-toggle="modal" data-bs-target="#exampleModalCenter" style="background-color:#FF6F00; color:white; padding:10px 25px; font-weight:600; border-radius:12px; box-shadow:0 5px 10px rgba(0,0,0,0.2);">
+        Upload Lesson Plan
+      </button>
+
+    </div>
+  </div>
+</div>
+</ng-template>
+
+  </div>
+
+</div>
+  </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

@@ -1,0 +1,711 @@
+<div class="row">
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-teacher-nav-bar></app-teacher-nav-bar>
+	<app-bread-cumb></app-bread-cumb>
+    <div class="content">
+		<div class="container">
+			<app-hero-section></app-hero-section>
+
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-teacher-side-bar></app-teacher-side-bar>
+                    </div>
+                    <div class="col-lg-9">
+                          <div class="row mt-4">
+                          <div class="page-title bg-danger p-3 d-flex align-items-center justify-content-between">
+								<h5 class="fw-bold text-white"> 👋
+                                    WorkSheet Planner  ({{infow[0].SectionName}} Term)
+                                </h5>
+								<div>
+									<!-- <a href="javascript:void(0);" class="btn btn-light d-flex align-items-center" >
+										<i class="isax isax-add-circle me-1"></i>Add Docs  Resources
+									</a> -->
+								</div>
+							</div>
+                            <div class="row">
+                                  <div class="container text-center mb-5 p-2" style="border: 1px solid red; border-radius: 15px;">
+                                     <h3 class="mb-2" style="color:#ff6f61; font-weight:700;">Hi, {{names}}! 👋</h3>
+                                
+                                   <p style="font-size:1.1rem; color:#151414; line-height:1.6; text-align:center; max-width:700px; margin:0 auto;">
+                                    Welcome! Start by clicking any of the following to create a <strong>worksheet</strong> or <strong>study plan</strong> for students: <strong>Learning Plans</strong>, <strong>Weekly Schedules</strong>, <strong>Weekly Assessment</strong>, <strong>Learning Material</strong>, <strong>Videos</strong>, and <strong>Instructional Guides</strong>.
+                                    </p>
+
+                                <img src="assets/img/carrt.png" class="img-fluid mb-1 mt-2" alt="Cartoon Welcome" style="max-width:350px;">
+                               
+                            </div>
+                        </div>
+                      <div class="row g-3 mt-1 mb-4">
+
+  <!-- Lesson Content -->
+  <div class="col-md-4 col-12">
+    <a href="#" class="solid-btn " style="border: 2px solid rgb(3, 1, 54);" data-bs-toggle="modal" data-bs-target="#add_announcement">
+      <span class="solid-icon bg-primary">
+        <i class="fa-solid fa-book"></i>
+      </span>
+      <div class="solid-text">
+        <h6>Add Lesson Content</h6>
+        <p>Create structured lesson notes and topics.</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Media Content -->
+  <div class="col-md-4 col-12 ">
+    <a href="#" class="solid-btn border-danger" style="border: 2px solid red;" data-bs-toggle="modal" data-bs-target="#add_announcement3">
+      <span class="solid-icon bg-warning">
+        <i class="fa-solid fa-photo-film"></i>
+      </span>
+      <div class="solid-text">
+        <h6>Add Media Content</h6>
+        <p>Upload videos, audio files & learning materials.</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Weekly Assessment -->
+  <div class="col-md-4 col-12 ">
+    <a href="#" class="solid-btn " data-bs-toggle="modal" data-bs-target="#add_quiz" style="border: 2px solid rgb(20, 41, 3);">
+      <span class="solid-icon bg-success">
+        <i class="fa-solid fa-clipboard-check"></i>
+      </span>
+      <div class="solid-text">
+        <h6>Weekly Assessment</h6>
+        <p>Prepare quizzes and weekly tests.</p>
+      </div>
+    </a>
+  </div>
+
+</div>
+
+                        <div class="col-lg-12">
+                            <h4>{{info[0].Title}}</h4>
+							<!-- <div>
+								<img src="assets/img/course/course-details-two-2.jpg" alt="img" class="img-fluid mb-4">
+							</div> -->
+                           <div class="course-page-content pt-0">
+                              <div class="card mb-4" style="border: 2px solid red;">
+                                <div class="card-body">
+                                    <h5 class="mb-3">Overview</h5>
+                                   <span  class="text-dark" [innerHTML]="info[0].description"></span>
+                                   <span class="d-flex justify-content-center">
+                                    <img src="assets/img/carrt2.png" style="width:50%" alt="">
+                                   </span>
+                                </div>
+                              </div>
+
+                              <!--  -->
+                              <div class="card mb-4" style="border: 2px solid red;">
+                                <div class="card-body">
+                                <div class="d-flex justify-content-between flex-wrap mb-2">
+                              <h5 class="subs-title mb-2 mb-sm-3">Lessons Plan</h5>
+                             	<div>
+									<!-- <a href="javascript:void(0);" class="btn btn-danger d-flex align-items-center">
+										<i class="isax isax-add-circle me-1"></i>Add Media  Resources
+									</a> -->
+								</div>
+                            </div>
+                          <div class="accordion accordion-customicon1 accordions-items-seperate p-0" id="accordioncustomicon1Example">
+  <div class="accordion-item" *ngFor="let week of weeks2; let i = index" [attr.data-aos-delay]="i*100">
+    <h2 class="accordion-header" [attr.id]="'headingWeek' + i">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+              [attr.data-bs-target]="'#collapseWeek' + i" aria-expanded="false" 
+              [attr.aria-controls]="'collapseWeek' + i">
+        <div>  {{week.WeekLabel}} &nbsp;&nbsp; <span class="badge bg-danger">{{week.Items.length}} Lessons</span></div>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+    </h2>
+
+    <div [attr.id]="'collapseWeek' + i" class="accordion-collapse collapse" 
+         [attr.aria-labelledby]="'headingWeek' + i" data-bs-parent="#accordioncustomicon1Example">
+      <div class="accordion-body p-0">
+
+        <!-- Get categorized content -->
+        <ng-container *ngIf="getWeekContent(week) as content">
+
+          <!-- Lessons / Notes -->
+          <ul *ngIf="content.lessons.length > 0">
+            <li class="p-4 px-3 d-flex text-dark justify-content-between" *ngFor="let itm of content.lessons">
+              <p  class="mb-0 text-dark fw-semibold"><i class="fa fa-lock" *ngIf="!itm.isLock"></i> &nbsp; <img class="me-2" src="assets/img/icons/book.svg" alt="img">   {{itm.Title}} <span class="fw-normal ">(Lesson Notes)</span> </p>   
+              <div class="d-flex gap-xl-2 gap-1">
+                <button (click)="Clicks(itm)" data-bs-toggle="modal"   data-bs-target="#add_announcement2" class="btn btn-sm btn-info"> 
+                  <i class="fa fa-eye"></i> 
+                </button>
+                <button class="btn btn-sm btn-danger" (click)="DeleteCourseId(itm.Id)"><i class="fa fa-trash"></i></button>
+
+                 <button class="btn btn-sm btn-primary" (click)="Lock(itm.Id)"><i class="fa fa-lock"></i></button>
+                <!-- <p class="mb-0 text-black">{{itm.Entrydate | date}}</p> -->
+              </div>                 
+             </li>
+          </ul>
+
+          <!-- Videos -->
+          <ul *ngIf="content.videos.length > 0">
+            <li class="p-4 px-3 d-flex justify-content-between" *ngFor="let itm of content.videos">
+              <p class="mb-0 text-dark fw-semibold"><i class="fa fa-lock" *ngIf="!itm.isLock"></i> &nbsp; <img class="me-2" src="assets/img/icons/play.svg" alt="img">{{itm.Title}} <span  class="fw-normal">(Media Lesson)</span></p>   
+              <div class="d-flex gap-xl-2 gap-1">
+                <button (click)="Clicks(itm)" data-bs-toggle="modal" data-bs-target="#add_announcement2" class="btn btn-sm btn-info"> 
+                  <i class="fa fa-eye"></i> 
+                </button>
+                <button class="btn btn-sm btn-danger" (click)="DeleteCourseId(itm.Id)"><i class="fa fa-trash"></i></button>
+                  <button class="btn btn-sm btn-primary" (click)="Lock(itm.Id)"><i class="fa fa-lock"></i></button>
+                <!-- <p class="mb-0 text-black">{{itm.Entrydate | date}}</p> -->
+              </div>
+            </li>
+          </ul>
+
+          <!-- Audio -->
+          <ul *ngIf="content.audio.length > 0">
+            <li class="p-4 px-3 d-flex justify-content-between" *ngFor="let itm of content.audio">
+              <p class="mb-0"><i class="fa fa-lock" *ngIf="!itm.isLock"></i> &nbsp; <img class="me-2" src="assets/img/icons/play.svg" alt="img">{{itm.Title}}</p>   
+              <div class="d-flex gap-xl-2 gap-1">
+                <button (click)="Clicks(itm)" data-bs-toggle="modal" data-bs-target="#add_announcement2" class="btn btn-sm btn-info"> 
+                  <i class="fa fa-eye"></i> 
+                </button>
+                <button class="btn btn-sm btn-danger" (click)="DeleteCourseId(itm.Id)"><i class="fa fa-trash"></i></button>
+                  <button class="btn btn-sm btn-primary" (click)="Lock(itm.Id)"><i class="fa fa-lock"></i></button>
+                <!-- <p class="mb-0 text-black">{{itm.Entrydate | date}}</p> -->
+              </div>
+            </li>
+          </ul>
+ <!-- Audio -->
+          <ul *ngIf="content.images.length > 0">
+            <li class="p-4 px-3 d-flex justify-content-between" *ngFor="let itm of content.images">
+              <p class="mb-0"><i class="fa fa-lock" *ngIf="!itm.isLock"></i> &nbsp; <img class="me-2" src="assets/img/icons/play.svg" alt="img">{{itm.Title}}</p>   
+              <div class="d-flex gap-xl-2 gap-1">
+                <button (click)="Clicks(itm)" data-bs-toggle="modal" data-bs-target="#add_announcement2" class="btn btn-sm btn-info"> 
+                  <i class="fa fa-eye"></i> 
+                </button>
+                <button class="btn btn-sm btn-danger" (click)="DeleteCourseId(itm.Id)"><i class="fa fa-trash"></i></button>
+                  <button class="btn btn-sm btn-primary" (click)="Lock(itm.Id)"><i class="fa fa-lock"></i></button>
+              <!-- /  <p class="mb-0 text-black">{{itm.Entrydate | date}}</p> -->
+              </div>
+            </li>
+          </ul>
+
+          <!-- Assignments / Quizzes -->
+          <ul *ngIf="content.assignments.length > 0">
+            <li class="p-4 px-3 d-flex justify-content-between" *ngFor="let itm of content.assignments">
+              <p class="mb-0"><img class="me-2" src="assets/img/icons/book.svg" alt="img">{{itm.Title}}</p>   
+              <div class="d-flex gap-xl-5 gap-3">
+                <a href="QuizAttempts?ref={{itm.CourseId}}&Id={{itm.Title}}" class="preview-link">Preview</a>
+                <p class="mb-0">{{itm.Questions}} Questions</p>
+              </div>
+            </li>
+          </ul>
+
+        </ng-container>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+                            </div>
+                              </div>
+
+
+                              <div class="card mb-4" style="border: 2px solid red;">
+                                <div class="card-body">
+                                <div class="d-flex justify-content-between flex-wrap mb-2">
+                              <h5 class="subs-title mb-2 mb-sm-3">Weekly Assessment </h5>                             	
+                            </div>
+                            <span class="d-flex justify-content-center">
+                                    <img src="assets/img/assess.png" style="width:50%" alt="">
+                                   </span>
+                           <div class="list-group">
+  <div 
+    class="list-group-item d-flex flex-column flex-md-row bg-light justify-content-between align-items-start align-items-md-center"
+    *ngFor="let quiz of datas"
+  >
+
+    <!-- LEFT SIDE -->
+    <div class="d-flex align-items-center gap-3 mb-2 mb-md-0 w-100">
+      <span class="badge bg-primary rounded-pill">{{ quiz.PassMark }}</span>
+
+      <div class="flex-grow-1">
+        <h6 class="mb-0 text-break">{{ quiz.QuizName }}</h6>
+        <small class="text-muted text-break">Uploaded by {{ quiz.UploaderName }}</small>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE (Buttons) -->
+    <div class="d-flex flex-column flex-md-row gap-2 w-100 w-md-auto">
+      
+      <button class="btn btn-sm btn-primary w-50 w-md-auto" (click)="GetID(quiz.newCode)"
+        data-bs-toggle="modal" data-bs-target="#edit_quiz" >
+        <i class="fa fa-plus"></i> Add
+      </button>
+
+      <a href="QuizResult?ref={{quiz.newCode}}" class="btn btn-sm btn-info w-50 w-md-auto">
+        <i class="fa fa-eye"></i> View
+      </a>
+
+      <button (click)="GetIDS(quiz.Id)"  class="btn btn-sm btn-danger w-50 w-md-auto">
+        <i class="fa fa-eye"></i> Delete
+      </button>  
+
+       <hr>
+    </div>
+  
+  </div>
+</div>
+
+
+                            </div>
+                              </div>
+
+                            
+                           </div>
+                        </div>
+                       
+                    </div>
+				</div>
+		
+			<!-- /Course detail -->
+			</div>
+           </div>
+    </div>
+</div>
+
+
+<app-adminfooter></app-adminfooter>
+
+
+	<!-- Add Announcement -->
+			<div class="modal fade" id="add_announcement">
+				<div class="modal-dialog modal-dialog-centered modal-lg">
+                    <section *ngIf="loader2">
+                        <div class="overlay-spinner">
+                            <div class="spinner"></div>
+                        </div>    
+                    </section>
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="fw-bold">Add Content Resources </h5>
+							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+								<i class="isax isax-close-circle5"></i>
+							</button>
+						</div>
+						<div>
+							<div class="modal-body">
+                                <div class="row">
+                                    <img src="assets/img/logo1.png" style="width:25%" alt="">
+                                    <div class="mb-3">
+                                        <label for="">Lesson Title</label>
+                                        <input type="text" class="form-control" #titles>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="">Lessons Schedule</label>
+                                        <select name="" id="" #weeks class="form-control">
+                                            <option value="Week 1">Week 1</option>
+                                            <option value="Week 2">Week 2</option>
+                                            <option value="Week 3">Week 3</option>
+                                            <option value="Week 4">Week 4</option>
+                                            <option value="Week 5">Week 5</option>
+                                            <option value="Week 6">Week 6</option>
+                                            <option value="Week 7">Week 7</option>
+                                            <option value="Week 8">Week 8</option>
+                                            <option value="Week 9">Week 9</option>
+                                            <option value="Week 10">Week 10</option>
+                                            <option value="Week 11">Week 11</option>
+                                            <option value="Week 12">Week 12</option>
+                                            <option value="Week 13">Week 13</option>
+                                        </select>
+                                    </div>
+                                      <div class="mb-3">
+                                        <label for="content" class="form-label fw-bold">Paste Lesson Note Here</label>
+                                        <st-editor [config]="config" id="myTextArea" [(ngModel)]="editorContent"></st-editor>
+
+                                    </div>     
+                                </div>
+							</div>
+							<div class="modal-footer">
+								<button class="btn bg-gray-100 rounded-pill me-2" type="button" data-bs-dismiss="modal">Cancel</button>
+								<button class="btn btn-primary rounded-pill" (click)="AddDocs(titles.value,weeks.value)" type="submit"> <i class="fa fa-check-circle"></i> Submit</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- /Add Announcement -->
+
+            <div class="modal fade" id="add_announcement3">
+				<div class="modal-dialog modal-dialog-centered modal-lg">
+                    <section *ngIf="loader2">
+                        <div class="overlay-spinner">
+                            <div class="spinner"></div>
+                        </div>    
+                    </section>
+                     <section *ngIf="loader">
+                        <div class="overlay-spinner">
+                            <div class="spinner"></div>
+                        </div>    
+                    </section>
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="fw-bold">Upload Media Content</h5>
+							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+								<i class="isax isax-close-circle5"></i>
+							</button>
+						</div>
+						<div>
+							<div class="modal-body">
+                                <div class="row">
+                                    <img src="assets/img/logo1.png" style="width:25%" alt="">
+                                    <div class="mb-3">
+                                        <label for="" class="text-black mt-2">Media Title</label>
+                                        <input type="text" class="form-control" #tit>
+                                    </div>
+                                      <div class="mb-3">
+                                        <label for="">Lessons Schedule</label>
+                                        <select name="" id="" #weeks1 class="form-control">
+                                            <option value="Week 1">Week 1</option>
+                                            <option value="Week 2">Week 2</option>
+                                            <option value="Week 3">Week 3</option>
+                                            <option value="Week 4">Week 4</option>
+                                            <option value="Week 5">Week 5</option>
+                                            <option value="Week 6">Week 6</option>
+                                            <option value="Week 7">Week 7</option>
+                                            <option value="Week 8">Week 8</option>
+                                            <option value="Week 9">Week 9</option>
+                                            <option value="Week 10">Week 10</option>
+                                            <option value="Week 11">Week 11</option>
+                                            <option value="Week 12">Week 12</option>
+                                            <option value="Week 13">Week 13</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="" class="text-black mt-2">Description</label>
+                                        <textarea name="" class="form-control" id="" #describe></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="" class="text-black mt-2">Media Type</label>
+                                         <select name="" class="form-control" id="" #type> 
+                                            <option value="">Select</option>
+                                            <option value="Images">Images</option>
+                                            <option value="Audio">Audio</option>
+                                            <option value="Video">Video</option>
+                                         </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="" class="text-black">Media Files</label>
+                                        <input type="file" class="form-control" #profile (change)="onFileSelected($event)" >
+                                    </div>   
+                                </div>
+							</div>
+							<div class="modal-footer">
+								<button class="btn bg-gray-100 rounded-pill me-2" type="button" data-bs-dismiss="modal">Cancel</button>
+								<button class="btn btn-primary rounded-pill" (click)="Upload(tit.value,describe.value,type.value,weeks1.value)" type="submit"> <i class="fa fa-check-circle"></i> Upload Media</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- /Add Announcement -->
+
+
+            <!-- Add Announcement -->
+			<div class="modal fade bg-primary" id="add_announcement2" data-bs-backdrop="static">
+				<div class="modal-dialog modal-dialog-centered modal-lg" data-bs-backdrop="static">
+                    <section *ngIf="loader2">
+                        <div class="overlay-spinner">
+                            <div class="spinner"></div>
+                        </div>    
+                    </section>
+					<div class="modal-content">
+						<div class="modal-header">
+							 <img src="assets/img/logo1.png" style="width:21%" alt="">
+							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+								<i class="isax isax-close-circle5"></i>
+							</button>
+						</div>
+						<div>
+							<div class="modal-body">                                
+                                <div class="row" style="margin:10px"> 
+                                                      
+                                  <div class="card shadow-sm" style="padding:15px; border: 1px solid red;" >
+                                    <div class="row d-flex justify-content-center">
+                                     <img src="assets/img/carrt.png" style="width:45%" alt="">
+                                   </div>
+                                    <h3 class="text-center mt-3">{{retrieve.Title}}</h3>
+                                    <hr>
+                                    <div class="mb-3 text-black" [innerHTML]="retrieve.LessonNote">                                        
+                                    </div>
+                                  </div>
+                                          
+                                </div>
+                                <div class="row" *ngIf="retrieve.VideoUrl">                                 
+                                  <video width="400" controls [attr.src]="videoUrl">
+                                    Your browser does not support HTML5 video.
+                                    </video>
+                                </div>
+							</div>
+							<div class="modal-footer">
+								<button class="btn bg-gray-100 rounded-pill me-2" type="button" data-bs-dismiss="modal">Cancel</button>								
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- /Add Announcement -->
+
+
+            		<!-- Add Question -->
+<div class="modal fade bg-light" id="add_quiz">
+				<div class="modal-dialog modal-dialog-centered modal-lg" data-bs-backdrop="static">
+					<section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="fw-bold">Add Weekly Assessment</h5>
+							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+								<i class="isax isax-close-circle5"></i>
+							</button>
+						</div>
+						<div>
+							<div class="modal-body pb-0">
+								<div class="mb-3">
+									<label class="form-label">Scheduled Week <span class="text-danger"> *</span></label>
+									 <select name="" id="" #weeks3 class="form-control">
+                                            <option value="Week 1">Week 1</option>
+                                            <option value="Week 2">Week 2</option>
+                                            <option value="Week 3">Week 3</option>
+                                            <option value="Week 4">Week 4</option>
+                                            <option value="Week 5">Week 5</option>
+                                            <option value="Week 6">Week 6</option>
+                                            <option value="Week 7">Week 7</option>
+                                            <option value="Week 8">Week 8</option>
+                                            <option value="Week 9">Week 9</option>
+                                            <option value="Week 10">Week 10</option>
+                                            <option value="Week 11">Week 11</option>
+                                            <option value="Week 12">Week 12</option>
+                                            <option value="Week 13">Week 13</option>
+                                        </select>
+								</div>
+								<div class="mb-3">
+									<label class="form-label">Assessment Quiz Title <span class="text-danger"> *</span></label>
+									<input type="text" class="form-control" #name placeholder="eg. Week 1 Mathematics Assessment">
+								</div>
+								<div class="row">
+									<!-- <div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">No of Questions <span class="text-danger"> *</span></label>
+											<input type="number" class="form-control" #question>
+										</div>
+									</div> -->
+									<!-- <div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Total Marks <span class="text-danger"> *</span></label>
+											<input type="text" class="form-control" #marks>
+										</div>
+									</div> -->
+									<!-- <div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Pass Mark <span class="text-danger"> *</span></label>
+											<input type="number" class="form-control" #passmark>
+										</div>
+									</div> -->
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Assessment Duration <span class="text-danger"> *</span></label>
+											<div class="input-icon-end position-relative">
+												<input type="date" class="form-control timepicker" placeholder="dd/mm/yyyy" value="02-05-2024" #duration>
+												
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="modal-footer">
+								<button class="btn bg-gray-100 rounded-pill me-2" type="button" data-bs-dismiss="modal">Cancel</button>
+								<button class="btn btn-secondary rounded-pill" type="submit" (click)="Add(weeks3.value,name.value,'','',duration.value)">Add Quiz</button>
+							</div>
+						</div>
+					</div>
+				</div>
+</div>
+		
+<!-- Edit Question -->
+			<div class="modal fade bg-primary" data-bs-backdrop="static" id="edit_quiz">
+				<div class="modal-dialog modal-dialog-centered modal-lg">
+<section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+					<div class="modal-content">
+						<div class="modal-header bg-primary">
+							<h5 class="fw-bold text-white"> <i class="fa fa-plus-circle"></i> Add Weekly Assessment</h5>
+							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+								<i class="isax isax-close-circle5"></i>
+							</button>
+						   </div>
+							<div class="modal-body pb-0" style="overflow: scroll;">
+								<div class="row">
+  <!-- Question -->
+	<div class="col-md-12 mb-3">
+		<label for="">Select Question Type</label>
+		<select name="" class="form-control" id="" #questionType (change)="onQuestionTypeChange($event)">
+		    <option value="SCWthI">--Select--</option>
+			<option value="SCWI">Single Choice With Images</option>
+			<option value="SCWthI">Single Choice Without Images</option>
+			<option value="MCWI">Mulitple Choice Questions With Images</option>
+			<option value="MCWthI">Mulitple Choice Questions Without  Images</option>
+			<option value="BWI">True/False Choice Questions With Images</option>
+		    <option value="BWthI">True/False Choice Questions Without Images</option>
+			<option value="GWI">German Choice Questions With Images</option>
+		    <option value="GWthI">German Choice Questions Without Images</option>
+			<option value="SWI">Spell Questions With Images</option>
+		    <option value="SWthI">Spell Questions Without Images</option>
+		</select>
+  	</div>
+
+  <div class="col-md-12 mb-3">
+    <label>Question</label>
+    <input type="text" class="form-control" #questions placeholder="Enter question text">
+    <button type="button" class="btn btn-outline-secondary btn-sm mt-2" *ngIf="qid" (click)="questionImage.click()">Attach Image</button>
+    <input type="file" #questionImage accept="image/*"  hidden (change)="onImageSelected($event, 'question')">
+	<small *ngIf="selectedImages.question" class="text-success">
+        ✅ {{ selectedImages.question.name }}
+      </small>
+  </div>
+
+  <!-- Option A -->
+  <div class="col-md-6 mb-3" [ngClass]="{'hidden': hidenoneboola}">
+    <label>Option A</label>
+    <input type="text" class="form-control" #a placeholder="Enter option A">
+    <button type="button" class="btn btn-outline-secondary btn-sm mt-2" *ngIf="hideopta" (click)="optionAImage.click()">Attach Image</button>
+    <input type="file" #optionAImage accept="image/*" hidden (change)="onImageSelected($event, 'a')"> <small *ngIf="selectedImages.question" class="text-success">
+        ✅ {{ selectedImages.a.name }}
+      </small>
+  </div>
+
+  <!-- Option B -->
+  <div class="col-md-6 mb-3" [ngClass]="{'hidden': hidenoneboolb}">
+    <label>Option B</label>
+    <input type="text" class="form-control" #b placeholder="Enter option B">
+    <button type="button" class="btn btn-outline-secondary btn-sm mt-2" *ngIf="hideoptb" (click)="optionBImage.click()">Attach Image</button>
+    <input type="file" #optionBImage accept="image/*" hidden (change)="onImageSelected($event, 'b')">
+	<small *ngIf="selectedImages.question" class="text-success">
+        ✅ {{ selectedImages.b.name }}
+      </small>
+  </div>
+
+  <!-- Option C -->
+  <div class="col-md-6 mb-3" [ngClass]="{'hidden': hidenoneboolc}">
+    <label>Option C</label>
+    <input type="text" class="form-control" #c placeholder="Enter option C">
+    <button type="button" class="btn btn-outline-secondary btn-sm mt-2" *ngIf="hideoptc" (click)="optionCImage.click()">Attach Image</button>
+    <input type="file" #optionCImage accept="image/*" hidden (change)="onImageSelected($event, 'c')">
+	<small *ngIf="selectedImages.question" class="text-success">
+        ✅ {{ selectedImages.c.name }}
+      </small>
+  </div>
+
+  <!-- Option D -->
+  <div class="col-md-6 mb-3" [ngClass]="{'hidden': hidenoneboold}">
+    <label>Option D</label>
+    <input type="text" class="form-control" #d placeholder="Enter option D">
+    <button type="button" class="btn btn-outline-secondary btn-sm mt-2" *ngIf="hideoptd" (click)="optionDImage.click()">Attach Image</button>
+    <input type="file" #optionDImage accept="image/*" hidden (change)="onImageSelected($event, 'd')">
+	<small *ngIf="selectedImages.question" class="text-success">
+        ✅ {{ selectedImages.d.name }}
+      </small>
+  </div>
+
+  <!-- Single Choice Answer -->
+<div class="col-md-12 mb-3" [ngClass]="{'hidden': hidenoneboole}" >
+  <label>German Expected Answer</label>
+<input 
+  type="text" 
+  class="form-control" 
+  [(ngModel)]="german" 
+  placeholder="German Question Answer"
+/>
+
+</div>
+
+  <!-- Correct Answer -->
+<!-- Single Choice Answer -->
+<div class="col-md-12 mb-3" [ngClass]="{'hidden': hideanswer}">
+  <label>Correct Answer</label>
+  <select class="form-control" #answer>
+    <option value="OptionA">Option A</option>
+    <option value="OptionB">Option B</option>
+    <option value="OptionC">Option C</option>
+    <option value="OptionD">Option D</option>
+  </select>
+</div>
+
+<!-- Multiple Choice Answer -->
+<div class="col-md-12 mb-3" *ngIf="selectedQuestionType.includes('MC')" [ngClass]="{'hidden': !hideanswer}">
+  <label>Correct Answer(s)</label>
+  <div class="form-check" *ngFor="let option of ['A','B','C','D']">
+    <input type="checkbox" class="form-check-input"
+           [id]="'option'+option"
+           [value]="option"
+           (change)="onMultipleAnswerChange($event)">
+    <label class="form-check-label" [for]="'option'+option">
+      Option {{option}}
+    </label>
+  </div>
+  <small class="text-success mt-1">
+    Selected Answers: {{ selectedAnswers.join(', ') }}
+  </small>
+</div>
+
+<!-- Single Choice (existing dropdown) -->
+
+
+
+  <div class="col-md-12 mt-2">
+	<button class="btn btn-secondary rounded-pill" type="submit" (click)="PostNow2(questions.value,a.value,b.value,c.value,d.value,answer.value)">Save Changes</button>
+  </div>
+  
+</div>
+
+							   
+								<hr>
+								<div class="row">
+									<div class="col-md-12">
+										<table class="table table-responsive">
+									<thead class="thead-light">
+										<tr>
+											<th>Quiz Questions</th>
+											<th>Action</th>
+										</tr>
+									</thead>
+									<tbody >
+										<tr class="" *ngFor="let itm of getdata; let i=index">
+											<td class="text-primary fw-medium">
+												{{i+1}}. {{itm.question}}	
+												<br> <small>Answers : 	{{itm.answer}}</small>
+											</td>											
+											<td>
+												<div class="d-flex align-items-center">
+													<a href="javascript:void(0);" class="d-inline-flex fs-14 action-icon text-danger" (click)="DeleteInfo(itm.Id)"><i class="isax isax-trash"></i> &nbsp;Delete</a>
+												</div>
+											</td>
+										</tr>
+																		
+									</tbody>
+								</table>
+									</div>
+								</div>
+							</div>
+
+							<div class="modal-footer bg-light">
+								<button class="btn bg-gray-100 rounded-pill me-2" type="button" data-bs-dismiss="modal">Cancel</button>
+							</div>						
+					</div>
+				</div>
+			</div>
+			<!-- /Edit Question -->

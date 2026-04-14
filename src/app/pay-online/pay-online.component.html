@@ -1,0 +1,213 @@
+<!-- Loader Overlay -->
+<section *ngIf="loader">
+  <div class="overlay-spinner">
+    <div class="spinner"></div>
+  </div>
+</section>
+
+<div class="main-wrapper">
+  <div class="login-content">
+    <div class="row">
+
+      <!-- Left Banner / Info Section -->
+      <div class="col-md-6 login-bg d-none d-lg-flex bg-primary align-items-center">
+        <div class="px-5 text-center text-white">
+          <img src="assets/img/auth/auth-1.svg" class="img-fluid mb-4" style="max-width: 380px;">
+          <h3 class="fw-bold mb-3 text-white">
+            Our Lady of Hope <span class="text-warning">Montessori School</span>
+          </h3>
+          <p class="opacity-75 text-white">
+            Secure online payment platform designed for parents and guardians.
+            Simple, fast, and protected by industry-standard security.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Section: Payment Flow -->
+      <div class="col-md-6 login-wrap-bg" style="overflow-y:auto; max-height:100vh;">
+        <section class="p-4">
+
+          <!-- STEP 1: Find Invoice -->
+          <div class="container bg-white rounded-4 shadow-sm p-5" *ngIf="!hides">
+
+            <div class="text-center mb-4">
+              <img src="assets/img/logo1.png" style="width:200px;">
+            </div>
+
+            <h4 class="text-center fw-bold text-primary  mb-1">Invoice Payment</h4>
+            <p class="text-center text-muted mb-4">
+              <i class="fa fa-lock text-success me-1"></i>
+              Payments are securely processed via Paystack
+            </p>
+
+            <label class="form-label fw-semibold">
+              Invoice Number <span class="text-danger">*</span>
+            </label>
+
+            <div class="position-relative mb-3">
+              <input
+                type="text"
+                class="form-control form-control-lg rounded-pill ps-4"
+                placeholder="Enter invoice number"
+                #emails>
+              <i class="fa fa-receipt position-absolute top-50 end-0 translate-middle-y me-4 text-muted"></i>
+            </div>
+
+            <button
+              class="btn btn-danger btn-lg w-100 rounded-pill"
+              (click)="CustomerInvoiceFinder(emails.value)">
+              Find Invoice
+              <i class="fa fa-arrow-right ms-2"></i>
+            </button>
+
+            <div class="text-center mt-4">
+              <a href="/Home" class="text-muted small text-decoration-none">
+                ← Back to Homepage
+              </a>
+            </div>
+          </div>
+
+          <!-- STEP 2: Invoice Details -->
+          <div class="container-fluid" *ngIf="hides">
+
+            <div class="card border-0 rounded-4 shadow-sm">
+
+              <div class="card-header bg-primary text-center py-3 rounded-top-4">
+                <h5 class="mb-0 fw-bold text-white ">
+                  {{payment[0].StudentName}} — Invoice Summary
+                </h5>
+              </div>
+
+              <div class="card-body p-4">
+
+                <!-- Invoice Meta -->
+                <div class="row mb-4">
+                  <div class="col-md-6 text-dark">
+                    <p><strong>Invoice No:</strong> {{payment[0].InvoiceNo}}</p>
+                    <p><strong>Date:</strong> {{payment[0].EntryDate | date}}</p>
+                    <p><strong>Created By:</strong> {{payment[0].CreatedBy}}</p>
+                    <p><strong>School Type:</strong> {{payment[0].SchoolType}}</p>
+                  </div>
+                  <div class="col-md-6 text-dark">
+                    <p><strong>Student ID:</strong> {{payment[0].StudentId}}</p>
+                    <!-- <p><strong>Student Name:</strong> {{payment[0].StudentName}}</p> -->
+                    <p><strong>School Year:</strong> {{payment[0].SchoolYear}}</p>
+                    <p><strong>Term:</strong> {{payment[0].SchoolTerm}} Term</p>
+                  </div>
+                </div>
+
+                <!-- Bill Items -->
+                <div class="card mb-4 border rounded-3">
+                  <div class="card-header bg-light fw-semibold">
+                    <i class="fa fa-list me-2 text-primary"></i> Bill Breakdown
+                  </div>
+                  <ul class="list-group list-group-flush">
+                    <li *ngFor="let itm of billitems"
+                        class="list-group-item d-flex justify-content-between">
+                      <span>{{ itm.ItemDescription }}</span>
+                      <strong class="text-primary">
+                        {{ itm.TotalAmount | currency:'NGN ':'symbol':'1.2-2' }}
+                      </strong>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Totals -->
+                <div class="row text-center mb-4">
+                  <div class="col">
+                    <small class="text-muted">Total</small>
+                    <h6 class="fw-bold text-primary">
+                      NGN {{payment[0].TotalPayment | number}}
+                    </h6>
+                  </div>
+                  <div class="col">
+                    <small class="text-muted">Paid</small>
+                    <h6 class="fw-bold text-success">
+                      NGN {{payment[0].PaidAmount | number}}
+                    </h6>
+                  </div>
+                  <div class="col">
+                    <small class="text-muted">Balance</small>
+                    <h6 class="fw-bold text-danger">
+                      NGN {{payment[0].Balanceamount | number}}
+                    </h6>
+                  </div>
+                </div>
+
+                <!-- Proceed to Payment -->
+                <div class="text-center" *ngIf="!payment[0].IsPaid">
+                  <button class="btn btn-danger btn-sm rounded-pill px-5"
+                          data-bs-toggle="modal"
+                          data-bs-target="#staticBackdrop">
+                    <i class="fa fa-credit-card me-2"></i> Proceed to Payment
+                  </button>
+                </div>
+
+              </div>
+
+              <!-- Status Footer -->
+              <div class="card-footer text-center bg-white">
+                <span class="badge px-4 py-2"
+                      [ngClass]="payment[0].IsPaid ? 'bg-success' : 'bg-warning text-dark'">
+                 Payment Status:  <i class="fa me-1"
+                     [ngClass]="payment[0].IsPaid ? 'fa-check-circle' : 'fa-hourglass-half'"></i>
+                  {{ payment[0].IsPaid ? 'Payment Completed' : 'Pending Payment' }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Close Bill -->
+            <div class="text-center mt-3">
+              <button class="btn btn-outline-dark btn-sm" (click)="closeBill()">
+                Close Invoice
+              </button>
+            </div>
+
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal fade" id="staticBackdrop" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+
+    <section *ngIf="loader2">
+      <div class="overlay-spinner">
+        <div class="spinner"></div>
+      </div>
+    </section>
+
+    <div class="modal-content rounded-4 shadow">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Make Payment</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <label class="fw-semibold mb-1">Amount</label>
+        <input type="number" class="form-control mb-3" readonly #amt  [value]="payment[0].TotalPayment">
+
+        <label class="fw-semibold mb-1">Email Address</label>
+        <input type="email" class="form-control" #em placeholder="example@gmail.com">
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+
+        &nbsp;&nbsp;
+        <button class="btn btn-primary"
+                angular4-paystack
+                [paystackOptions]="options"
+                (paymentInit)="paymentInit()"
+                (onClose)="paymentCancel()"
+                (callback)="paymentDone($event)"
+                (click)="Checks(amt.value, em.value)">
+          Make Payment
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

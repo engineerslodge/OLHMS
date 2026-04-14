@@ -1,0 +1,152 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-student-nav></app-student-nav>
+    <app-studentbread></app-studentbread>
+    <div class="content">
+		<div class="container">
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-student-sidebar></app-student-sidebar>
+                    </div>
+					<div class="col-lg-9 container">
+						<div class="row mb-3">
+							<div class="container bg-light p-3" style="border-radius: 10px;">
+								<h6 class="text-black">😊 Welcome to OLHMS Student Portal!</h6>
+							</div>
+						</div>
+                        	<div class="row">
+                            <div class="container">
+                                    <div class="card">
+                                <div class="card-header bg-primary">
+                                    <div class="d-flex align-items-center flex-wrap gap-3 justify-content-between">
+                                            <h6 class="fw-bold text-light">Upcoming Todays' Class Session <span class="badge bg-info">{{upcoming.length}}</span> </h6> 
+                                            <div class="input-icon position-relative input-range-picker">
+                                                <span class="input-icon-addon">
+                                                    <i class="isax isax-calendar"></i>
+                                                </span>
+                                                <input type="text" class="form-control date-range bookingrange" placeholder="Search Info"  #searchText (input)="onInputChange2(searchText.value)">
+                                            </div>
+                                        </div>
+                                </div>
+                                <div class="card-body">				
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="table-responsive custom-table">
+                                            <table class="table">
+                                                <thead class="thead-light">
+                                            <tr>
+                                                <th>Duration</th>
+                                                <th>Upcoming Subject</th>
+                                                <th>Remarks</th>									
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody >
+                                            <tr class="" *ngFor="let itm of upcoming">
+                                                <td class="text-primary fw-medium">{{this.formatTo12Hour(itm.StartTime)}} - {{this.formatTo12Hour(itm.EndTime)}} </td>
+                                                <td>
+                                                    <div>
+                                                        <h6 class="mb-1"><a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#view_announcement">{{itm.Day}}: {{itm.Subjects}}</a></h6>
+                                                        
+                                                    </div>
+                                                </td>
+                                                <td class="fw-normal text-black">
+                                                    {{itm.Remarks}}
+                                                </td>
+                                            
+                                            </tr>
+                                                                            
+                                        </tbody>
+                                    </table>
+                                        </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="contianer">
+                                <div class="card">
+                                    <div class="card-header" style="background:rgb(215, 112, 22)">
+                                        <h6 class="text-white">😊  School Academic Schedules</h6>
+                                    </div>
+                                    <div class="card-body">
+                                         <div class="row">
+								<div class="col-md-8">
+									<div class="mb-3">
+										<div class="dropdown">
+                                                <a href="javascript:void(0);" class="dropdown-toggle btn rounded border d-inline-flex align-items-center" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    Days of the Week 
+                                                </a>
+                                                <ul class="dropdown-menu dropdown-menu-end p-3">
+                                                    <li>
+                                                    <a href="javascript:void(0);" (click)="GetTimeTable()" class="dropdown-item rounded-1">All</a>
+                                                    </li>
+                                                    <li>
+                                                    <a href="javascript:void(0);" (click)="onInputChange('Monday')" class="dropdown-item rounded-1">Monday</a>
+                                                    </li>
+                                                    <li>
+                                                    <a href="javascript:void(0);" (click)="onInputChange('Tuesday')" class="dropdown-item rounded-1">Tuesday</a>
+                                                    </li>
+                                                    <li>
+                                                    <a href="javascript:void(0);" (click)="onInputChange('Wednesday')" class="dropdown-item rounded-1">Wednesday</a>
+                                                    </li>
+                                                    <li>
+                                                    <a href="javascript:void(0);" (click)="onInputChange('Thursday')" class="dropdown-item rounded-1">Thursday</a>
+                                                    </li>
+                                                    <li>
+                                                    <a href="javascript:void(0);" (click)="onInputChange('Friday')" class="dropdown-item rounded-1">Friday</a>
+                                                    </li>
+                                                </ul>
+                                        </div>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div class="input-icon mb-3">
+										<span class="input-icon-addon">
+											<i class="isax isax-search-normal-14"></i>
+										</span>
+										<input type="email" class="form-control form-control-md" placeholder="Search" #searchText (input)="onInputChange2(searchText.value)">
+									</div>
+								</div>
+							</div>
+							<div class="table-responsive custom-table">
+								<table class="table">
+									<thead class="thead-light">
+										<tr>
+											<th>Duration</th>
+											<th>Schedules</th>
+										</tr>
+									</thead>
+									<tbody >
+										<tr class="" *ngFor="let itm of timetable">
+											<td class="text-primary fw-medium">{{this.formatTo12Hour(itm.StartTime)}} - {{this.formatTo12Hour(itm.EndTime)}} </td>
+											<td>
+												<div>
+													<h6 class="mb-1"><a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#view_announcement">{{itm.Day}}: {{itm.Subjects}}</a></h6>
+													<small class="text-black">{{itm.Remarks}}</small>
+												</div>
+											</td>
+											
+										</tr>
+																		
+									</tbody>
+								</table>
+							</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        		
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

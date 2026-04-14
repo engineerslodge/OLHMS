@@ -1,0 +1,339 @@
+<div class="row">
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-teacher-nav-bar></app-teacher-nav-bar>
+	<app-bread-cumb></app-bread-cumb>
+    <div class="content">
+		<div class="container">
+			<app-hero-section></app-hero-section>
+
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-teacher-side-bar></app-teacher-side-bar>
+                    </div>
+                    <div class="col-lg-9">
+                        <div class="row justify-content-end">
+                            <div class="container">
+                                <div class="card">
+                                    <div class="card-header bg-primary text-white">
+                                        <h6 class="text-white">🎯🏅 Termly Academic Reports </h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="card bg-light p-3">
+                                            <div class="row mb-3">
+                                                                                                <div class="col-12">
+                                                      <h5 class="mb-2 fw-bold text-primary">Student Name: {{studentname}}</h5>
+                                                  </div>
+                                                  <div class="col-md-6 mb-1">
+                                                      <small class="d-block text-mute"><strong>Student ID:</strong> {{studentid}}</small>
+                                                  </div>
+                                                  <div class="col-md-6 mb-1">
+                                                      <small class="d-block text-muted"><strong>Class:</strong> {{class}}</small>
+                                                  </div>
+                                                  <div class="col-md-6 mb-1">
+                                                      <small class="d-block text-muted"><strong>Academic Term:</strong> {{terms}}</small>
+                                                  </div>
+                                                  <div class="col-md-6 mb-1">
+                                                      <small class="d-block text-muted"><strong>Academic Year:</strong> {{sessions}}</small>
+                                                  </div>
+                                            </div>
+                                          </div>
+
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <small class="text-black mb-3 fw-bold">Select Subject</small>
+                                                <select name="" class="form-control mt-2" id="" #subj>
+                                                    <option value="{{itm.Title}}" *ngFor="let itm of subjects">{{itm.Title}}</option>  
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <small class="text-black mb-3 fw-bold">1ST CA</small>
+                                                <input type="number" class="form-control mt-2" #fca/>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <small class="text-black mb-3 fw-bold">2ND CA</small>
+                                                <input type="number" class="form-control mt-2" #sca/>
+                                            </div>
+                                            <!-- <div class="col-md-2">
+                                                <small class="text-black mb-3 fw-bold">3RD CA</small>
+                                                <input type="number" class="form-control mt-2" #tca/>
+                                            </div> -->
+                                             <div class="col-md-2">
+                                                <small class="text-black mb-3 fw-bold">Exam Score</small>
+                                                <input type="number" class="form-control mt-2" #exam/>
+                                            </div>
+                                        </div>
+                                        <div class="btn-group mt-3" role="group" aria-label="Actions">
+                                            <button type="button" class="btn btn-sm btn-dark" (click)="InsertScores(subj.value,fca.value,sca.value,exam.value)">
+                                                <i class="fa fa-check-circle"></i> Submit Score
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-success"   data-bs-toggle="modal" data-bs-target="#reportModal">
+                                                <i class="fa fa-check-circle"></i> Comments & Remarks
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-info" (click)="CompleteRecords()">
+                                                <i class="fa fa-check-circle"></i> Complete Records
+                                            </button>
+                                        </div>
+
+                                      <div class="table-responsive custom-table mt-4">
+						<table class="table table-bordered">
+									<thead class="thead-light">
+										<tr>
+											<th>Subject</th>
+											<th>1ST CA</th>
+											<th>2ND CA</th>
+											<!-- <th>3RD CA</th> -->
+											<th>Exam</th>
+                                            <th>Total Score</th>
+                                            <th>Grade</th>
+											<th></th> <th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr *ngFor="let itm of Scores; let i=index" class="text-black">
+											<td>{{itm.Subject_Name}} </td>                                                                                          
+                                            <td>{{ itm.firstca}}</td>
+                                            <td>{{ itm.secondca}}</td>
+                                            <!-- <td>{{itm.thirdca}}</td> -->
+                                            <td>{{itm.Exam}}</td>
+                                            <td>{{itm.Total}}</td>
+                                            <td *ngIf="itm.Exam =='0'">Pending</td>
+
+                                            <td *ngIf="itm.Exam !='0'">{{itm.GRADE || 'Pending'}} - {{itm.Comment}}</td>
+                                              <div class="d-flex align-items-center">               
+                                                        <button class="d-inline-flex fs-14  action-icon btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalCenter" (click)="Edit(itm)"><i class="fa fa-edit text-primary"></i></button>
+                                                    </div>
+                                                <td>
+                                                    <div class="d-flex align-items-center">               
+                                                        <button class="d-inline-flex fs-14 action-icon btn-primary" (click)="DeleteScore(itm.id)"><i class="fa fa-trash text-danger"></i></button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                    </tbody>
+                                </table>
+                        </div>
+
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Modal -->
+<div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportModalLabel" aria-hidden="true">
+    <section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      
+      <div class="modal-header">
+        <h5 class="modal-title" id="reportModalLabel">Student Report Form</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      
+      <div class="modal-body">
+        <form id="studentReportForm">
+          <!-- B. Affective Trait -->
+          <h6 class="text-danger">B. AFFECTIVE TRAIT</h6>
+          <div class="row">
+            <div class="col-md-6">
+              <label>General Conduct</label>
+               <select name="" id="" #a1 class="form-control">
+                <option value="Fair">Fair</option>
+                <option value="Good">Good</option>
+                <option value="Very Good">Very Good</option>
+                <option value="Excellent">Excellent</option>
+               </select> 
+            </div>
+            <div class="col-md-6">
+              <label>Assignments</label>
+                <select name="" id="" #a2 class="form-control">
+                <option value="Fair">Fair</option>
+                <option value="Good">Good</option>
+                <option value="Very Good">Very Good</option>
+                <option value="Excellent">Excellent</option>
+               </select>             
+            </div>
+            <div class="col-md-6 mt-2">
+              <label>Class Participation</label>
+               <select name="" id="" #a3 class="form-control">
+                <option value="Fair">Fair</option>
+                <option value="Good">Good</option>
+                <option value="Very Good">Very Good</option>
+                <option value="Excellent">Excellent</option>
+               </select> 
+            </div>
+            <div class="col-md-6 mt-2">
+              <label>Finishes Work on Time</label>
+              <select name="" id="" #a4 class="form-control">
+                <option value="Fair">Fair</option>
+                <option value="Good">Good</option>
+                <option value="Very Good">Very Good</option>
+                <option value="Excellent">Excellent</option>
+               </select> 
+            </div>
+            <div class="col-md-6 mt-2">
+              <label>Takes Care of Materials</label>
+              <select name="" id="" #a5 class="form-control">
+                <option value="Fair">Fair</option>
+                <option value="Good">Good</option>
+                <option value="Very Good">Very Good</option>
+                <option value="Excellent">Excellent</option>
+               </select> 
+            </div>
+            <div class="col-md-6 mt-2">
+              <label>Working Independently</label>
+              <select name="" id="" #a6 class="form-control">
+                <option value="Fair">Fair</option>
+                <option value="Good">Good</option>
+                <option value="Very Good">Very Good</option>
+                <option value="Excellent">Excellent</option>
+               </select> 
+            </div>
+          </div>
+
+          <hr>
+
+          <!-- C. Psycho-Motive Trait -->
+          <h6 class="text-danger">C. PSYCHO-MOTIVE TRAIT</h6>
+          <div class="row">
+            <div class="col-md-6">
+              <label>Regularity</label>
+               <select name="" id="" #a7 class="form-control">
+                <option value="Fair">Fair</option>
+                <option value="Good">Good</option>
+                <option value="Very Good">Very Good</option>
+                <option value="Excellent">Excellent</option>
+               </select> 
+            </div>
+            <div class="col-md-6">
+              <label>Personal Cleanliness</label>
+              <select name="" id="" #a8 class="form-control">
+                <option value="Fair">Fair</option>
+                <option value="Good">Good</option>
+                <option value="Very Good">Very Good</option>
+                <option value="Excellent">Excellent</option>
+               </select> 
+            </div>
+            <div class="col-md-6 mt-2">
+              <label>Punctuality</label>
+              <select name="" id="" #a9 class="form-control">
+                <option value="Fair">Fair</option>
+                <option value="Good">Good</option>
+                <option value="Very Good">Very Good</option>
+                <option value="Excellent">Excellent</option>
+               </select> 
+            </div>
+            <div class="col-md-6 mt-2">
+              <label>Completion of Work</label>
+               <select name="" id="" #a10 class="form-control">
+                <option value="Fair">Fair</option>
+                <option value="Good">Good</option>
+                <option value="Very Good">Very Good</option>
+                <option value="Excellent">Excellent</option>
+               </select> 
+            </div>
+            <div class="col-md-6 mt-2">
+              <label>Following Instructions</label>
+               <select name="" id="" #a11 class="form-control">
+                <option value="Fair">Fair</option>
+                <option value="Good">Good</option>
+                <option value="Very Good">Very Good</option>
+                <option value="Excellent">Excellent</option>
+               </select> 
+            </div>
+          </div>
+
+          <hr>
+
+          <!-- Teacher Remarks -->
+          <h6 class="text-danger">CLASS TEACHER: <span id="classTeacher">{{name |uppercase}}</span></h6>
+          <textarea class="form-control mb-3" #remark1 name="classRemark" placeholder="Well done Chibudo. Always put your best foot forward."></textarea>       
+
+          <hr>
+
+          <!-- Next Term Info -->
+          <h6>Next Term’s Information</h6>
+          <div class="row mt-2">            
+            <div class="col-md-6">
+              <label>Next Term Fee</label>
+              <input type="text" class="form-control" name="nextTermFee" value="0" #fee1>
+            </div>
+            <div class="col-md-6 mt-2">
+              <label>Other Fee</label>
+              <input type="text" class="form-control" name="otherFee" value="0" #fee2>
+            </div>
+           
+          </div>
+
+        </form>
+      </div>
+      
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="DeleteComment()" data-bs-dismiss="modal">Erase Previous Record</button> &nbsp;
+        <button type="submit" form="studentReportForm" (click)="UpdateComment(a1.value,a2.value,a3.value,a4.value,a5.value,a6.value,a7.value,a8.value,a9.value,a10.value,a11.value,remark1.value,fee1.value,fee2.value)" class="btn btn-success">Save Report</button>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog"  data-bs-backdrop="static" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-light">
+        <h5 class="modal-title" id="exampleModalLongTitle">Edit Scores</h5>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12 mb-2">
+                                                <small class="text-black mb-3 fw-bold">SUBJECT</small>
+                                                <input type="text" readonly class="form-control mt-2" value="{{editdata.Subject_Name}}" readonly />
+                                            </div> 
+           <div class="col-md-12">
+            
+                                                <small class="text-black mb-3 fw-bold">1ST CA</small>
+                                                <input type="number" value="{{editdata.firstca}}"  class="form-control mt-2" #row1/>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <small class="text-black mb-3 fw-bold">2ND CA</small>
+                                                <input type="number"  value="{{editdata.secondca}}" class="form-control mt-2" #row2/>
+                                            </div>
+                                           
+                                             <div class="col-md-12">
+                                                <small class="text-black mb-3 fw-bold">Exam Score</small>
+                                                <input type="number" value="{{editdata.Exam}}" class="form-control mt-2" #row3/>
+                                            </div>
+        </div>
+      </div>
+      <div class="modal-footer bg-light">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" (click)="UpdateScore(row1.value,row2.value,row3.value)">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>

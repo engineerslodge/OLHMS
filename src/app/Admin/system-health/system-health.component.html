@@ -1,0 +1,118 @@
+<div class="row">
+<app-admin-nav></app-admin-nav>
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+<div class="breadcrumb-bar text-center">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12 col-12">
+                            <span class="text-center mb-2">
+                                <img src="assets/img/logo1.png" style="width:12%" alt="">
+                            </span>
+							<h2 class="breadcrumb-title mb-2">System Health Logs</h2>
+							<nav aria-label="breadcrumb">
+								<ol class="breadcrumb justify-content-center mb-0">
+									<li class="breadcrumb-item"><a href="/AdminBoard">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">
+                                     Portal Wellness Log System
+                                    </li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+				</div>
+</div>
+
+
+<div class="content">
+				<div class="container">
+					<div class="instructor-profile">
+						<div class="instructor-profile-bg">
+							<img src="assets/img/bg/card-bg-01.png" class="instructor-profile-bg-1" alt="">
+						</div>
+						<div class="row align-items-center row-gap-3">
+								<div class="col-md-6">
+									<div class="d-flex align-items-center">
+										<span class="avatar flex-shrink-0 avatar-xxl bg-light avatar-rounded me-3 border border-white border-3 position-relative">
+											<img src="assets/img/schlogo2.png" alt="assets/img">
+											<span class="verify-tick"><i class="isax isax-verify5"></i></span>
+										</span>                                       
+										<div>
+                                            
+											<h5 class="mb-1 text-white d-inline-flex align-items-center">{{name}}<a href="#" class="link-light fs-16 ms-2"><i class="isax isax-edit-2"></i></a></h5>
+											<p class="text-light">{{email}}</p>
+                                            
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="d-flex align-items-center flex-wrap gap-3 justify-content-md-end">
+										<a href="/SchAdmission" class="btn btn-white rounded-pill">Admission List</a>
+										<a href="SchStudent" class="btn btn-secondary rounded-pill">Student Database</a>
+									</div>
+								</div>
+						</div> 
+					</div>
+          
+                    <div class="row">
+
+                      <div class="col-lg-3 theiaStickySidebar">
+                            <app-sidebar></app-sidebar>
+                      </div>
+
+                      <div class="col-lg-9">
+                        <div class="row mb-3">
+ <!-- Header -->
+<!-- Header -->
+<div class="container bg-light text-primary py-4 mb-3" style="border-radius: 10px;">
+  <h4 class="text-center text-primary mb-0">⚠️ System Health Check Logs</h4>
+</div>
+
+<!-- Footer / Footnote -->
+<div class="container bg-light text-center py-3" style="border-radius: 10px;">
+  <span class="fs-12 text-dark mb-3">
+    📌 Note: Pay attention to log records as they reflect current system functionality and highlight issues requiring immediate action.
+  </span>
+
+                                <div class="table-responsive custom-table mt-3">
+								<table class="table">
+									<thead class="thead-primary">
+										<tr>
+											<th>SN</th>											
+											<th>Message</th>
+                                            <th>Log Date</th>	
+                                            <th>Severity</th>										
+										</tr>
+									</thead>
+									<tbody>
+										<tr *ngFor="let itm of info; let i=index;">
+											<td>{{i+1}}</td>			
+                                            <td class="fw-medium">{{itm.Message}}</td>											
+                                            <td class="fw-medium">{{itm.LoggedTime}}</td>		
+                                            <td>
+                                                <span class="p-2 rounded-pill" [ngClass]="{
+                                                        'badge bg-success  fw-medium': itm.HealthStatus === 'Good',
+                                                        'badge bg-warning text-dark fw-medium ': itm.HealthStatus === 'Average',
+                                                        'badge bg-danger  fw-medium': itm.HealthStatus === 'Bad',
+                                                    }">
+                                                {{  itm.HealthStatus === 'Good' ? '🌟 Excellent' :
+                                                     itm.HealthStatus === 'Average' ? '🙂 Need Attention' : '😢 Critical Attention' }}
+                                                </span>
+                                            </td>
+										</tr>
+									</tbody>
+                                   
+								</table>
+                              
+						</div>
+                            </div>
+
+                        </div>
+                    </div>
+
+    </div>
+</div>

@@ -1,0 +1,175 @@
+<div class="row">
+    	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+<app-student-nav></app-student-nav>
+<app-studentbread></app-studentbread>    <div class="content">
+		<div class="container">
+			<app-hero-section></app-hero-section>
+
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-student-sidebar></app-student-sidebar>
+                    </div>
+                    <div class="col-lg-9">
+ <div class="row card justify-content-end p-2">
+                        <span class="text-black">
+                           <a href="/Reportcards">
+                             <i class="fa fa-arrow-left text-black"></i> Go back
+                           </a>
+                        </span>
+                        <div class="col-md-12 text-end mb-4 mt-2">
+                             <button (click)="downloadPDF()" class="btn btn-sm btn-primary"> <i class="fa fa-print"></i> Download Result PDF</button>
+                        </div>
+                        <div class="row"  id="reportCard"  #printSection>
+                        <div class="report-card container bg-white shadow-sm p-3" 
+                style="max-width: 210mm; min-height: 297mm; font-family: 'Roboto', sans-serif; line-height: 1.3; font-size: 0.85rem;">
+
+               <div class="row align-items-center mb-3">
+  <!-- Left Logo -->
+  <div class="col-md-2 text-md-start text-center mb-2 mb-md-0">
+    <img [src]="passportImage" class="border rounded" style="width: 120px; height: 130px; object-fit: cover;" alt="Left Logo">
+  </div>
+
+  <!-- Right Content -->
+  <div class="col-md-10 text-right border-bottom pb-2" style="border-color: #f57c00;">
+    <div class="text-center">
+        <img src="/assets/img/logo1.png" alt="School Logo" width="200" class="mb1">
+    <h5 class="mb-1" style="color: #0a2958; font-family: 'Poppins', sans-serif; font-weight: 800;">OUR LADY OF HOPE MONTESSORI SCHOOLS</h5>
+    <p class="mb-0" style="font-size: 0.85rem;">(Emerald Centre) 133/A&B 2ND East Circular, Benin City</p>
+    <p class="mb-0" style="font-size: 0.85rem;">(Topaz Centre) 41, Agbonwonba Street, Benin City</p>
+    <p class="mb-0" style="font-size: 0.85rem;">Email: ourladyofhopemontessorischools@gmail.com | Tel: +2348151072922</p>
+    </div>
+  </div>
+</div>
+
+                <!-- HEADER -->
+               
+
+                <!-- STUDENT INFO & PHOTO -->
+               <section class="mb-2">
+  <h6 class="text-uppercase fw-bold text-primary mb-2">Student Details</h6>
+  <div class="row row-cols-2 row-cols-md-3 g-2" style="font-size: 0.8rem;">
+    
+    <div class="col text-black">
+      <strong class="text-black">Name:</strong> <span>&nbsp;&nbsp;{{studentname}}</span>
+    </div>
+    
+    <div class="col  text-black">
+      <strong>ID:</strong> <span>&nbsp;&nbsp;{{studentid}}</span>
+    </div>
+    
+    <div class="col  text-black">
+      <strong>Class:</strong> <span>&nbsp;&nbsp;{{class}}</span>
+    </div>
+    
+    <div class="col  text-black">
+      <strong>Term:</strong> <span>&nbsp;&nbsp;{{terms}} Term</span>
+    </div>
+    
+    <div class="col  text-black">
+      <strong>Session:</strong> <span>&nbsp;&nbsp;{{sessions}}</span>
+    </div>
+    
+    <div class="col  text-black">
+      <strong>Validated By:</strong> <span> &nbsp;&nbsp;OLHMS Admin</span>
+    </div>
+
+  </div>
+</section>
+
+
+                <!-- RESULT SUMMARY -->
+                <div class="p-2 bg-light rounded mb-2">
+                    <h6 class="fw-bold text-white mb-2" style="background:#f57c00; padding:4px 8px; border-radius:4px;">RESULT SUMMARY</h6>
+                    <div class="d-flex flex-wrap justify-content-between text-black" style="font-size:0.8rem;">
+                        <div><strong>Total:</strong> {{updates[0].totalScore}}</div>
+                        <div><strong>Average:</strong> {{updates[0].StudentPercentage  | number :'1.0-1'}}%</div>
+                        <div><strong>Grade:</strong> {{updates[0].grade}}</div>
+                        <div><strong>Student In Class:</strong> {{updates[0].TotalStudentINClass}}</div>
+                        <div><strong>Remark:</strong> <span class="badge bg-light">{{updates[0].Remarks}}</span></div>
+                    </div>
+                </div>
+
+                <!-- COGNITIVE TABLE -->
+                <h6 class="fw-bold text-uppercase mb-1" style="background:#0d47a1; color:white; padding:4px; border-radius:3px;">A. Cognitive Report</h6>
+                <div class="table-responsive custom-table mb-2">
+                                                    <table class="table" style="font-size: 9px !important;">
+                                                        <thead class="thead-light">
+                        <tr>
+                            <th>S/N</th><th>Subjects</th><th>1st CA</th><th>2nd CA</th><th>Exam</th><th>Total</th><th>Grade</th><th>Remark</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let itm of Scores; let i=index">
+                            <td>{{i+1}}</td>
+                            <td class="text-start">{{itm.Subject_Name}}</td>
+                            <td>{{itm.firstca}}</td>
+                            <td>{{itm.secondca}}</td>
+                            <!-- <td>{{itm.thirdca}}</td> -->
+                            <td>{{itm.Exam}}</td>
+                            <td>{{itm.Total}}</td>
+                            <td>{{itm.GRADE}}</td>
+                            <td>{{itm.Comment}}</td>
+                        </tr>            
+                    </tbody>
+                </table>
+            </div>
+                <!-- TRAITS -->
+                <div class="row mb-2 mt-2" style="font-size:0.8rem;">
+                    <div class="col-6">
+                        <h6 class="fw-bold text-white px-2 rounded p-1" style="background:#f57c00;">B. Affective Trait</h6>
+                        <ul class="report-list">
+                            <li><span class="label">Conduct:</span><span class="value">{{updates[0].Conducts}}</span></li>
+                            <li><span class="label">Assignments:</span><span class="value">{{updates[0].Assignment}}</span></li>
+                            <li><span class="label">Class Participation:</span><span class="value">{{updates[0].Participation}}</span></li>
+                            <li><span class="label">Finishes on Time:</span><span class="value">{{updates[0].Timing}}</span></li>
+                            <li><span class="label">Material Care:</span><span class="value">{{updates[0].Independently}}</span></li>
+                            <li><span class="label">Independent Work:</span><span class="value">{{updates[0].TakingCare}}</span></li>
+                        </ul>
+                    </div>
+                    <div class="col-6">
+                        <h6 class="fw-bold text-white px-2 rounded p-1" style="background:#0d47a1;">C. Psycho-Motive Trait</h6>
+                        <ul class="report-list">
+                            <li><span class="label">Regularity:</span><span class="value">{{updates[0].Regularity}}</span></li>
+                            <li><span class="label">Cleanliness:</span><span class="value">{{updates[0].Cleanliness}}</span></li>
+                            <li><span class="label">Punctuality:</span><span class="value">{{updates[0].Puntualiaty}}</span></li>
+                            <li><span class="label">Work Completion:</span><span class="value">{{updates[0].Completion}}</span></li>
+                            <li><span class="label">Instructions:</span><span class="value">{{updates[0].Instructions}}</span></li>    
+                            <li><span class="label">Attendance:</span> <span class="value">{{updates[0].PresentTImes}} / {{getTotalAttendance()|number}}
+
+
+</span> </li>           
+                        </ul>           
+                    </div>
+                </div>
+
+                <!-- REMARKS -->
+                <div class="border p-1 mb-1 text-black" style="border-color:#f57c00 !important; font-size:0.8rem;">
+                    <span class="text-black"><strong>Class Teacher:</strong> &nbsp; <em>{{updates[0].ClassRemark}}.</em></span><br>
+                    <span class="text-black mt-2"><strong>Head Teacher:</strong> <em> {{updates[0].HeadRemark || 'Awaiting Comment'}}</em></span>
+                </div>
+
+                <!-- NEXT TERM INFO -->
+                <div class="border p-2" style="border-color:#0d47a1; font-size:0.8rem;">
+                    <h6 class="fw-bold text-white px-2  rounded p-1 mb-1" style="background:#f57c00;">Next Term Information</h6>
+                    <p class="mb-0 text-black"><strong>Resumption:</strong> {{updates[0].Resumptiondate |date}} | &nbsp; <strong>Next Term Fee:</strong> ₦ {{updates[0].Nexttermfee | number}} |&nbsp; <strong>Other Fee:</strong> ₦ {{updates[0].otherfee|number}} | &nbsp;<strong>Total Fee:</strong> ₦ {{updates[0].TotalFee | number}}</p>
+                    <div class="text-end fw-bold text-success" style="font-size:0.9rem;">VALIDATED</div>
+                </div>
+                </div>
+
+
+
+
+
+                        </div>
+
+                    </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

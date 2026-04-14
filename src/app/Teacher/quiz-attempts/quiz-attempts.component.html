@@ -1,0 +1,193 @@
+<div class="row">
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-teacher-nav-bar></app-teacher-nav-bar>
+	<app-bread-cumb></app-bread-cumb>
+    <div class="content">
+		<div class="container">
+			<app-hero-section></app-hero-section>
+
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-teacher-side-bar></app-teacher-side-bar>
+                    </div>
+					<div class="col-lg-9">
+
+                        <div class="card" *ngIf="!QuizResult">
+                            <div class="p-4 row d-flex justify-content-center" >
+                      <div class="col-md-12 text-center mb-3 ">
+                        <div class="image">
+                          <img src="assets/img/logo1.png" alt="Quiz Logo" class="img-fluid mb-3" style="width:30%;">
+                        </div>
+                        <div class="col-md-12">
+                          <h3 class="fw-bold text-black mb-2">{{paramname | titlecase}}</h3>
+                          <small class="mb-3">
+                          This assessment is designed to evaluate your knowledge, skills, and competencies in {{paramname | lowercase}}. It aims to measure your preparedness and understanding in class teachings and drills.
+                          </small>
+                        </div>
+                      </div>
+                     <div class="progress mb-3 mt-2">
+  <div 
+    class="progress-bar progress-bar-striped bg-success" 
+    role="progressbar"
+    [style.width.%]="progressValue"
+    [attr.aria-valuenow]="progressValue"
+    aria-valuemin="0"
+    aria-valuemax="100">
+  </div>
+</div>
+        
+                      <div class="d-flex justify-content-around p-3 mb-2">
+                        <div class="score">
+                          <h1 class="badge bg-dark text-orange"> <i class="fa fa-star"></i> {{points}} points</h1>
+                        </div>
+                        <div class="quesstion-remain">
+                          <h4 class="badge bg-success text-white"> <i class="fa fa-question-circle"></i> Question {{currentQuestion + 1}} of {{GetAllQuestions.length}}</h4>
+                        </div>
+                        <div class="timertext-white "> 
+                          <h2 class="text-white badge bg-danger"> <i class="fa fa-clock-o text-orange"></i> {{counter}} Sec </h2>
+                        </div>
+                      </div>
+              
+                      <!-- Progress Bar -->
+                    
+              
+                      <!-- Question Display -->
+                      <div class="question">
+                        <div class="card2 shadow-sm" style="padding:19px; border-color: rgb(11, 99, 8);  cursor: none;">
+                          <h4> <span class="badge bg-light-info text-dark fw-bold">Question {{currentQuestion + 1}}: </span> 
+                            <small class="text-black" [innerHTML]="sanitizeHtml(GetAllQuestions[currentQuestion].question)"></small>
+                           <span class="d-flex mt-2 row justify-content-center align-items-center">
+                            <img [src]="GetAllQuestions[currentQuestion].qidImage" class="mt-2" style="width: 50%" alt="">
+                           </span>
+                          </h4>
+                        </div>                          
+                      </div>
+              
+                      <!-- Options -->
+                      <div class="options text-dark row mt-3">
+                        <ol class="list-unstyled">
+                          <li (click)="answer(currentQuestion,GetAllQuestions[currentQuestion]?.optiona)"  class="card cards shadow-sm p-3 mb-2"   [style.background-color]="color1" [style.color]="colortext" 
+                                 (click)="handleAnswerClick1(GetAllQuestions[currentQuestion].answer===GetAllQuestions[currentQuestion]?.optiona)"  > 
+                            <div [innerHTML]="GetAllQuestions[currentQuestion]?.optiona">
+                                 
+                            </div>
+                            <span class="row">
+                            <img [src]="GetAllQuestions[currentQuestion].optaImage" class="mt-2" style="width: 30%" alt="">
+                           </span>
+                          </li> 
+
+                          <li (click)="answer(currentQuestion,GetAllQuestions[currentQuestion]?.optionb)" [style.background-color]="color2" [style.color]="colortext" 
+                                 (click)="handleAnswerClick2(GetAllQuestions[currentQuestion].answer===GetAllQuestions[currentQuestion]?.optionb)" 
+                                 class="card cards shadow-sm p-3 mb-2" > 
+                            <div 
+                                 [innerHTML]="sanitizeHtml(GetAllQuestions[currentQuestion]?.optionb)">
+                            </div>
+                              <span class="row">
+                            <img [src]="GetAllQuestions[currentQuestion].optbImage" class="mt-2" style="width: 30%" alt="">
+                           </span>
+                          </li>    
+                          <li (click)="answer(currentQuestion,GetAllQuestions[currentQuestion]?.optionc)" [style.background-color]="color3" [style.color]="colortext" 
+                                 (click)="handleAnswerClick3(GetAllQuestions[currentQuestion].answer===GetAllQuestions[currentQuestion]?.optionc)" 
+                                 class="card cards shadow-sm p-3 mb-2" > 
+                            <div 
+                                 [innerHTML]="sanitizeHtml(GetAllQuestions[currentQuestion]?.optionc)">
+                            </div>
+                              <span class="row">
+                            <img [src]="GetAllQuestions[currentQuestion].optcImage" class="mt-2" style="width: 30%" alt="">
+                           </span>
+                          </li>    
+                          <li (click)="answer(currentQuestion,GetAllQuestions[currentQuestion]?.optiond)" [style.background-color]="color4" [style.color]="colortext" 
+                                 (click)="handleAnswerClick4(GetAllQuestions[currentQuestion].answer===GetAllQuestions[currentQuestion]?.optiond)" 
+                                 class="card cards shadow-sm p-3 mb-2" > 
+                            <div 
+                                 [innerHTML]="sanitizeHtml(GetAllQuestions[currentQuestion]?.optiond)">
+                            </div>
+                              <span class="row">
+                            <img [src]="GetAllQuestions[currentQuestion].optdImage" class="mt-2" style="width: 30%" alt="">
+                           </span>
+                          </li> 
+                        </ol>
+                      </div>
+              
+                      
+                    </div>
+                        </div>
+
+
+                         <div class ="row"  *ngIf="QuizResult">
+                    <div class="">
+                        <div class="card2 background shadow">
+                            <div class="col-md-12 text-center mt-3">
+                                        <img src="assets/img/logo1.png" class="mt-3" style="width:30%" alt="">
+                                    </div>
+                            <!-- Card Header -->
+                            <div class="card-header d-flex justify-content-center py-3" style="background:white; color:white;"  style="padding:30px; margin:10px">
+                                
+                                <div class="col-md-12 text-center mt-1">
+                                    <h3 class="fw-bold text-black mb-2">{{paramname | titlecase}}</h3>
+                                    <small class="text-black">Thank you for taking the assessment!, We appreciate your time and effort. Your responses have been successfully submitted and will be reviewed promptly. Best of luck, and we look forward to connecting with you soon!</small>
+                                  </div>
+                            </div>                        
+                            <!-- Card Body -->
+                            <div class="card-body"  style="padding:30px">
+                                <div class="row">                                    
+                                    <!-- Text Section -->
+                                    <div class="col-md-6 py-3">
+                                        <h4 class="card-title fw-bold mb-4 display-4 text-black">You have completed Your Quiz!</h4>
+                                        <p class="card-text  text-danger mb-3 fw-bold">
+                                            Here are your engagements:</p>
+                                        <!-- Scores Section -->
+                                        <div class="mb-2">
+                                            <div class="border-bottom mb-2">
+                                                 <h3>Total Questions: <strong>{{this.GetAllQuestions.length}}</strong></h3>   
+                                            </div>
+                                            <div class="border-bottom mb-2">
+                                              <h3>Total Attempts: <strong>{{wrongAnswer+correctAnswer}}</strong> </h3>
+                                            </div>
+                                            <div class="border-bottom mb-2">
+                                                <h3>  Total Wrong Attempts: <strong>{{wrongAnswer}}</strong> </h3>
+                                              </div>
+                                            <div class="border-bottom mb-2">
+                                              <h3>  Total Correct Attempts: <strong>{{correctAnswer}}</strong> </h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                  
+                        
+                                    <!-- Image Section -->
+                                    <div class="col-md-6 d-flex justify-content-center align-items-center">
+                                        <img src="assets/img/1.png" class="img-fluid rounded-circle" alt="Jubilation Image" style="max-width: 70%; height: auto;">
+
+                                    </div>
+                                   <div class="row d-flex">
+                                      <span class="text-center mt-3 mb-2">
+                                        <a class="btn btn-md btn-primary" href="javascript:void(0)" (click)="PostMCQSCore()"><i class="fa fa-check-circle"></i> &nbsp;<b>Save & Continue</b> </a>
+                                      </span>
+                                    <span class="text-center mt-3 mb-2">
+                                        <a class="btn btn-md btn-dark" href="/CourseModule"><i class="fa fa-refresh"></i> &nbsp;<b>Retake Test</b> </a>
+                                    </span>
+                                   </div>
+                                </div>
+                            </div>
+                        
+                            <!-- Card Footer -->
+                            <div class="card-footer" style="background:white; color:#23469d">
+                               
+                            
+                                  
+                                  
+                            </div>
+                        </div>
+                        
+                       </div>
+                </div>
+
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>

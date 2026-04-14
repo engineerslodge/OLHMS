@@ -1,0 +1,261 @@
+<div class="row">
+<app-admin-nav></app-admin-nav>
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+<div class="breadcrumb-bar text-center">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12 col-12">
+                            <span class="text-center mb-2">
+                                <img src="assets/img/logo1.png" style="width:12%" alt="">
+                            </span>
+							<h2 class="breadcrumb-title mb-2">Student Performance Analysis</h2>
+							<nav aria-label="breadcrumb">
+								<ol class="breadcrumb justify-content-center mb-0">
+									<li class="breadcrumb-item"><a href="/AdminBoard">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">
+                                        Student Grading Summary
+                                    </li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+				</div>
+</div>
+
+
+<div class="content">
+				<div class="container">
+					<div class="instructor-profile">
+						<div class="instructor-profile-bg ">
+							<img src="assets/img/bg/card-bg-01.png" class="instructor-profile-bg-1" alt="">
+						</div>
+						<div class="row align-items-center row-gap-3">
+								<div class="col-md-6">
+									<div class="d-flex align-items-center">
+										<span class="avatar flex-shrink-0 avatar-xxl bg-white avatar-rounded me-3 border border-white border-3 position-relative">
+											<img src="assets/img/schlogo2.png" alt="assets/img">
+											<span class="verify-tick"><i class="isax isax-verify5"></i></span>
+										</span>                                       
+										<div>
+                                            
+											<h5 class="mb-1 text-white d-inline-flex align-items-center">{{name}}<a href="#" class="link-light fs-16 ms-2"><i class="isax isax-edit-2"></i></a></h5>
+											<p class="text-light">{{email}}</p>
+                                            
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="d-flex align-items-center flex-wrap gap-3 justify-content-md-end">
+										<a href="/SchAdmission" class="btn btn-white rounded-pill">Admission List</a>
+										<a href="SchStudent" class="btn btn-secondary rounded-pill">Student Database</a>
+									</div>
+								</div>
+						</div> 
+					</div>
+          
+                    <div class="row">
+
+                      <div class="col-lg-3 theiaStickySidebar">
+                            <app-sidebar></app-sidebar>
+                      </div>
+
+                      <div class="col-lg-9">                            
+                  <div class="">
+                  <div class="report-container">
+  <!-- Header -->
+  <div class="report-header mb-2 p-3">
+    <h2>📚 Student Grading Analytics Report</h2>
+    <p class="subtitle mt-1 fs-9 text-black">This report provides insights into each student's grade performance, providing insight and summary for improvement.</p>
+  </div>
+     <!-- Chart Section -->
+ <div class="chart-section mt-2">
+  <h5 class="mb-4">📊 Average Score Comparison</h5>
+  <div class="bar-chart">
+    <div *ngFor="let itm of info" class="bar-row mb-1 d-flex align-items-center">
+      <span class="bar-label text-black fw-medium me-2" style="width:120px;">
+        {{ itm.full_name }}
+      </span>
+      <div class="bar flex-grow-1">
+        <div class="bar-fill text-white text-center"
+             [style.width.%]="itm.StudentPercentage"
+             [ngClass]="{
+               'bg-success': itm.StudentPercentage >= 70,
+               'bg-warning': itm.StudentPercentage >= 40 && itm.StudentPercentage < 70,
+               'bg-danger': itm.StudentPercentage < 40
+             }">
+          {{ itm.StudentPercentage | number:'1.0-2' }}%
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="col-md-4 mt-5">
+                                <small class="text-dark fw-bold">Search Students</small>
+									<div class="input-icon mb-3">
+										<span class="input-icon-addon">
+											<i class="isax isax-search-normal-14"></i>
+										</span>
+										<input type="email" class="form-control form-control-md" placeholder="Search" #searchText (input)="onInputChange2(searchText.value)" >
+									</div>
+							</div>
+  <div class="table-responsive custom-table mt-2">
+								<table class="table">
+									<thead class="thead-primary">
+    <tr>
+      <!-- <th>Student ID</th> -->
+      <th>Full Name</th>
+      <th>Term/Session</th>
+      <th>Total Score</th>
+      <th>Grade</th>
+      <th>Performance</th>
+       <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let itm of info">
+     
+      <td class="">
+        <b>{{ itm.full_name }}</b> <br>
+        <small class="fs-9 fs-normal">{{itm.StudentId}}</small>
+      </td>
+      <td class="fw-medium">
+        {{itm.terms}} Term  :  {{itm.sessions}} 
+      </td>
+      <td class="fw-medium">{{ itm.totalScore }} Point</td>
+      <td class="fw-medium">{{ itm.grade }}</td>
+      <td>
+        <div class="progress analytics-progress">
+          <div 
+            class="progress-bar"
+            role="progressbar"
+            [style.width.%]="itm.StudentPercentage"
+            [ngClass]="{
+              'bg-success': itm.StudentPercentage >= 70,
+              'bg-warning': itm.StudentPercentage >= 40 && itm.StudentPercentage < 70,
+              'bg-danger': itm.StudentPercentage < 40
+            }"
+            [attr.aria-valuenow]="itm.StudentPercentage"
+            aria-valuemin="0"
+            aria-valuemax="100">
+          </div>
+        </div>
+        <small>{{ itm.StudentPercentage | number:'1.0-2' }}%</small>
+      </td>
+      <td>
+        <button class="btn btn-primary btn-sm"  data-bs-toggle="modal" 
+        data-bs-target="#exampleModalCenter" (click)="find(itm.StudentId)">
+            <i class="fa fa-eye"></i>
+        </button>
+      </td>
+    </tr>
+  </tbody>
+  <tfoot >
+    <tr class="bg-light">
+      <td colspan="6" class="text-black bg-light small text-start">
+        <strong>Legend: &nbsp;</strong> 
+        <span class="text-success">Green ≥ 70%</span>, 
+        <span class="text-warning">Yellow 40–69%</span>, 
+        <span class="text-danger">Red &lt; 40%</span>
+      </td>
+    </tr>
+  </tfoot>
+</table>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+,
+
+
+
+
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-light">
+        <h6 class="modal-title " id="exampleModalLongTitle"> <i class="fa fa-eye"></i> Session Based Analysis</h6>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+       <div class="table-responsive custom-table mt-2">
+								<table class="table">
+									<thead class="thead-primary">
+    <tr>
+      <!-- <th>Student ID</th> -->
+      <th>Subject Name</th>
+      <th>First Term Score</th>
+      <th>Second Term Score</th>
+      <th>Third Term Score</th>
+      <th>Total Score</th>
+      <th>Grade</th>      
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let itm of info2" class="p-1">
+     
+      <td class="fs-10">
+        <b>{{ itm.Subject_Name }}</b>       
+      </td>
+      <td class="fw-medium fs-10">
+        {{itm.FirstTerm ?? 'No Record'}} 
+      </td>
+       <td class="fw-medium fs-10">
+        {{itm.SecondTerm ?? 'No Record'}} 
+      </td>
+       <td class="fw-medium fs-10">
+        {{itm.ThirdTerm ?? 'No Record'}} 
+      </td>
+      <td class="fw-medium fs-10">{{ itm.SumOfTerms }}</td>
+      <td>
+        <div class="progress analytics-progress">
+          <div 
+            class="progress-bar"
+            role="progressbar"
+            [style.width.%]="itm.Percentage"
+            [ngClass]="{
+              'bg-success': itm.Percentage >= 70,
+              'bg-warning': itm.Percentage >= 40 && itm.Percentage < 70,
+              'bg-danger': itm.Percentage < 40
+            }"
+            [attr.aria-valuenow]="itm.Percentage"
+            aria-valuemin="0"
+            aria-valuemax="100">
+          </div>
+        </div>
+        <small>{{ itm.Percentage | number:'1.0-2' }}%</small>
+      </td>      
+    </tr>
+  </tbody>
+  <tfoot >
+    <tr class="bg-light">
+      <td colspan="6" class="text-black bg-light small text-start">
+        <strong>Legend: &nbsp;</strong> 
+        <span class="text-success">Green ≥ 70%</span>, 
+        <span class="text-warning">Yellow 40–69%</span>, 
+        <span class="text-danger">Red &lt; 40%</span>
+      </td>
+    </tr>
+  </tfoot>
+</table>
+</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>     
+      </div>
+    </div>
+  </div>
+  
+</div>

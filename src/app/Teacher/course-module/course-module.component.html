@@ -1,0 +1,204 @@
+<div class="row">
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-teacher-nav-bar></app-teacher-nav-bar>
+	<app-bread-cumb></app-bread-cumb>
+    <div class="content">
+		<div class="container">
+			<app-hero-section></app-hero-section>
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-teacher-side-bar></app-teacher-side-bar>
+                    </div>
+                    <div class="col-lg-9  card p-4 shadow">
+                           <div class="page-title d-flex align-items-center justify-content-between">
+								<h5 class="fw-bold text-danger"><i class="fa fa-user-circle"></i> Learning Modules</h5>	
+                                 <div class="col-auto">
+                                    <a href="/TeacherBoard" class="btn btn-md btn-danger mt-0" > <i class="fa fa-plus-circle"></i> Homepage</a>
+                                    <!-- <button class="btn btn-md btn-primary mt-0" data-bs-toggle="modal" data-bs-target="#exampleModalCenter"> <i class="fa fa-plus-circle"></i> Create New</button> -->
+                                </div>							
+						</div>
+
+						  <div class="container text-center mb-5">
+    <img src="assets/img/cel.png" class="img-fluid mb-3" alt="Cartoon Welcome" style="max-width:350px;">
+    <h3 class="mb-2" style="color:#d21403; font-weight:700;">Hi, {{name}}! 👋</h3>
+    <p style="font-size:1.1rem; color:#bd0303;">
+      Welcome! Start by clicking any subject below to create a <strong>worksheet</strong> and <strong>study plan</strong> for students.
+    </p>
+	</div>
+   <!-- <div class="row g-3 mt-1 d-flex justify-content-center mb-4"> -->
+
+
+						<div class="row" *ngIf="courseinfo.length>0">
+							<small class="text-black mb-2">Learning Resources Created with Stats </small>
+								<div class="col-md-6 col-xl-4" *ngFor="let itm of courseinfo" >
+									<div class="card" style="border:1.5px solid rgb(252, 239, 239)">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-info-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/book.svg" alt=""  >
+												</span>
+												<div>
+													<span class="d-block text-black text-bold">{{itm.Subject}}</span>
+													<h4 class="fs-24 mt-1">{{itm.TopicCount}}</h4>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+						</div>
+                        <div class="row">
+								<div class="col-md-8">
+									<div class="mb-3">
+										<div class="dropdown">
+											<a href="javascript:void(0);" class="dropdown-toggle text-gray-6 btn  rounded border d-inline-flex align-items-center" data-bs-toggle="dropdown" aria-expanded="false">
+												Filter By Subjects
+											</a>
+											<ul class="dropdown-menu dropdown-menu-end p-3">
+												<li *ngFor="let itm of subjects">
+												<a href="javascript:void(0);"   (click)="onCourseClick(itm.Title)"class="dropdown-item rounded-1">{{ itm.Title }}</a>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-4" >
+									<div class="input-icon mb-3">
+										<span class="input-icon-addon">
+											<i class="isax isax-search-normal-14"></i>
+										</span>
+										<input type="email" class="form-control form-control-md" placeholder="Search" #searchText (input)="onInputChange2(searchText.value)">
+									</div>
+								</div>
+							</div>
+							<div class="course-grid">
+  <div class="course-card" *ngFor="let itm of course">
+    <div class="card-img">
+      <img [src]="itm.imageurl" alt="{{itm.Topic}}">
+    </div>
+    <div class="card-content">
+      <h5 class="course-title">{{ itm.Topic }}</h5>
+      <p class="course-subtitle">{{ itm.Subject }} | {{ itm.Type }}</p>
+      <div class="card-buttons">
+        <a href="Curriculum?Id={{itm.CourseID}}" class="btn btn-learn">
+          <i class="fa fa-play me-1"></i> Learn
+        </a>
+        <a href="QuizResult?ref={{itm.CourseID}}" class="btn btn-review">
+          <i class="fa fa-eye me-1"></i> Review
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+						
+                    </div>
+
+                    <!--  -->
+
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<app-adminfooter></app-adminfooter>
+
+
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Add Learning Materials</h5>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+       <div class="row">
+         <div class="mb-3 col-md-6">
+                <label for="title" class="form-label fw-bold">Choose Subjects</label>
+               <select name="" class="form-control" id="" #subject>
+                <option value="">Select</option>
+                <option value="{{itm.Title}}" *ngFor="let itm of subjects">{{itm.Title}}</option>
+               </select>
+            </div>
+            <div class="mb-3 col-md-6">
+                <label for="title" class="form-label fw-bold">Topic Modules</label>
+                <input type="text" class="form-control" id="title" name="title" placeholder="ex. Wk1 - Topic Outline" required #topic>
+            </div>
+
+            <div class="mb-3">
+                <label for="content" class="form-label fw-bold">Course Objectives</label>
+                <st-editor [config]="config" id="myTextArea" [(ngModel)]="editorContent"></st-editor>
+
+            </div>            
+
+            <div class="mb-3 col-md-4">
+                <label for="expiresDate" class="form-label fw-bold">Course Visibility</label>
+                <select name="" class="form-control" id="" #type>
+                    <option value="">Select</option>
+                    <option value="Private">Private</option>
+                    <option value="Public">Public</option>
+                </select>
+            </div>
+
+            <div class="mb-3 col-md-4">
+                <label for="attachments" class="form-label fw-bold">Cover Page</label>
+                <input type="file" class="form-control" id="attachments" name="attachments" placeholder="File names or URLs" #profile (change)="onFileSelected($event)">
+            </div>
+
+            <button type="submit" class="btn btn-primary" (click)="PostCourse(subject.value,topic.value,type.value)">Submit Announcement</button>
+
+
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>     
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+
+<!-- Delete Modal -->
+			<div class="modal fade" id="delete_modal">
+				<section *ngIf="loader2">
+					<div class="overlay-spinner">
+						<div class="spinner"></div>
+					</div>    
+				</section>
+								<div class="modal-dialog modal-dialog-centered">
+					<div class="modal-content">
+						<div class="modal-body text-center custom-modal-body">
+							<span class="avatar avatar-lg bg-danger-transparent rounded-circle mb-2">
+								<i class="isax isax-trash fs-24 text-danger"></i>
+							</span>
+							<div>
+								<h4 class="mb-2">Delete Course</h4>
+								<p class="mb-3">Are you sure you want to delete course?</p>
+								<div class="d-flex align-items-center justify-content-center">
+									<a href="javascript:void(0);" class="btn bg-gray-100 rounded-pill me-2" data-bs-dismiss="modal">Cancel</a>
+									<button  (click)="DeleteCourse()" class="btn btn-secondary rounded-pill">Yes, Delete</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- /Delete Modal -->
+
+

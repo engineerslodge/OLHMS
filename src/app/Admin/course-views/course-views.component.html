@@ -1,0 +1,233 @@
+<div class="row">
+<app-admin-nav></app-admin-nav>
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+<div class="breadcrumb-bar text-center">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12 col-12">
+                            <span class="text-center mb-2">
+                                <img src="assets/img/logo1.png" style="width:12%" alt="">
+                            </span>
+							<h2 class="breadcrumb-title mb-2">Admin Staff Access Portal</h2>
+							<nav aria-label="breadcrumb">
+								<ol class="breadcrumb justify-content-center mb-0">
+									<li class="breadcrumb-item"><a href="/AdminBoard">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">Classroom Account</li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+				</div>
+</div>
+		<div class="container">
+            <div class="content">
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+                    <app-sidebar></app-sidebar>
+                    </div>
+					   <div class="col-lg-9">
+                          <div class="row mt-4">
+                            <div class="">
+                                <div class="card-header bg-primary p-3">
+                                    <h5 class="fw-bold text-white"><i class="fa fa-book"></i> {{info[0].Subject | titlecase}} :  {{info[0].Topic}}</h5>
+                                </div>
+                            </div>
+                                <span class="mt-3">
+                                    <a href="Lessons" class="mt-3 btn btn-primary btn-md">
+                                        <i class="fa fa-arrow-left"></i>  Go back to CourseList
+                                    </a>
+                                </span>
+                        <div class="col-lg-12 mt-3">
+                            <h4>{{info[0].Title}}</h4>
+							
+                           <div class="course-page-content pt-0">
+                              <div class="card mb-4">
+                                <div class="card-body">
+                                    <h5 class="mb-3">Overview</h5>
+                                   <span [innerHTML]="info[0].description"></span>
+                                </div>
+                              </div>
+                            <div class="banner-wrapper">
+                            <img src="{{info[0].imageurl}}" alt="img" class="banner-img">
+                            <div class="banner-overlay">
+                                <h5>{{info[0].Title}}</h5>
+                                <small>{{info[0].EntryDate | date}}</small>
+                            </div>
+                            </div>
+                                                        <div class="card mb-4">
+                                <div class="card-body">
+                                <div class="d-flex justify-content-between flex-wrap mb-2">
+                              <h5 class="subs-title mb-2 mb-sm-3">Lecture Content</h5>
+
+                              <small class="text-black">
+                                    Expand the dropdown to access items and course materials                              </small>
+                             	<!-- <div>
+									<a href="javascript:void(0);" class="btn btn-danger d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#add_announcement3">
+										<i class="isax isax-add-circle me-1"></i>Add Media  Resources
+									</a>
+								</div> -->
+                            </div>
+                            <div class="accordion accordion-customicon1 accordions-items-seperate p-0" id="accordioncustomicon1Example">
+                                <div class="accordion-item" data-aos="fade-up">
+                                    <h2 class="accordion-header" id="headingcustomicon1One">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsecustomicon1One" aria-expanded="false" aria-controls="collapsecustomicon1One">
+                                      <div>  Lecture  Notes  <span class="badge bg-primary"> {{docsInfo.length}}</span></div> <i class="fa-solid fa-chevron-down"></i>
+                                        </button>
+                                    </h2>
+                                    <div id="collapsecustomicon1One" class="accordion-collapse collapse" aria-labelledby="headingcustomicon1One" data-bs-parent="#accordioncustomicon1Example">
+                                        <div class="accordion-body p-0">
+                                            <ul>
+                                                <li class="p-4 px-3 d-flex justify-content-between" *ngFor="let itm of docsInfo">
+                                                    <p class="mb-0"><img class="me-2" src="assets/img/icons/book.svg" alt="img">{{itm.Title}}</p>   
+                                                   <div class="d-flex gap-xl-2 gap-1">
+
+                                                    <button (click)="Clicks(itm)" data-bs-toggle="modal" data-bs-target="#add_announcement2" class="btn btn-sm btn-info"> 
+                                                        <i class="fa fa-eye"></i> View                                                      </button>
+
+                                                
+
+                                                    <p class="mb-0 text-black">{{itm.Entrydate|date}}</p>
+                                                   </div>
+                                                </li>                           
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item" data-aos="fade-up" data-aos-delay="250">
+                                    <h2 class="accordion-header" id="headingcustomicon1Two">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsecustomicon1Two" aria-expanded="false" aria-controls="collapsecustomicon1Two">
+                                       <div> Lecture Videos <span class="badge bg-danger"> {{docsInfo.length}}</span></div> <i class="fa-solid fa-chevron-down"></i>
+                                        </button>
+                                    </h2>
+                                    <div id="collapsecustomicon1Two" class="accordion-collapse collapse" aria-labelledby="headingcustomicon1Two" data-bs-parent="#accordioncustomicon1Example">
+                                        <div class="accordion-body p-0">
+                                            <ul>
+
+                                                     <li class="p-4 px-3 d-flex justify-content-between" *ngFor="let itm of vidinfo">
+                                                    <p class="mb-0"><img class="me-2" src="assets/img/icons/play.svg" alt="img">{{itm.Title}}</p>   
+                                                   <div class="d-flex gap-xl-2 gap-1">
+
+                                                    <button (click)="Clicks(itm)" data-bs-toggle="modal" data-bs-target="#add_announcement2" class="btn btn-sm btn-info"> 
+                                                        <i class="fa fa-eye"></i> View                                                      </button>
+
+                                                    <p class="mb-0 text-black">{{itm.Entrydate|date}}</p>
+                                                   </div>
+                                                </li>                                      
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item" data-aos="fade-up" data-aos-delay="300">
+                                    <h2 class="accordion-header" id="headingcustomicon1Three">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsecustomicon1Three" aria-expanded="false" aria-controls="collapsecustomicon1Three">
+                                      <div>  Lectures Audio <span class="badge bg-primary"> {{audioinfo.length}}</span></div>  <i class="fa-solid fa-chevron-down"></i>
+                                        </button>
+                                    </h2>
+                                    <div id="collapsecustomicon1Three" class="accordion-collapse collapse" aria-labelledby="headingcustomicon1Three" data-bs-parent="#accordioncustomicon1Example">
+                                        <div class="accordion-body p-0">
+                                            <ul>
+                                                
+                                                
+                                                     <li class="p-4 px-3 d-flex justify-content-between" *ngFor="let itm of audioinfo">
+                                                    <p class="mb-0"><img class="me-2" src="assets/img/icons/play.svg" alt="img">{{itm.Title}}</p>   
+                                                   <div class="d-flex gap-xl-2 gap-1">
+
+                                                    <button (click)="Clicks(itm)" data-bs-toggle="modal" data-bs-target="#add_announcement2" class="btn btn-sm btn-info"> 
+                                                        <i class="fa fa-eye"></i> View                                                      </button>
+
+                                                    
+
+                                                    <p class="mb-0 text-black">{{itm.Entrydate|date}}</p>
+                                                   </div>
+                                                </li>                                  
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item mb-0" >
+                                    <h2 class="accordion-header" id="headingcustomicon1Four">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsecustomicon1Four" aria-expanded="false" aria-controls="collapsecustomicon1Four">
+                                        <div> Assignments and Quizes  <span class="badge bg-info"> {{getdatas.length}}</span></div> <i class="fa-solid fa-chevron-down"></i>
+                                        </button>
+                                    </h2>
+                                    <div id="collapsecustomicon1Four" class="accordion-collapse collapse" aria-labelledby="headingcustomicon1Four" data-bs-parent="#accordioncustomicon1Example">
+                                        <div class="accordion-body p-0">
+                                            <ul>
+                                                <li class="p-4 px-3 d-flex justify-content-between" *ngFor="let itm of getdatas">
+                                                    <p class="mb-0"><img class="me-2" src="assets/img/icons/book.svg" alt="img">{{itm.QuizName}}</p>   
+                                                   <div class="d-flex gap-xl-5 gap-3">
+                                                    <a href="QuizChecks?ref={{itm.CourseId}}&Id={{itm.QuizName}}" class="btn btn-dark btn-sm">Take Quiz Test Now</a>
+                                                    <!-- <p class="mb-0">{{itm.Questions}} Questions</p> -->
+                                                   </div>
+                                                </li>                              
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                               
+                            </div>
+                            </div>
+                              </div>
+                              
+                           </div>
+                        </div>
+                       
+                    </div>
+				</div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+
+
+
+            <!-- Add Announcement -->
+			<div class="modal fade bg-primary" id="add_announcement2">
+				<div class="modal-dialog modal-dialog-centered modal-lg" data-backdrop="static">
+                    <section *ngIf="loader2">
+                        <div class="overlay-spinner">
+                            <div class="spinner"></div>
+                        </div>    
+                    </section>
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="fw-bold">{{retrieve.Title}} </h5>
+							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+								<i class="isax isax-close-circle5"></i>
+							</button>
+						</div>
+						<div>
+							<div class="modal-body">
+                                 <img src="assets/img/logo1.png" style="width:25%" alt="">
+                                <div class="row" style="padding: 10px; margin:4px">
+                                   
+                                  <div class="card shadow-sm" style="padding:15px" >
+                                    <h3>Lesson Information</h3>
+                                    <hr>
+                                    <div class="mb-3 text-black" [innerHTML]="retrieve.LessonNote">                                        
+                                    </div>
+                                  </div>
+                                          
+                                </div>
+                                <div class="row" *ngIf="retrieve.VideoUrl">                                 
+                                  <video width="400" controls [attr.src]="videoUrl">
+                                    Your browser does not support HTML5 video.
+                                    </video>
+                                </div>
+							</div>
+							<div class="modal-footer">
+								<button class="btn bg-gray-100 rounded-pill me-2" type="button" data-bs-dismiss="modal">Cancel</button>								
+							</div>
+						</div>
+					</div>
+				</div>
+            </div>
+	
+			<!-- /Add Announcement -->
+    

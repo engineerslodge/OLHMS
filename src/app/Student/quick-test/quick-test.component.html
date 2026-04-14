@@ -1,0 +1,68 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-student-nav></app-student-nav>
+    <app-studentbread></app-studentbread>
+    <div class="content">
+		<div class="container">
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-student-sidebar></app-student-sidebar>
+                    </div>
+			<div class="col-lg-9">
+                      <div class="card shadow-lg border-0 rounded-4">
+  <!-- Card Header -->
+  <div class="card-header bg-primary text-white text-center rounded-top-4">
+    <h5 class="mb-0 text-white">⚡ Available Quick Tests</h5>
+    <small class="fst-italic">Select a test to challenge your brain 🧠</small>
+  </div>
+
+  <!-- Card Body -->
+  <div class="card-body">
+    <!-- Instruction -->
+    <div class="alert alert-info d-flex align-items-center" role="alert">
+      <i class="bi bi-info-circle-fill me-2 fs-4 text-primary"></i>
+      <div>
+        Click on <strong>"Take Test"</strong> to begin. You can retake any test as many times as you like!
+      </div>
+    </div>
+
+      <div class="col-md-12 mb-2 mt-1">
+          <input type="text" class="form-control" placeholder="Search Information Here" (input)="onInputChange(search.value)" #search>
+      </div>
+    <!-- Table -->
+     <div class="table-responsive custom-table mt-2 mb-2">
+        <table class="table" style="font-size: 9px !important;">
+          <thead class="thead-light">
+          <tr>
+            <th>#</th>
+            <th>📝 Subject</th>
+            <th>🎯 Topic</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let test of info; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ test.Subject}}</td>
+            <td>{{ test.Topic }}</td>         
+            <td>
+              <a class="btn btn-primary btn-sm rounded-pill" href="QuickExam?ref={{test.CourseId}}&Id={{test.QuizName}}" >
+                🚀 Take Test
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

@@ -1,0 +1,149 @@
+<div class="row">
+<app-admin-nav></app-admin-nav>
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+<div class="breadcrumb-bar text-center">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12 col-12">
+                            <span class="text-center mb-2">
+                                <img src="assets/img/logo1.png" style="width:12%" alt="">
+                            </span>
+							<h2 class="breadcrumb-title mb-2">Enrollment List </h2>
+							<nav aria-label="breadcrumb">
+								<ol class="breadcrumb justify-content-center mb-0">
+									<li class="breadcrumb-item"><a href="/AdminBoard">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">Admission List</li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+				</div>
+</div>
+
+<div class="content">
+				<div class="container">
+					<div class="instructor-profile">
+						<div class="instructor-profile-bg">
+							<img src="assets/img/bg/card-bg-01.png" class="instructor-profile-bg-1" alt="">
+						</div>
+						<div class="row align-items-center row-gap-3">
+								<div class="col-md-6">
+									<div class="d-flex align-items-center">
+										<span class="avatar flex-shrink-0 avatar-xxl bg-light avatar-rounded me-3 border border-white border-3 position-relative">
+											<img src="assets/img/schlogo2.png" alt="assets/img">
+											<span class="verify-tick"><i class="isax isax-verify5"></i></span>
+										</span>                                       
+										<div>
+                                            
+											<h5 class="mb-1 text-white d-inline-flex align-items-center">{{name}}<a href="#" class="link-light fs-16 ms-2"><i class="isax isax-edit-2"></i></a></h5>
+											<p class="text-light">{{email}}</p>
+                                            
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="d-flex align-items-center flex-wrap gap-3 justify-content-md-end">
+										<a href="/SchAdmission" class="btn btn-white rounded-pill">Admission List</a>
+										<a href="SchStudent" class="btn btn-secondary rounded-pill">Student Database</a>
+									</div>
+								</div>
+						</div> 
+					</div>
+					<div class="row">
+
+                      <div class="col-lg-3 theiaStickySidebar">
+                            <app-sidebar></app-sidebar>
+                      </div>
+                      <div class="col-lg-9">
+                       	<div class="row mb-3">
+							<div class="container bg-primary p-3" style="border-radius: 10px;">
+								<h6 class="text-white">Welcome to OLHMS School Admission Portal!</h6>
+							</div>
+						</div>
+                         <div class="row ">                          
+                            <div class="col-md-4">
+                                <small class="text-dark">Search Students</small>
+									<div class="input-icon mb-3">
+										<span class="input-icon-addon">
+											<i class="isax isax-search-normal-14"></i>
+										</span>
+										<input type="email" class="form-control form-control-md" placeholder="Search" #searchText (input)="onInputChange2(searchText.value)" >
+									</div>
+							</div>
+                            <div class="col-md-8">
+                            <div class="row ">
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-dark mt-4" (click)="GetAllStudents()"> <i class="fa fa-plus-circle"></i> All</button>
+                                </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-danger mt-4" (click)="topaz('topaz')"><i class="fa fa-user-circle"></i> Topaz</button>
+                                </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-info mt-4"  (click)="topaz('emerald')"> <i class="fa fa-user-circle"></i> Emerald </button>
+                                </div>
+                                 <div class="col-auto">
+                                    <button class="btn btn-md btn-primary mt-4"  (click)="topaz('virtual')"><i class="fa fa-user-circle"></i> TeachSmart</button>
+                                </div>
+                            </div>
+                            </div>
+						</div>
+							<div class="table-responsive custom-table">
+								<table class="table">
+									<thead class="thead-light">
+										<tr>
+											<th>Student ID</th>
+											<th>Student Name</th>
+											<th>Date of Birth</th>
+											<th>Gender</th>
+											<th>Class</th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr *ngFor="let itm of admission | paginate: { itemsPerPage: pageSize, currentPage: currentPage, totalItems: totalItems } let i=index;">
+											<td><a href="Details?ref={{itm.StudentUsername}}" class="text-primary">{{itm.StudentUsername}}</a></td>
+											<td>
+												<div class="d-flex align-items-center">
+													<a href="Details?ref={{itm.StudentUsername}}" class="avatar avatar-md avatar-rounded flex-shrink-0 me-2">
+														<img src="{{itm.passport_url}}" alt="">
+													</a>
+													<a href="Details?ref={{itm.StudentUsername}}"><p class="fs-14">{{itm.full_name}}</p></a>
+												</div>
+											</td>
+											<td>{{itm.date_of_birth |date}}</td>
+											<td>
+												{{itm.sex}}
+											</td>
+											<td>{{itm.StudentCurrentClass}}</td>
+											<td>
+												<div class="d-flex align-items-center">
+													<a href="Details?ref={{itm.StudentUsername}}" class="d-inline-flex fs-14 me-1 action-icon"><i class="isax isax-eye"></i></a>
+													<!-- <a href="#" class="d-inline-flex fs-14 action-icon"><i class="isax isax-messages-3"></i></a> -->
+                                        			<a href="javascript:void(0)" class="d-inline-flex fs-14 action-icon" (click)="DeleteStudent(itm.id)"><i class="fa fa-trash"></i></a>
+
+												</div>
+											</td>
+										</tr>
+									</tbody>
+                                     <div class=" d-flex justify-content-center align-items-center" >
+                            <pagination-controls (pageChange)="onPageChange($event)"></pagination-controls>
+                        </div>
+								</table>
+							</div>
+                      </div>
+
+
+                    </div>
+
+
+</div>
+
+
+</div>
+<app-adminfooter></app-adminfooter>
+</div>

@@ -1,0 +1,71 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+<app-admin-nav></app-admin-nav>
+    <div class="content">
+		<div class="container">
+					<div class="row">
+                     <div class="col-lg-3 theiaStickySidebar">
+					<app-sidebar></app-sidebar>
+                    </div>
+					   <div class="col-lg-9">
+                             <div class="row">
+					  <div class="">              
+						<div class="card" id="reportCard" #printSection>
+              
+                         
+							<div class="card-header bg-primary d-flex justify-content-between align-items-center">
+                                <h6 class="fw-bold text-light mb-1">
+                                    <i class="fa fa-tags"></i> Payment History on Order - {{paymentref}}
+                                </h6>
+
+                                
+                            </div>
+                             <div class="card-body">
+                                   <h6 class="fw-bold text-primary mb-3">
+                                    <i class="fa fa-user"></i> Student Name:  {{name2}}
+                                </h6>
+                               <span class="mb-3 text-center"  style="cursor: pointer;">
+                                   <img src="assets/img/logo1.png" style="width:20%" alt="">
+                                </span>
+                               
+                                       <div class="table-responsive custom-table mt-2 mb-2">
+                                                    <table class="table" style="font-size: 9px !important;">
+                                                        <thead class="thead-light">
+                        <tr>
+                           <th>S/N</th><th>Order Date</th><th>Product Name</th>
+                           <th>Product Price</th> 
+                           <th>Cart Items</th> 
+                           <!-- <th></th>  -->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let itm of info2; let i=index">                          
+                            <td>{{i+1}}</td>
+                            <td class="text-start">{{itm.OrderDate | date}}</td>
+                            <td>{{itm.ProductName}}</td>
+                            <td>₦ {{itm.ProductValue |number}}</td>
+                            <td>{{itm.ProductQuantity |number}} Items</td>                                                       
+                        </tr>            
+                    </tbody>
+                </table>
+            </div>
+            <h6 class="mt-4 fw-bold">Total Invoice Payment : ₦  {{totalpay |number:'1.0-1' }}</h6>
+
+            <div class="col-md-12 mt-3">               
+
+                <button class="btn btn-sm btn-dark" (click)="downloadPDF()">
+                   <i class="fa fa-print"></i> Print PDF
+                </button>
+            </div>
+                            </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

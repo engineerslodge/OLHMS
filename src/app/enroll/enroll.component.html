@@ -1,0 +1,215 @@
+<div class="main-wrapper">
+    		<!-- Main Wrapper -->
+<section *ngIf="loader">
+    <div class="overlay-spinner"  >
+        <div class="spinner"></div>
+    </div>    
+</section>
+            <div class="login-content">
+                <div class="row">
+                    <!-- Login Banner -->
+                    <div class="col-md-6 login-bg  d-lg-flex">
+                        <div class="login-carousel">
+                            <div>
+                                <div class="login-carousel-section mb-3">
+                                    <div class="login-banner">
+                                        <img src="assets/img/auth/auth-1.svg" class="assets/img-fluid" alt="Logo">
+                                    </div>
+                                   <div class="mentor-course text-center py-4">
+                                        <h3 class="mb-3">
+                                            Welcome to <strong style="color: #e05617">Our Lady of Hope  </strong> <br>Montessori School
+                                            <!-- <span class="text-secondary">Virtual Learning Courses</span> -->
+                                        </h3>
+                                        <p class="text-muted px-2">
+                                            Our Lady of Hope Montessori School blends timeless Montessori values with modern virtual learning. 
+                                            Our courses offer flexible, student-focused education—rooted in excellence, delivered with care.
+                                        </p>
+                                    </div>
+
+                                </div>
+                            </div>                          
+                        </div>
+                    </div>
+                    <!-- /Login Banner -->
+        
+                    <div class="col-md-6 login-wrap-bg">
+                        <!-- Login -->
+                        <div class="login-wrapper2">
+                            <div class="" style="margin:20px">
+                                <div class="w-100">                                    
+                                    <div class="row">
+                                        
+                                        <div class="container-fluid bg-white p-5 rounded shadow">
+
+                                            <div class="text-center d-flex justify-content-center align-items-center">
+                                                  <img src="assets/img/logo1.png" style="width:210px" class="assets/img-fluid text-center" alt="Logo">     
+                                            </div>
+
+                               
+                                <h6 class="text-center text-primary mb-4 mt-3">Application for Admission</h6>
+
+                                <form>
+                                <!-- Child's Personal Details -->
+                                <h6 class="mb-2">Child's Personal Details</h6>
+                                <div class="mb-3 col-md-12">
+                                    <label>Full Name</label>
+                                    <input type="text" class="form-control" placeholder="FullName" #fnames>
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Sex</label>
+                                    <select class="form-control" #gender>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Date of Birth</label>
+                                    <input type="date" class="form-control" #dob>
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>State of Origin</label>
+                                    <input type="text" class="form-control" #origin placeholder="State of Origin ">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Nationality</label>
+                                    <input type="text" class="form-control" #nationality placeholder="Nationality">
+                                </div>
+
+                                <!-- Parent / Guardian Info -->
+                                <h6 class="mt-4 mb-3">Parent / Guardian Details</h6>
+                                <div class="mb-3 col-md-12">
+                                    <label>Father's Name</label>
+                                    <input type="text" class="form-control" #fname placeholder="Father's Name">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Father's Mobile</label>
+                                    <input type="text" class="form-control" placeholder="Father's Mobile" #fmobile>
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Mother's Name</label>
+                                    <input type="text" class="form-control" #mname placeholder="Mother's Name">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Mother's Mobile</label>
+                                    <input type="text" class="form-control" #mmobile placeholder="Mother's Mobile">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Residential Address</label>
+                                    <input type="text" class="form-control" #residentaddress placeholder="Residential Address">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Parent Email Address</label>
+                                    <input type="email" class="form-control" #parentemail placeholder="Email Address">
+                                </div>
+                                <!-- Academic Details -->
+                                <h6 class="mt-4 mb-3">Academic Details</h6>
+                                <div class="mb-3 col-md-12">
+                                    <label>Previous School</label>
+                                    <input type="text" class="form-control" #pschool placeholder="Previous School">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Previous Class</label>
+                                   <select name="" class="form-control" id="" #classes>
+                                        <option value="Creche">Creche</option>
+                                        <option value="Toddlers">Toddlers</option>
+                                        <option value="Infant Community 1">Infant Community 1</option>
+                                        <option value="Infant Community 2">Infant Community 2</option>
+                                        <option value="Nursery 1">Nursery 1</option>
+                                        <option value="Nursery 2">Nursery 2</option>
+                                        <option value="Grade 1">Grade 1</option>
+                                        <option value="Grade 2">Grade 2</option>
+                                        <option value="Grade 3">Grade 3</option>
+                                        <option value="Grade 4">Grade 4</option>
+                                        <option value="Grade 5">Grade 5</option>
+                                   </select>
+                                </div>
+
+                                <!-- Emergency Information -->
+                                <h6 class="mt-4 mb-3">Emergency Information</h6>
+                                <div class="mb-3 col-md-12">
+                                    <label>Contact (if parents cannot be reached)</label>
+                                    <input type="text" class="form-control" #emergencyname placeholder="FullName">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Phone</label>
+                                    <input type="text" class="form-control" #emergencyphone placeholder="Phone">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Relationship</label>
+                                    <input type="text" class="form-control" #relationship placeholder="Relationship">
+                                </div>
+
+                                <!-- Health Info -->
+                                <h6 class="mt-4 mb-3">Health Information</h6>
+                                <div class="mb-3 col-md-12">
+                                    <label>Health Matters</label>
+                                    <input type="text" class="form-control" #health placeholder="Health Matters">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>State the nature of any disability or ailment</label>
+                                    <textarea class="form-control" rows="3" placeholder="State of the Nature" #disability></textarea>
+                                </div>
+
+                                <!-- Passport Photo -->
+                                <div class="mb-3 col-md-12">
+                                    <label>Passport Photo</label>
+                                    <input type="file" class="form-control" id="profilePic" #profile (change)="onFileSelected($event)">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Enrollment Class</label>
+                                   <select name="" class="form-control" id="" #enroll>
+                                        <option value="Creche">Creche</option>
+                                        <option value="Toddlers">Toddlers</option>
+                                        <option value="Infant Community 1">Infant Community 1</option>
+                                        <option value="Infant Community 2">Infant Community 2</option>
+                                        <option value="Nursery 1">Nursery 1</option>
+                                        <option value="Nursery 2">Nursery 2</option>
+                                        <option value="Grade 1">Grade 1</option>
+                                        <option value="Grade 2">Grade 2</option>
+                                        <option value="Grade 3">Grade 3</option>
+                                        <option value="Grade 4">Grade 4</option>
+                                        <option value="Grade 5">Grade 5</option>
+                                   </select>
+                                </div>
+                                 <div class="mb-3 col-md-12">
+                                    <label>Enrollment Center</label>
+                                   <select name="" class="form-control" id="" #center>
+                                        <option value="Topaz">Topaz Center</option>
+                                        <option value="Emerald">Emerald Center</option>
+                                        <option value="Virtual">Virtual Schooling</option>                                        
+                                   </select>
+                                </div>
+                                <!-- Declaration -->
+                                <h6 class="mt-4 mb-3">Declaration</h6>
+                                <p>I declare that the information provided is true. I understand that misrepresentation may lead to withdrawal of admission.</p>
+                                <div class="mb-3 col-md-12">
+                                    <label>Signature of Parent/Guardian</label>
+                                    <input type="text" class="form-control" placeholder="Parent Name" #signature>
+                                </div>
+                                  <div class="alert alert-warning mt-1" role="alert">
+                                <strong>By continuing on this portal, you acknowledge and agree to the following terms and conditions:</strong>
+                                <ul class="mt-2 ps-4" style="list-style-type: disc;">                   
+                                    <li class="mb-1">You permit the school to photograph your child during activities for use in publications, newsletters, and digital media.</li>
+                                    <li class="mb-1">You understand and accept the admission procedure including form submission, readiness evaluation, and required documentation.</li>
+                                    <li class="mb-1">You acknowledge that the prospectus purchase is the first step toward admission and is valid for one year from the date of purchase.</li>
+                                </ul>
+                                </div>
+                                <div class="text-center mt-4">
+                                    <button type="submit" class="btn btn-primary mt-2"   (click)="submit(fnames.value,gender.value,dob.value, origin.value,nationality.value,fname.value,fmobile.value,mname.value,mmobile.value,residentaddress.value,pschool.value,classes.value,emergencyname.value,emergencyphone.value,relationship.value,health.value,disability.value,signature.value,enroll.value,center.value,parentemail.value)"><i class="fa fa-unlock"></i> Submit Application</button>  &nbsp;&nbsp;                                     
+                                    <a type="submit" href="/Home" class="btn btn-danger mt-2"> <i class="fa fa-lock"></i> Homepage</a>
+                                </div>
+                                </form>
+                            </div>
+                                    </div>
+
+
+        
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+</div>
+	   <!-- /Main Wrapper -->
+

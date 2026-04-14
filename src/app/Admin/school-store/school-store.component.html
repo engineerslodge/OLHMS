@@ -1,0 +1,283 @@
+<div class="row">
+<app-admin-nav></app-admin-nav>
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+<div class="breadcrumb-bar text-center">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12 col-12">
+                            <span class="text-center mb-2">
+                                <img src="assets/img/logo1.png" style="width:12%" alt="">
+                            </span>
+							<h2 class="breadcrumb-title mb-2">Shop Store</h2>
+							<nav aria-label="breadcrumb">
+								<ol class="breadcrumb justify-content-center mb-0">
+									<li class="breadcrumb-item"><a href="/AdminBoard">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">
+                                        Product Listing
+                                    </li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+				</div>
+</div>
+
+
+<div class="content">
+				<div class="container">
+					<div class="instructor-profile">
+						<div class="instructor-profile-bg">
+							<img src="assets/img/bg/card-bg-01.png" class="instructor-profile-bg-1" alt="">
+						</div>
+						<div class="row align-items-center row-gap-3">
+								<div class="col-md-6">
+									<div class="d-flex align-items-center">
+										<span class="avatar flex-shrink-0 avatar-xxl bg-light avatar-rounded me-3 border border-white border-3 position-relative">
+											<img src="assets/img/schlogo2.png" alt="assets/img">
+											<span class="verify-tick"><i class="isax isax-verify5"></i></span>
+										</span>                                       
+										<div>
+                                            
+											<h5 class="mb-1 text-white d-inline-flex align-items-center">{{name}}<a href="#" class="link-light fs-16 ms-2"><i class="isax isax-edit-2"></i></a></h5>
+											<p class="text-light">{{email}}</p>
+                                            
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="d-flex align-items-center flex-wrap gap-3 justify-content-md-end">
+										<a href="/SchAdmission" class="btn btn-white rounded-pill">Admission List</a>
+										<a href="SchStudent" class="btn btn-secondary rounded-pill">Student Database</a>
+									</div>
+								</div>
+						</div> 
+					</div>
+          
+                    <div class="row">
+
+                      <div class="col-lg-3 theiaStickySidebar">
+                            <app-sidebar></app-sidebar>
+                      </div>
+
+                      <div class="col-lg-9">
+                             <div class="page-title d-flex align-items-center justify-content-between">
+								<h5 class="fw-bold text-primary"><i class="fa fa-shopping-cart"></i> Shop Listing <span class="badge bg-primary">{{store.length}}</span></h5>	
+                                 <div class="col-auto mt-2">
+                                    <a class="btn btn-md btn-primary mt-0" data-bs-toggle="modal" data-bs-target="#exampleModalCenter"> <i class="fa fa-plus-circle"></i> Add New Product</a>                                   
+                                </div>			
+                                				
+						    </div>
+                            <div class="row">
+                            <div class="col-md-4">
+                                <small class="text-dark">Search Products By Name</small>
+									<div class="input-icon mb-3">
+										<span class="input-icon-addon">
+											<i class="isax isax-search-normal-14"></i>  
+										</span>
+										<input type="email" class="form-control form-control-md" placeholder="Search" #searchText (input)="onInputChange2(searchText.value)" >
+									</div>
+							</div>
+                            <div class="col-md-12">
+                                <div class="table-responsive custom-table">
+								<table class="table">
+									<thead class="thead-light">
+										<tr>
+											<th>Product Name</th>
+											<th>Price</th>
+											<th>Qty</th>
+											<th>Category</th>
+											<th>Status</th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr *ngFor="let itm of store">
+											<td>
+												<div class="d-flex align-items-center">
+												
+													<a href="javascript:void(0)" class="avatar avatar-lg me-2 flex-shrink-0"><img class="img-fluid object-fit-cover" [src]="itm.ImageUrl" alt=""></a>
+												   
+													<div>
+														<h6 class="fw-medium mb-2"><a href="javascript:void(0)">{{itm.ProductName}}</a></h6>
+														<div class="d-flex align-items-center">							<span class="d-inline-flex fs-12 align-items-center me-2 pe-2 border-end"><i class="isax isax-message-question me-1 text-gray-9 fw-bold"></i>{{ itm.Description | slice:0:70 }}
+</span>
+															
+														</div>
+													</div>
+												</div>
+											</td>
+											<td class="text-black fw-medium">NGN {{itm.Price| number}}</td>
+											<td class="text-black fw-medium">{{itm.StockQuantity}} Left</td>
+											<td>{{itm.Category}}</td>
+										
+											
+											<td>
+												<div class="d-flex align-items-center">
+													<a href="#" class="d-inline-flex fs-14 me-1 action-icon" data-bs-toggle="modal" data-bs-target="#delete_modal2"><i class="isax isax-edit-2" (click)="logs2(itm)"></i></a>
+
+													<a href="#" class="d-inline-flex fs-14 action-icon" data-bs-toggle="modal" data-bs-target="#delete_modal" (click)="logs(itm.ProductId)"><i class="isax isax-trash"></i></a>
+
+												
+												</div>
+											</td>
+										</tr>
+                                    </tbody>
+                                </table>
+
+                            </div>
+                            </div>
+
+                      </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" data-bs-backdrop="static">
+    <section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document" >
+    <div class="modal-content" >
+      <div class="modal-header">
+        <img src="assets/img/logo1.png" style="width:30%" alt="">        
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">      
+        <div class="row">
+            <div class="col-md-6 mt-2 mb-2">
+                <label for="">Product Name</label>
+                <input type="text" placeholder="Product Name" class="form-control" #pname>
+            </div>
+            <div class="col-md-3  mt-2 mb-2">
+                <label for="">Product Price</label>
+                <input type="number" placeholder="Product Price" class="form-control" #pprice>
+            </div>
+			 <div class="col-md-3  mt-2 mb-2">
+                <label for="">Product Quantity</label>
+                <input type="number" placeholder="Product Quantity" class="form-control" #qty>
+            </div>
+            <div class="col-md-12  mt-2 mb-2">
+                <label for="">Product Description</label>
+                <textarea type="text" placeholder="Product Description" class="form-control" #pdescribe></textarea>
+            </div>
+            <div class="col-md-6  mt-2 mb-2">
+                <label for="">Product Category</label>
+                <input type="text" placeholder="Product Category" class="form-control" #pcategory>
+            </div>
+            <div class="col-md-6  mt-2 mb-2">
+                <label for="">Product Images</label>
+               <input type="file" class="form-control" id="attachments" name="attachments" placeholder="File names or URLs" #profile (change)="onFileSelected($event)">
+            </div>
+            <div class="col-md-12 mt-4">
+                <button class="btn btn-md btn-primary" (click)="create(pname.value,pprice.value,pdescribe.value, pcategory.value, qty.value)"><i class="fa fa-plus-circle"></i> Add New Item</button>
+            </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>     
+      </div>
+    </div>
+  </div>
+</div>
+
+
+	<!-- Delete Modal -->
+			<div class="modal fade" id="delete_modal">
+				<div class="modal-dialog modal-dialog-centered">
+                        <section *ngIf="loader2">
+                            <div class="overlay-spinner">
+                                <div class="spinner"></div>
+                            </div>    
+                        </section>
+					<div class="modal-content">
+						<div class="modal-body text-center custom-modal-body">
+							<span class="avatar avatar-lg bg-danger-transparent rounded-circle mb-2">
+								<i class="isax isax-trash fs-24 text-danger"></i>
+							</span>
+							<div>
+								<h4 class="mb-2">Delete Product</h4>
+								<p class="mb-3">Are you sure you want to delete item?</p>
+								<div class="d-flex align-items-center justify-content-center">
+									<a href="javascript:void(0);" class="btn bg-gray-100 rounded-pill me-2" data-bs-dismiss="modal">Cancel</a>
+									<a href="javascript:void(0);" (click)="Delete()" class="btn btn-secondary rounded-pill">Yes, Delete</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+	<!-- /Delete Modal -->
+
+    <div class="modal fade" id="delete_modal2">
+				<div class="modal-dialog modal-dialog-centered">
+                        <section *ngIf="loader2">
+                            <div class="overlay-spinner">
+                                <div class="spinner"></div>
+                            </div>    
+                        </section>
+					<div class="modal-content">
+						<div class="modal-body text-center custom-modal-body">
+							<span class="avatar avatar-lg bg-danger-transparent rounded-circle mb-2">
+								<i class="isax isax-edit fs-24 text-danger"></i>
+							</span>
+							<div>
+                                <img [src]="storeR.ImageUrl" class="img-fluid text-center" style="width:50%" alt="">
+								<h5 class="mb-2 mt-4"><i class="fa fa-tags"></i> {{storeR.ProductName}} : NGN {{storeR.Price | number}} | Qty : {{storeR.StockQuantity}} </h5>
+								<hr>
+                                <div class=" card p-3  mb-4 mt-3">
+									<label for="newAmt" class="form-label fw-semibold text-dark">
+										<i class="fa fa-info-circle me-1 text-secondary"></i> Update New Price
+									</label>
+									<input 
+										type="number" 
+										id="newAmt" 
+										#newAmt 
+										value="{{storeR.Price}}"
+										class="form-control shadow-sm" 
+										placeholder="Enter new price amount"
+										min="0"
+									/>
+
+										<label for="newAmt" class="form-label fw-semibold text-dark">
+									<i class="fa fa-info-circle me-1 mt-2  text-secondary"></i> Update Qty
+									</label>
+									<input 
+										type="number" 
+										id="newAmt2" 
+										#qty2 
+										value="{{storeR.StockQuantity}}"
+										class="form-control shadow-sm" 
+										placeholder="Enter Qty"
+										min="0"
+									/>
+
+									<div class="text-center mt-3">
+									<button 
+										type="button" 
+										class="btn btn-primary px-4 rounded-pill fw-medium"
+										(click)="UpdatePay(newAmt.value,qty2.value)">
+										<i class="fa fa-sync-alt me-1"></i> Update Item Info
+									</button>
+									</div>
+									</div>
+
+									
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>

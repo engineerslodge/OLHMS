@@ -1,0 +1,275 @@
+<div class="row">
+    <app-admin-nav></app-admin-nav>
+<div class="breadcrumb-bar text-center">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12 col-12">
+                            <span class="text-center mb-2">
+                                <img src="assets/img/logo1.png" style="width:12%" alt="">
+                            </span>
+							<h2 class="breadcrumb-title mb-2">Administrative Portal</h2>
+							<nav aria-label="breadcrumb">
+								<ol class="breadcrumb justify-content-center mb-0">
+									<li class="breadcrumb-item"><a href="/AdminBoard">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">Admin Dashboard</li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+				</div>
+</div>
+
+    <div class="content">
+				<div class="container">
+					<div class="instructor-profile">
+						<div class="instructor-profile-bg">
+							<img src="assets/img/bg/card-bg-01.png" class="instructor-profile-bg-1" alt="">
+						</div>
+						<div class="row align-items-center row-gap-3">
+								<div class="col-md-6">
+									<div class="d-flex align-items-center">
+										<span class="avatar flex-shrink-0 avatar-xxl bg-light avatar-rounded me-3 border border-white border-3 position-relative">
+											<img src="assets/img/schlogo2.png" alt="assets/img">
+											<span class="verify-tick"><i class="isax isax-verify5"></i></span>
+										</span>                                       
+										<div>
+                                            
+											<h5 class="mb-1 text-white d-inline-flex align-items-center">{{name}}<a href="#" class="link-light fs-16 ms-2"><i class="isax isax-edit-2"></i></a></h5>
+											<p class="text-light">{{email}}</p>
+                                            
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="d-flex align-items-center flex-wrap gap-3 justify-content-md-end">
+                                        <a href="/Setup" class="btn btn-success rounded-pill">Academic Settings</a>
+										<a href="/SchAdmission" class="btn btn-white rounded-pill">Admission List</a>
+										<a href="SchStudent" class="btn btn-secondary rounded-pill">Student Database</a>
+									</div>
+								</div>
+						</div> 
+					</div>
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-sidebar></app-sidebar>
+                    </div>
+
+						<div class="col-lg-9">
+								<div class="row mb-3">
+							<div class="container bg-primary p-3" style="border-radius: 10px;">
+								<h6 class="text-white">Welcome to OLHMS Admin Portal!</h6>
+							</div>
+						</div>
+							<div class="row">
+								<div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-primary-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/graduation.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block">Active Session</span>
+													<h5 class="fs-16 mt-1">{{info[0]?.SessionName}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-secondary-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/book.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block">Active Term</span>
+													<h5 class="fs-16 mt-1">{{info[0].SectionName}} Term</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-success-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/bookmark.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block">Next Resump. Date</span>
+													<h5 class="fs-16 mt-1">{{info[0]?.NextTermDate}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>								
+                                 <div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-info-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/user-octagon.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black fw-normal">Emerald Study Center</span>
+													<h5 class="fs-18 mt-1">{{metrics2[0].EmeraldCount}} Students</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-blue-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/book-2.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black">Topaz Center</span>
+													<h5 class="fs-18 mt-1">{{metrics2[0].TopazCount}} Students</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-purple-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/money-add.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black">Virtual Center</span>
+													<h5 class="fs-18 mt-1">{{metrics2[0].VirtualCount}} Students</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+							</div>            
+					</div>
+					
+					<div class="row">
+						<div class="container">
+						<div class="card">
+							<div class="card-header bg-primary">
+								<h6 class="fw-bold text-light mb-1">Notification Center <span class="badge bg-info">{{annoucer.length}}</span> </h6> 
+							</div>
+							<div class="card-body"  style="border-color: blue;">
+								<div class="row">
+			 	     				<div class="col-md-12 mt-1 mb-2" *ngFor="let itm of annoucer">
+								
+								<div class="p-3 row bg-light rounded action-tile d-flex align-items-center">
+									<div class="col-md-12">
+										<span class="action-icon">📚</span>
+										<span class="fw-bold fs-19 text-black">{{itm.Title }}!</span>
+									</div>
+								<div class="col-md-12 mt-1">
+									<p [innerHTML]="itm.Content" class="text-black fs-12"></p> &nbsp; 
+								</div>
+									<div class="col-md-12 mb-1">
+									<a 
+													*ngIf="itm.Attachments" 
+													href="{{ itm.Attachments }}" 
+													target="_blank" 
+													class="btn btn-sm btn-dark">
+													<i class="fa fa-eyes"></i> See Attachments
+													</a>
+								</div>
+								<div class="col-md-12 fs-10 text-black">
+									<i class="fa fa-clock fs-10"></i>	{{itm.EntryDate|date}} -  <i class="fa fa-clock fs-10"></i> {{itm.ExpiresDate|date}}
+								</div>
+								
+								</div>
+									
+							</div>
+						</div>
+							</div>
+						</div>
+					</div>
+					</div>
+<div class="card rounded-4 overflow-hidden mb-4">
+  <!-- Card Header -->
+  <div class="card-header bg-primary text-white py-3 px-4 d-flex align-items-center justify-content-between"
+       >
+    <div class="d-flex align-items-center gap-3">
+      <img src="assets/img/logo1.png" alt="Logo" 
+           class="img-fluid" style="height: 45px;">
+      <h5 class="fw-bold mb-0 text-white">
+        <i class="bi bi-bar-chart-line-fill me-2"></i> Student Enrollment Insights
+      </h5>
+    </div>
+  </div>
+
+  <!-- Card Body -->
+  <div class="card-body p-4 bg-light">
+    <h6 class="mb-4 fw-semibold text-black fw-bold">📊 Performance Breakdown by Class & Center</h6>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" *ngFor="let item of lists">
+        <div class="p-4 rounded-4 shadow-sm border bg-white hover-shadow transition-all position-relative">
+          <!-- Header -->
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="fw-bold text-primary mb-0">
+       				🧮 {{ item.StudentCurrentClass }}
+            </h6>
+            <span class="badge bg-light text-primary border border-primary">
+              🏫 {{ item.StudentStudyCenter }}
+            </span>
+          </div>
+
+          <!-- Stats -->
+          <div class="mt-3">
+            <p class="mb-1 small text-muted">Active Students</p>
+            <h5 class="fw-bold text-success mb-2">
+              <i class="bi bi-check-circle-fill me-1"></i> {{ item.ActiveCount }}
+            </h5>
+
+            <p class="mb-1 small text-muted">Inactive Students</p>
+            <h5 class="fw-bold text-danger mb-2">
+              <i class="bi bi-x-circle-fill me-1"></i> {{ item.InactiveCount }}
+            </h5>
+
+            <p class="mb-1 small text-muted">Total Enrollment</p>
+            <h5 class="fw-bold text-dark">
+              <i class="bi bi-people-fill me-1"></i> {{ item.TotalStudents }}
+            </h5>
+          </div>
+
+          <!-- Progress & Insights -->
+          <div class="mt-3">
+			<small class="fs-9 text-black">
+				💎 Progress Bar
+			</small>
+            <div class="progress rounded-pill" style="height: 10px;">
+              <div class="progress-bar bg-success" 
+                   role="progressbar" 
+                   [style.width.%]="(item.ActiveCount / item.TotalStudents) * 100">
+              </div>
+              <div class="progress-bar bg-danger" 
+                   role="progressbar" 
+                   [style.width.%]="(item.InactiveCount / item.TotalStudents) * 100">
+              </div>
+            </div>          
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+					</div>
+				</div>
+			
+	</div>
+
+
+
+</div>
+
+  <app-adminfooter></app-adminfooter>

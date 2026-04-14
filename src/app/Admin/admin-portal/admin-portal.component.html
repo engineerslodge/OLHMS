@@ -1,0 +1,194 @@
+<div class="row">
+<app-admin-nav></app-admin-nav>
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+<div class="breadcrumb-bar text-center">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12 col-12">
+                            <span class="text-center mb-2">
+                                <img src="assets/img/logo1.png" style="width:12%" alt="">
+                            </span>
+							<h2 class="breadcrumb-title mb-2">Admin Staff Access Portal</h2>
+							<nav aria-label="breadcrumb">
+								<ol class="breadcrumb justify-content-center mb-0">
+									<li class="breadcrumb-item"><a href="/AdminBoard">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">Classroom Account</li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+				</div>
+</div>
+<div class="content">
+				<div class="container">
+					<div class="instructor-profile">
+						<div class="instructor-profile-bg">
+							<img src="assets/img/bg/card-bg-01.png" class="instructor-profile-bg-1" alt="">
+						</div>
+						<div class="row align-items-center row-gap-3">
+								<div class="col-md-6">
+									<div class="d-flex align-items-center">
+										<span class="avatar flex-shrink-0 avatar-xxl bg-light avatar-rounded me-3 border border-white border-3 position-relative">
+											<img src="assets/img/schlogo2.png" alt="assets/img">
+											<span class="verify-tick"><i class="isax isax-verify5"></i></span>
+										</span>                                       
+										<div>
+                                            
+											<h5 class="mb-1 text-white d-inline-flex align-items-center">{{name}}<a href="#" class="link-light fs-16 ms-2"><i class="isax isax-edit-2"></i></a></h5>
+											<p class="text-light">{{email}}</p>
+                                            
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="d-flex align-items-center flex-wrap gap-3 justify-content-md-end">
+										<a href="/SchAdmission" class="btn btn-white rounded-pill">Admission List</a>
+										<a href="SchStudent" class="btn btn-secondary rounded-pill">Student Database</a>
+									</div>
+								</div>
+						</div> 
+					</div>
+          
+                    <div class="row">
+
+                      <div class="col-lg-3 theiaStickySidebar">
+                            <app-sidebar></app-sidebar>
+                      </div>
+                        <div class="col-lg-9">
+							<div class="row mb-3">
+							<div class="container bg-primary p-3" style="border-radius: 10px;">
+								<h6 class="text-white">Welcome to OLHMS Admin Portal!</h6>
+							</div>
+						</div>
+                        <div class="page-title d-flex align-items-center justify-content-between">
+								<h5 class="fw-bold"><i class="fa fa-bell"></i> Admin Staff List <span class="badge bg-dark">{{admission.length}}</span></h5>	
+                                 <div class="col-auto mt-2">
+                                    <a class="btn btn-md btn-primary mt-0" data-bs-toggle="modal" data-bs-target="#exampleModalCenter"> <i class="fa fa-plus-circle"></i> Create New Account</a>
+                                    <!-- &nbsp;&nbsp;
+                                    <button class="btn btn-md btn-primary mt-0" data-bs-toggle="modal" data-bs-target="#exampleModalCenter2"> <i class="fa fa-plus-circle"></i> Create Bill Items </button> -->
+                                </div>			
+                                				
+						</div>
+
+				
+                         <div class="row ">                          
+                          
+               <div class="row ">                          
+                            <div class="col-md-4">
+                                <small class="text-dark">Search</small>
+									<div class="input-icon mb-3">
+										<span class="input-icon-addon">
+											<i class="isax isax-search-normal-14"></i>
+										</span>
+										<input type="text" class="form-control form-control-md" placeholder="Search" #searchText2 (input)="onInputChange2(searchText2.value)" >
+									</div>
+							</div>                          
+						</div>
+
+						<div class="table-responsive custom-table mt-3">
+								<table class="table">
+									<thead class="thead-light">
+										<tr>
+											<th></th>
+											<th>Staff Name</th>
+											<th>Email</th>
+											<th>Password</th>
+											<th>Role</th>
+                                            <th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr *ngFor="let itm of admission | paginate: { itemsPerPage: pageSize, currentPage: currentPage, totalItems: totalItems } let i=index;">
+											<td>{{i+1}}</td>
+											<td><a href="StaffDetails?ref={{itm.fullname}}" class="text-primary fw-bold">{{itm.fullname}}</a></td>
+										
+											<td>{{itm.Email}}</td>
+											<td>{{itm.Password}}</td>
+											<td>
+												{{itm.Role}}
+											</td>
+											                                     
+											<td>
+												<div class="d-flex align-items-center">
+													<!-- <a href="StaffDetails?ref={{itm.StudentUsername}}" class="d-inline-flex fs-14 me-1 action-icon"><i class="isax isax-eye"></i></a> -->
+													<!-- <a href="#" class="d-inline-flex fs-14 action-icon"><i class="isax isax-messages-3"></i></a> -->
+                                        			<a href="javascript:voic(0)" class="btn btn-sm bg-danger fs-10 text-white" (click)="DeleteStaff(itm.Id)"><i class="fa fa-trash"></i> Disable</a>
+
+												</div>
+											</td>
+										</tr>
+									</tbody>
+                                   
+								</table>
+                                  <div class=" d-flex justify-content-center align-items-center mt-2" >
+                            <pagination-controls (pageChange)="onPageChange($event)"></pagination-controls>
+                        </div>
+						</div>
+						
+				</div>
+                 
+   
+							
+                      </div>
+                    
+                    </div>
+
+</div>
+
+
+</div>
+
+
+
+
+</div>
+
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" data-bs-backdrop="static">
+    <section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document" >
+    <div class="modal-content" >
+      <div class="modal-header">
+        <img src="assets/img/logo1.png" style="width:30%" alt="">        
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">      
+        <div class="container my-1">
+           <div class="row">
+			<div class="col-md-6 mt-2">
+				<label for="" class="mb-2 mt-3 text-black fw-bold">Staff Name</label>
+				<input type="text" class="form-control" placeholder="Staff Name" #stname>
+			</div>
+			<div class="col-md-6 mt-2">
+				<label for="" class="mb-2 mt-3 text-black fw-bold">Staff Email</label>
+				<input type="email" class="form-control" placeholder="Staff Email" #stemail>
+			</div>
+			<div class="col-md-6 mt-2">
+				<label for="" class="mb-2 mt-3 text-black fw-bold">Staff Password</label>
+				<input type="password" class="form-control" placeholder="Staff Password" #stpass>
+			</div>
+
+			<div class="col-md-6 mt-5 mb-3">
+				<button type="button" class="btn btn-primary" (click)="Create(stname.value,stemail.value,stpass.value)"><i class="fa fa-plus-circle"></i> Create Account</button>     
+
+			</div>
+		   </div>
+        </div>  
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>     
+      </div>
+    </div>
+  </div>
+</div>

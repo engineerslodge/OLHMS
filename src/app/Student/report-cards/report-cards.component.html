@@ -1,0 +1,70 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-student-nav></app-student-nav>
+    <app-studentbread></app-studentbread>
+    <div class="content">
+		<div class="container">
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-student-sidebar></app-student-sidebar>
+                    </div>
+					   <div class="col-lg-9">
+                        <div class="container-fluid">
+						<div class="card">
+							<div class="card-header bg-primary">
+								<h6 class="fw-bold text-light mb-1"> Academic and Termly Report Card😊 </h6>
+                            </div>
+                                <div class="card-body"  style="border-color: blue;">
+	                       
+                                    <div class="container mt-4">
+  <div class="row">
+    <div class="col-md-6 col-lg-4 mb-4" *ngFor="let itm of info; let i = index">
+      <div class="card p-3 h-100 border-0 shadow result-card text-white" style="background: linear-gradient(135deg, #4facfe, #00f2fe); border-radius: 1rem; position: relative;">
+        
+        <!-- Fun Badge -->
+        <div class="position-absolute top-0 start-0 m-2 badge bg-warning text-dark fs-12 fw-bold" style="border-radius: 1rem;">
+          🎈 #{{ i + 1 }}
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body d-flex flex-column justify-content-between">
+
+          <!-- Term -->
+          <h4 class="card-title fw-bold">
+            📚 {{ itm.Term }} Term
+          </h4>
+
+          <!-- Session -->
+          <p class="mb-2 fw-bold text-black fs-16">
+            📅 {{ itm.Session }}
+          </p>
+
+          <!-- Encouraging Message -->
+          <p class="fs-12 mb-1 text-black">
+            🌟 Tap below to see your awesome results!
+          </p>
+
+          <!-- View Button -->
+          <div class="text-end mt-auto">
+            <a href="/ViewCards?id={{studentid}}&name={{name}}&Class={{class}}" (click)="smart(itm.Term,itm.Session)" class="btn btn-light btn-sm fw-bold px-3" style="border-radius: 2rem;">
+              👀 View Result <i class="fa fa-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+                                </div>
+                                </div>
+                        </div>
+                </div>
+        </div>
+    </div>
+</div>

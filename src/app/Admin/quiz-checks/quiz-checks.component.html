@@ -1,0 +1,121 @@
+<div class="row">
+<app-admin-nav></app-admin-nav>
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+<div class="breadcrumb-bar text-center">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12 col-12">
+                            <span class="text-center mb-2">
+                                <img src="assets/img/logo1.png" style="width:12%" alt="">
+                            </span>
+							<h2 class="breadcrumb-title mb-2">Admin Staff Access Portal</h2>
+							<nav aria-label="breadcrumb">
+								<ol class="breadcrumb justify-content-center mb-0">
+									<li class="breadcrumb-item"><a href="/AdminBoard">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">Classroom Account</li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+				</div>
+</div>
+<div class="content">
+				<div class="container">
+					<div class="instructor-profile">
+						<div class="instructor-profile-bg">
+							<img src="assets/img/bg/card-bg-01.png" class="instructor-profile-bg-1" alt="">
+						</div>
+						<div class="row align-items-center row-gap-3">
+								<div class="col-md-6">
+									<div class="d-flex align-items-center">
+										<span class="avatar flex-shrink-0 avatar-xxl bg-light avatar-rounded me-3 border border-white border-3 position-relative">
+											<img src="assets/img/schlogo2.png" alt="assets/img">
+											<span class="verify-tick"><i class="isax isax-verify5"></i></span>
+										</span>                                       
+										<div>
+                                            
+											<h5 class="mb-1 text-white d-inline-flex align-items-center">{{name}}<a href="#" class="link-light fs-16 ms-2"><i class="isax isax-edit-2"></i></a></h5>
+											<p class="text-light">{{email}}</p>
+                                            
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="d-flex align-items-center flex-wrap gap-3 justify-content-md-end">
+										<a href="/SchAdmission" class="btn btn-white rounded-pill">Admission List</a>
+										<a href="SchStudent" class="btn btn-secondary rounded-pill">Student Database</a>
+									</div>
+								</div>
+						</div> 
+					</div>
+          
+                    <div class="row">
+
+                      <div class="col-lg-3 theiaStickySidebar">
+                            <app-sidebar></app-sidebar>
+                      </div>
+                        <div class="col-lg-9">
+							<div class="row mb-3">
+							<div class="container bg-primary p-3" style="border-radius: 10px;">
+								<h6 class="text-white">{{paramname}} </h6>
+
+                                 <a href="Lessons?Id{{params}}" class="btn btn-light mt-2">
+                               <i class="fa fa-arrow-left"></i> Go Back to Course View
+                            </a>
+							</div>
+                           
+						</div>
+                       <div class="row">
+
+  <div class="col-md-12 mb-3" *ngFor="let itm of GetAllQuestions; let i=index">
+    <div class="announcement-card bg-light">
+      
+      <!-- Header -->
+      <div class="announcement-header">
+        <h5 class="text-white">{{i+1}}.<i class="fas fa-question-circle"></i>  {{ itm.question }}</h5>
+      </div>
+
+      <!-- Body -->
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+            <i class="fas fa-check-circle"></i> A. {{ itm.optiona }}
+          </li>
+          <li class="list-group-item">
+            <i class="fas fa-check-circle"></i> B. {{ itm.optionb }}
+          </li>
+          <li class="list-group-item">
+            <i class="fas fa-check-circle"></i> C. {{ itm.optionc }}
+          </li>
+          <li class="list-group-item">
+            <i class="fas fa-check-circle"></i> D. {{ itm.optiond }}
+          </li>
+        </ul>
+        <hr>
+        <ul>
+           <li class="fw-bold text-danger"> Answer : {{itm.answer}}</li>
+        </ul>
+
+        <!-- Meta info -->
+        <div class="announcement-meta mt-2">
+          <span><i class="fas fa-user"></i> {{ itm.creator }}</span>
+          <span><i class="fas fa-calendar"></i> {{ itm.entrydate | date:'mediumDate' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,295 @@
+<div class="row">
+<app-admin-nav></app-admin-nav>
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+<div class="breadcrumb-bar text-center">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12 col-12">
+                            <span class="text-center mb-2">
+                                <img src="assets/img/logo1.png" style="width:12%" alt="">
+                            </span>
+							<h2 class="breadcrumb-title mb-2">Information Center</h2>
+							<nav aria-label="breadcrumb">
+								<ol class="breadcrumb justify-content-center mb-0">
+									<li class="breadcrumb-item"><a href="/AdminBoard">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">Annoucement Page</li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+				</div>
+</div>
+
+
+<div class="content">
+				<div class="container">
+					<div class="instructor-profile">
+						<div class="instructor-profile-bg">
+							<img src="assets/img/bg/card-bg-01.png" class="instructor-profile-bg-1" alt="">
+						</div>
+						<div class="row align-items-center row-gap-3">
+								<div class="col-md-6">
+									<div class="d-flex align-items-center">
+										<span class="avatar flex-shrink-0 avatar-xxl bg-light avatar-rounded me-3 border border-white border-3 position-relative">
+											<img src="assets/img/schlogo2.png" alt="assets/img">
+											<span class="verify-tick"><i class="isax isax-verify5"></i></span>
+										</span>                                       
+										<div>
+                                            
+											<h5 class="mb-1 text-white d-inline-flex align-items-center">{{name}}<a href="#" class="link-light fs-16 ms-2"><i class="isax isax-edit-2"></i></a></h5>
+											<p class="text-light">{{email}}</p>
+                                            
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="d-flex align-items-center flex-wrap gap-3 justify-content-md-end">
+										<a href="/SchAdmission" class="btn btn-white rounded-pill">Admission List</a>
+										<a href="SchStudent" class="btn btn-secondary rounded-pill">Student Database</a>
+									</div>
+								</div>
+						</div> 
+					</div>
+				
+                    <div class="row">
+
+                      <div class="col-lg-3 theiaStickySidebar">
+                            <app-sidebar></app-sidebar>
+                      </div>
+                        <div class="col-lg-9">
+                        <div class="page-title d-flex align-items-center justify-content-between">
+								<h5 class="fw-bold"><i class="fa fa-user-circle"></i> News Center and Information <span class="badge bg-info">{{infodata.length}}</span></h5>	
+                                 <div class="col-auto">
+                                    <button class="btn btn-md btn-success mt-0" data-bs-toggle="modal" data-bs-target="#exampleModalCenter"> <i class="fa fa-plus-circle"></i> Create New</button>
+                                </div>							
+						</div>
+                         <div class="row ">                          
+                            <div class="col-md-4">
+                                <small class="text-dark">Search Students</small>
+									<div class="input-icon mb-3">
+										<span class="input-icon-addon">
+											<i class="isax isax-search-normal-14"></i>
+										</span>
+										<input type="email" class="form-control form-control-md" placeholder="Search" #searchText (input)="onInputChange2(searchText.value)" >
+									</div>
+							</div>
+                            <div class="col-md-8">
+                            <div class="row ">
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-dark mt-4" (click)="GetAllAnnouncements()"> <i class="fa fa-plus-circle"></i> All</button>
+                                </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-danger mt-4" (click)="topaz('topaz')"><i class="fa fa-user-circle"></i> Topaz</button>
+                                </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-info mt-4"  (click)="topaz('emerald')"> <i class="fa fa-user-circle"></i> Emerald </button>
+                                </div>
+                                 <div class="col-auto">
+                                    <button class="btn btn-md btn-primary mt-4"  (click)="topaz('virtual')"><i class="fa fa-user-circle"></i> TeachSmart</button>
+                                </div>
+                            </div>
+                            </div>
+						</div>
+
+						<div 
+  *ngFor="let itm of info | paginate: { itemsPerPage: pageSize, currentPage: currentPage, totalItems: totalItems }">
+
+  <div class="announcement-tile" 
+       [ngClass]="{ 'announcement-expired': itm.ExpiresDate, 'announcement-active': itm.ExpiresDate }">
+
+    <!-- Title -->
+    <div class="announcement-title">
+      📢 {{ itm.Title }}
+    </div>
+
+    <!-- Meta info -->
+    <div class="announcement-meta mb-2">
+      🆔 {{ itm.Id }} | 
+      📅 <span class="text-success">{{ itm.EntryDate | date }}</span> -
+      ⏳ <span class="text-danger">{{ itm.ExpiresDate | date }}</span> | 
+      👥 <span class="badge bg-primary badge-soft">{{ itm.MessageTo }}</span> | 
+      🏫 <span class="badge bg-info badge-soft">{{ itm.SchoolType }}</span>
+    </div>
+
+    <!-- Actions -->
+    <div class="d-flex">
+      <button 
+        class="btn btn-sm btn-outline-primary me-2 rounded-pill px-3"
+        data-bs-toggle="modal" 
+        data-bs-target="#exampleModalCenter2" 
+        (click)="look(itm)">
+        👀 View
+      </button>
+      <button 
+        class="btn btn-sm btn-outline-danger rounded-pill px-3"
+        (click)="DeleteAnnouncement(itm.Id)">
+        🗑️ Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Pagination -->
+<div class="mt-3 d-flex justify-content-center align-items-center">
+  <pagination-controls (pageChange)="onPageChange($event)"></pagination-controls>
+</div>
+            
+            
+            </div>
+                    
+                    </div>
+
+</div>
+
+
+</div>
+
+
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Create an Announcement</h5>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+       <div>
+            <div class="mb-3">
+                <label for="title" class="form-label fw-bold">Title</label>
+                <input type="text" class="form-control" id="title" name="title" placeholder="Enter announcement title" required #title>
+            </div>
+
+            <div class="mb-3">
+                <label for="content" class="form-label fw-bold">Content</label>
+                <st-editor [config]="config" id="myTextArea" [(ngModel)]="editorContent"></st-editor>
+
+            </div>
+
+             <div class="mb-3">
+                <label for="schoolType" class="form-label fw-bold">Message To </label>
+                <select class="form-select" id="schoolType" name="schoolType" required #msgto>
+                <option value="" selected disabled>Select Receiver</option>
+                <option value="Primary">All</option>
+                <option value="Parent">Parents</option>
+                <option value="Student">Students</option>
+                <option value="Teacher">Teachers</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="expiresDate" class="form-label fw-bold">Expires Date</label>
+                <input type="date" class="form-control" id="expiresDate" name="expiresDate" #expires>
+            </div>
+
+            <div class="mb-3">
+                <label for="attachments" class="form-label fw-bold">Attachments</label>
+                <input type="file" class="form-control" id="attachments" name="attachments" placeholder="File names or URLs" #profile (change)="onFileSelected($event)">
+            </div>
+
+            <div class="mb-3">
+                <label for="schoolType" class="form-label fw-bold">School Type</label>
+                <select class="form-select" id="schoolType" name="schoolType" required #type>
+                <option value="" selected disabled>Select School Type</option>
+                <option value="All">All</option>
+                <option value="Topaz">Topaz</option>
+                <option value="Emerald">Emerald</option>
+                <option value="Virtual">Virtual</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary" (click)="CreateAnnouncement(title.value,msgto.value,expires.value,type.value)">Submit Announcement</button>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>     
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+
+<div class="modal fade bg-light " id="exampleModalCenter2" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+  <div class="modal-dialog  modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <img src="assets/img/logo1.png" style="width:30%" alt="">        
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+       <div class="container my-4">
+            <div class="row g-3">
+  <!-- Announcement Card -->
+  <div class="col-md-12 col-lg-12">
+    <div class="card h-100 shadow-sm announcement-card">
+
+      <!-- Header -->
+      <div class="announcement-header">
+        <h5 class="text-white"><i class="fa fa-bell"></i> {{log.Title}}</h5>
+      </div>
+
+      <!-- Body -->
+      <div class="card-body">
+        <p [innerHTML]="log.Content"></p>
+      </div>
+
+      <!-- Details -->
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">
+          <i class="fa fa-calendar"></i>
+          <strong>Entry Date:</strong> {{log.EntryDate | date}}
+        </li>
+        <li class="list-group-item">
+          <i class="fa fa-user"></i>
+          <strong>Receiver:</strong> {{log.MessageTo}}
+        </li>
+        <li class="list-group-item">
+          <i class="fa fa-school"></i>
+          <strong>School Type:</strong> {{log.SchoolType}}
+        </li>
+        <li class="list-group-item">
+          <i class="fa fa-hourglass-end"></i>
+          <strong>Expires Date:</strong> {{log.ExpiresDate | date}}
+        </li>
+        <li class="list-group-item" *ngIf="log.Attachments">
+          <i class="fa fa-paperclip"></i>
+          <strong>Attachments:</strong>
+          <a href="{{log.Attachments}}" target="_blank" class="text-danger">📂 View File</a>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</div>
+</div>
+  
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>     
+      </div>
+    </div>
+  </div>
+
+</div>

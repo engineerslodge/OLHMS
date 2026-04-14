@@ -1,0 +1,174 @@
+<div class="row">
+<app-admin-nav></app-admin-nav>
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+<div class="breadcrumb-bar text-center">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12 col-12">
+                            <span class="text-center mb-2">
+                                <img src="assets/img/logo1.png" style="width:12%" alt="">
+                            </span>
+							<h2 class="breadcrumb-title mb-2">Student Quiz Submission Analysis</h2>
+							<nav aria-label="breadcrumb">
+								<ol class="breadcrumb justify-content-center mb-0">
+									<li class="breadcrumb-item"><a href="/AdminBoard">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">
+                                      Assignments and Submissions
+                   </li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+				</div>
+</div>
+
+
+<div class="content">
+				<div class="container">
+					<div class="instructor-profile">
+						<div class="instructor-profile-bg">
+							<img src="assets/img/bg/card-bg-01.png" class="instructor-profile-bg-1" alt="">
+						</div>
+						<div class="row align-items-center row-gap-3">
+								<div class="col-md-6">
+									<div class="d-flex align-items-center">
+										<span class="avatar flex-shrink-0 avatar-xxl bg-light avatar-rounded me-3 border border-white border-3 position-relative">
+											<img src="assets/img/schlogo2.png" alt="assets/img">
+											<span class="verify-tick"><i class="isax isax-verify5"></i></span>
+										</span>                                       
+										<div>
+                                            
+											<h5 class="mb-1 text-white d-inline-flex align-items-center">{{name}}<a href="#" class="link-light fs-16 ms-2"><i class="isax isax-edit-2"></i></a></h5>
+											<p class="text-light">{{email}}</p>
+                                            
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="d-flex align-items-center flex-wrap gap-3 justify-content-md-end">
+										<a href="/SchAdmission" class="btn btn-white rounded-pill">Admission List</a>
+										<a href="SchStudent" class="btn btn-secondary rounded-pill">Student Database</a>
+									</div>
+								</div>
+						</div> 
+					</div>
+          
+                    <div class="row">
+
+                      <div class="col-lg-3 theiaStickySidebar">
+                            <app-sidebar></app-sidebar>
+                      </div>
+
+                      <div class="col-lg-9">                            
+                  <div class="">
+                  <div class="report-container">
+  <!-- Header -->
+  <div class="report-header mb-2 p-3">
+    <h2>📚 Student Quiz Analytics Report</h2>
+    <p class="subtitle mt-1 fs-9 text-black">This report provides insights into each student's quiz performance, including averages, best scores, and areas for improvement.</p>
+  </div>
+    <hr>
+    <!-- Chart Section -->
+  <div class="chart-section mt-2">
+    <h5 class="mb-4">📊 Average Score Comparison</h5>
+    <div class="bar-chart">
+      <div *ngFor="let itm of info2" class="bar-row mb-1">
+        <span class="bar-label text-black">{{ itm.StudentName }}</span>
+        <div class="bar">
+          <div class="bar-fill"
+               [style.width.%]="itm.AvgScore * 100"
+               [ngClass]="{
+                 'bg-success': itm.AvgScore >= 0.7,
+                 'bg-warning': itm.AvgScore >= 0.4 && itm.AvgScore < 0.7,
+                 'bg-danger': itm.AvgScore < 0.4
+               }">
+            {{ (itm.AvgScore * 100) | number:'1.0-0' }}%
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Note -->
+  <div class="report-footer mt-3 mb-4">
+    <small class="text-danger">🔎 <strong>Note:</strong> These analytics are generated from recorded quiz submissions. Average score helps track overall performance, while the best and lowest scores highlight consistency or knowledge gaps.</small>
+  </div>
+   <div class="col-md-4">
+                                <small class="text-dark">Search Students</small>
+									<div class="input-icon mb-3">
+										<span class="input-icon-addon">
+											<i class="isax isax-search-normal-14"></i>
+										</span>
+										<input type="email" class="form-control form-control-md" placeholder="Search" #searchText (input)="onInputChange2(searchText.value)" >
+									</div>
+							</div>
+  <!-- Analytics Table -->
+  <div class="table-responsive custom-table">
+								<table class="table">
+									<thead class="thead-primary">
+        <tr>
+          <th>👤 Student</th>
+          <!-- <th>🆔 Student ID</th> -->
+          <th>📑 Total Quizzes</th>
+          <th>📊 Avg Score</th>
+          <th>🏆 Best Score</th>
+          <th>⬇️ Lowest Score</th>
+          <th>📈 Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let itm of info2">
+          <td><strong>{{ itm.StudentName }}</strong></td>
+          <!-- <td>{{ itm.StudentId }}</td> -->
+          <td>{{ itm.TotalQuizzes }} Attempts</td>
+            <td>
+  <div class="progress analytics-progress">
+    <div 
+      class="progress-bar"
+      role="progressbar"
+      [style.width.%]="getClampedWidth(itm.AvgScore)"
+      [ngClass]="{
+        'bg-success': itm.AvgScore >= 0.7,
+        'bg-warning': itm.AvgScore >= 0.4 && itm.AvgScore < 0.7,
+        'bg-danger': itm.AvgScore < 0.4
+      }"
+      [attr.aria-valuenow]="getClampedWidth(itm.AvgScore)"
+      aria-valuemin="0"
+      aria-valuemax="100">
+    </div>
+  </div>
+  <small>
+    {{ getClampedWidth(itm.AvgScore) | number:'1.0-0' }}%
+  </small>
+</td>
+
+          <td class="text-success fw-bold">{{ itm.BestScore }} %</td>
+          <td class="text-danger fw-bold">{{ itm.LowestScore }} %</td>
+          <td>
+            <span class="p-1 rounded-pill" [ngClass]="{
+                    'badge bg-success': itm.AvgScore >= 0.7,
+                    'badge bg-warning ': itm.AvgScore >= 0.4 && itm.AvgScore < 0.7,
+                    'badge bg-danger': itm.AvgScore < 0.4
+                  }">
+              {{ itm.AvgScore >= 0.7 ? '🌟 Excellent' :
+                 itm.AvgScore >= 0.4 ? '🙂 Average' : '😢 Needs Improvement' }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+</div>
+
+                </div>
+
+
+</div>
+

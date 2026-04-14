@@ -1,0 +1,31 @@
+.btn-gradient {
+    background: linear-gradient(135deg, #00b09b, #96c93d);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+  }
+
+  .btn-gradient:hover {
+    background: linear-gradient(135deg, #96c93d, #00b09b);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  }
+
+ .card {  
+      margin-top:10% !important;
+    background: #f8f9fa;
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  .card-body {
+        padding: 2rem;
+  }
+
+  .text-success {
+    font-size: 2rem;
+  }
+
+  .text-muted {
+    font-size: 1rem;
+  }

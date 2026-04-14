@@ -1,0 +1,104 @@
+.overlay-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 171, 171, 0.5); /* Semi-transparent background */
+    z-index: 1000; /* Ensure the spinner is on top of other elements */
+  }
+
+.spinner {
+   width: 56px;
+   height: 56px;
+   border-radius: 50%;
+   padding: 1.1px;
+   background: conic-gradient(#0000 10%,#040404) content-box;
+   -webkit-mask: repeating-conic-gradient(#0000 0deg,#000 1deg 20deg,#0000 21deg 36deg),
+        radial-gradient(farthest-side,#0000 calc(100% - 9px),#000 calc(100% - 9px));
+   -webkit-mask-composite: destination-in;
+   mask-composite: intersect;
+   animation: spinner-d55elj 1s infinite steps(10);
+}
+
+@keyframes spinner-d55elj {
+   to {
+      transform: rotate(1turn);
+   }
+}
+
+
+.containers {
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 15px;
+}
+
+.card {
+  padding: 20px 10px;
+  border-radius: 12px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+  border:1px solid white;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.circle {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.subject-name {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.col-6.col-md-3 div {
+  transition: transform 0.2s ease;
+}
+.col-6.col-md-3 div:hover {
+  transform: translateY(-5px) scale(1.05);
+}
+.info-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+
+}
+
+.info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+}
+
+.icon-box img {
+  width: 24px;
+  height: 24px;
+}

@@ -1,0 +1,102 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-student-nav></app-student-nav>
+    <app-studentbread></app-studentbread>
+    <div class="content">
+		<div class="container">
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-student-sidebar></app-student-sidebar>
+                    </div>
+					<div class="col-lg-9 container">
+<div class="row">
+						<div class="container">
+              <div class="row">
+                <div class="container  text-center mb-3">
+                  <img src="assets/img/cartoon.png" class="img-fluid mb-3" alt="Cartoon Welcome" style="max-width:350px;">
+                  <h3 class="mb-2" style="color:#ff6f61; font-weight:700;">Welcome, {{names}}! 👋</h3>
+                 <p style="font-size:1.1rem; color:#151414;"> <strong>Hey superstar! </strong>🌟 Tap any subject below to start your <strong>exam</strong>. Take your time, do your best, and have fun learning! 🚀 </p>
+                </div>
+   
+              </div>
+              <div class="row justify-content-center">
+                <div class="col-md-12">
+                  <div class="card shadow-sm border-0">
+                    <!-- Card Header -->
+                    <div class="card-header bg-primary text-white text-center fw-bold fs-16">
+                      🎉 School Examination CBT  🚀
+                    </div>
+
+                  
+                  
+                    <!-- Card Body with More Mature Menu Tiles -->
+                    <div class="card-body bg-light">
+                    
+                      <div class="row g-3">
+
+                        <div class="col-md-6 mb-4" *ngFor="let itm of course">
+            <div class="kid-card shadow-sm">
+
+              <!-- LEFT ACCENT -->
+              <div class="left-accent"></div>
+
+              <!-- CONTENT -->
+              <div class="p-3">
+
+                <div class="d-flex align-items-center mb-2">
+                  <span class="emoji-circle me-2">📘</span>
+                  <h5 class="fw-bold text-primary mb-0">
+                    {{ itm.CourseId | titlecase }}
+                  </h5>
+                </div>
+
+                <p class="mb-1 text-dark">
+                  <span class="fw-bold text-success">🎯 Exam:</span>
+                  {{ itm.QuizName | titlecase }}
+                </p>
+
+                <p class="text-black small mb-3">
+                  ⏳ <strong>Closes:</strong> {{ itm.durations | date }}
+                </p>
+
+                <a 
+                  href="StudentQuizAttempts?ref={{itm.newCode}}&Id={{itm.CourseId}}&quiz=cbtonly" 
+                  class="btn btn-md btn-outline-danger w-100 fw-bold shadow-sm attempt-btn"
+                  >
+                  🚀 Start Attempt
+                </a>
+
+                 <!-- <a 
+        href="StudentQuizAttempts?ref={{params}}&Id={{info[0].Subject}} {{datas[0].Questions | titlecase}}&CourseCode={{datas[0].Id}}&quiz={{quiz.QuizName}}" 
+        class="btn btn-sm btn-info w-100 w-md-auto">
+        <i class="fa fa-eye"></i>Take Quiz
+       </a> -->
+
+              </div>
+            </div>
+          </div>
+
+                        
+
+                      </div>
+                    </div> <!-- End card-body -->
+
+
+            <!-- Bootstrap JS Bundle (Optional) -->
+
+
+
+                  </div>
+                </div>
+              </div>
+  </div>
+					</div>
+                    </div>
+                </div>
+        </div>
+    </div>
+</div>

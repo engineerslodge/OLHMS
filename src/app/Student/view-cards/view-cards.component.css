@@ -1,0 +1,92 @@
+@media print {
+    body {
+        background: white !important;
+    }
+    .report-card {
+        box-shadow: none !important;
+        border: none !important;
+        /* width: 210mm !important;
+        height: 297mm !important; */
+    }
+}
+
+.report-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    max-width: 400px; /* keeps it neat */
+}
+
+.report-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    font-size: 10px;
+    border-bottom: 1px solid #eee; /* optional for neatness */
+}
+
+.label {
+    font-weight: bold;
+    color: #003366; /* deep blue */
+}
+
+.value {
+    color: #ff6600; /* orange */
+}
+
+.value2 {
+    color: #003366; /* orange */
+}
+
+.label2 {
+    font-weight: bold;
+    color: #ff6600; /* deep blue */
+}
+
+li{
+    color:black
+}
+
+th{
+        font-size: 10px !important;
+
+}
+
+td{
+    font-size: 10px !important;
+    padding:6px !important;
+    color:black !important;
+}
+
+.overlay-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 171, 171, 0.5); /* Semi-transparent background */
+    z-index: 1000; /* Ensure the spinner is on top of other elements */
+  }
+
+.spinner {
+   width: 56px;
+   height: 56px;
+   border-radius: 50%;
+   padding: 1.1px;
+   background: conic-gradient(#0000 10%,#040404) content-box;
+   -webkit-mask: repeating-conic-gradient(#0000 0deg,#000 1deg 20deg,#0000 21deg 36deg),
+        radial-gradient(farthest-side,#0000 calc(100% - 9px),#000 calc(100% - 9px));
+   -webkit-mask-composite: destination-in;
+   mask-composite: intersect;
+   animation: spinner-d55elj 1s infinite steps(10);
+}
+
+@keyframes spinner-d55elj {
+   to {
+      transform: rotate(1turn);
+   }
+}

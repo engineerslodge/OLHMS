@@ -1,0 +1,444 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-student-nav></app-student-nav>
+    <app-studentbread></app-studentbread>
+    <div class="content">
+		<div class="container">
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-student-sidebar></app-student-sidebar>
+                    </div>
+					<div class="col-lg-9 container">
+						<div class="col-md-12 mb-3">
+							<div class="container bg-primary p-3" style="border-radius: 10px;">
+								<h6 class="text-white">🧑‍🦱 {{name}}, Welcome to OLHMS Student Portal!</h6>
+							</div>
+						</div>
+                        		<div class="row">
+								<div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-primary-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/graduation.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block">Active Session</span>
+													<h5 class="fs-16 mt-1">{{info[0]?.SessionName}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-secondary-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/book.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black">Active Term</span>
+													<h5 class="fs-16 mt-1">{{info[0].SectionName}} Term</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-success-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/bookmark.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black">Next Resump. Date</span>
+													<h5 class="fs-16 mt-1">{{info[0]?.NextTermDate}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>								
+                                <div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-success-transparent text-success me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/user-tick.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black">Student Study Center</span>
+													<h5 class="fs-16 mt-1">{{studentinfo[0].StudentStudyCenter}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div> 
+								<div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-warning-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/bookmark.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black">Student ID</span>
+													<h5 class="fs-16 mt-1">{{studentinfo[0].StudentUsername}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div> 
+								<div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-secondary-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/book.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black">Active Class</span>
+													<h5 class="fs-16 mt-1">{{studentinfo[0].StudentCurrentClass}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								
+								       
+					</div>
+					<div class="row">
+						<div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-12">
+        <div class="card shadow-sm border-0">
+          <!-- Card Header -->
+          <div class="card-header bg-primary text-white text-center fw-bold fs-16">
+            🎉 Welcome to OLHMS QUICK ACTION PORTAL 🚀
+          </div>
+
+        
+        
+          <!-- Card Body with More Mature Menu Tiles -->
+          <div class="card-body bg-light">
+            <div class="row g-3">
+
+              <!-- Tile -->
+              <div class="col-md-4">
+				<a href="/StudentAnnoucement">
+					<div class="p-3 bg-white rounded action-tile d-flex align-items-center">
+                  <span class="action-icon">📢</span>
+                  <span class="fw-medium">Announcements</span>
+                </div>	
+				</a>                
+              </div>
+
+              <!-- Tile -->
+              <div class="col-md-4">
+				<a href="/StudentTimeTable">
+					 <div class="p-3 bg-white rounded action-tile d-flex align-items-center">
+					<span class="action-icon">🗓️</span>
+					<span class="fw-medium">Timetable</span>
+					</div>
+				</a>               
+              </div>
+
+              <!-- Tile -->
+              <div class="col-md-4">
+				<a href="/WorkPlan">
+					  <div class="p-3 bg-white rounded action-tile d-flex align-items-center">
+                  <span class="action-icon">📚</span>
+                  <span class="fw-medium">Learning Modules</span>
+                </div>
+				</a>              
+              </div>
+
+              <!-- Tile -->
+              <div class="col-md-4">
+                <a href="/QuickTest">
+				<div class="p-3 bg-white rounded action-tile d-flex align-items-center">
+                  <span class="action-icon">⚡</span>
+                  <span class="fw-medium">Quick Practice</span>
+                </div>
+				</a>
+              </div>
+
+              <!-- Tile -->
+              <div class="col-md-4">
+				<a href="Reportcards">
+					  <div class="p-3 bg-white rounded action-tile d-flex align-items-center">
+                  <span class="action-icon">📝</span>
+                  <span class="fw-medium">My School ReportCard</span>
+                </div>
+				</a>
+              </div>
+
+              <!-- Tile -->
+              <div class="col-md-4">
+				<a href="/Invoicing">
+				<div class="p-3 bg-white rounded action-tile d-flex align-items-center">
+                  <span class="action-icon">🎲</span>
+                  <span class="fw-medium">My School Bills</span>
+                </div>
+				</a>              
+              </div>
+
+              <!-- Tile -->
+              <div class="col-md-4">
+				<a href="/Videos">
+				<div class="p-3 bg-white rounded action-tile d-flex align-items-center">
+                  <span class="action-icon">🎥</span>
+                  <span class="fw-medium">Videos</span>
+                </div>
+				</a>
+               
+              </div>
+
+			    <div class="col-md-4">
+				<a href="/MyProfile">
+				<div class="p-3 bg-white rounded action-tile d-flex align-items-center">
+                  <span class="action-icon">🧑‍🦱</span>
+                  <span class="fw-medium">My Account Profile </span>
+                </div>
+				</a>              
+              </div>
+
+			    <div class="col-md-4">
+				<a href="/LearningReport">
+				<div class="p-3 bg-white rounded action-tile d-flex align-items-center">
+                  <span class="action-icon">🧑‍🎓</span>
+                  <span class="fw-medium">Grading & Comments </span>
+                </div>
+				</a>              
+              </div>
+
+            </div> <!-- End row -->
+          </div> <!-- End card-body -->
+
+
+  <!-- Bootstrap JS Bundle (Optional) -->
+
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+					</div>
+
+					<div class="row">
+									<div class="container">
+						<div class="col-md-12">
+    <div class="row justify-content-center">
+      <div class="col-md-12">
+        <div class="card shadow-sm border-0">
+          <!-- Card Header -->
+          <div class="card-header bg-primary text-white text-center fw-bold fs-16">
+            School Academic Report Transcript
+          </div>
+
+		  <div class="card-body p-4">
+				
+                                      <div class="table-responsive custom-table mt-1">
+						<table class="table table-bordered">
+									<thead class="thead-light">
+										<tr>
+											<th>Subject</th>
+											<th>1ST CA</th>
+											<th>2ND CA</th>
+											<!-- <th>3RD CA</th> -->
+											<th>Exam</th>
+                                            <th>Total Score</th>
+                                            <th>Grade</th>
+											<!-- <th></th> <th></th> -->
+										</tr>
+									</thead>
+									<tbody>
+										<tr *ngFor="let itm of Scores; let i=index" class="text-black">
+											<td>{{itm.Subject_Name}} </td>                                                                                          
+                                            <td>{{ itm.firstca}}</td>
+                                            <td>{{ itm.secondca}}</td>
+                                            <!-- <td>{{itm.thirdca}}</td> -->
+                                            <td>{{itm.Exam}}</td>
+                                            <td>{{itm.Total}}</td>
+                                            <td *ngIf="itm.Exam =='0'">Pending</td>
+
+                                            <td *ngIf="itm.Exam !='0'">{{itm.GRADE || 'Pending'}} - {{itm.Comment}}</td>
+                                              
+                                            </tr>
+                                    </tbody>
+                                </table>
+                        </div>
+
+		  </div>
+					</div>
+
+								<div class="row">
+						<div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-12">
+        <div class="card shadow-sm border-0">
+          <!-- Card Header -->
+          <div class="card-header bg-primary text-white text-center fw-bold fs-16">
+            🎉 Assignment Uploads By Teachers 🚀
+          </div>
+  			<div class="card-body bg-light">
+            <div class="row g-3">
+				<div class="container mt-2">
+                  <div class="">
+                    	<div class="table-responsive custom-table">
+								<table class="table">
+									<thead class="thead-light">
+										<tr>
+                      <th></th>
+											<th>Asignment Title</th>
+											<th>Description</th>
+											<th>Entry Date</th>										
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr *ngFor="let itm of info2; let i=index">
+                      <td>
+                        {{i+1}}
+                      </td>
+											<td class="text-primary">{{itm.AssignmentTitle}}</td>
+											
+											<td>{{itm.Description}}</td>
+                      <td>{{itm.entrydate |date}}</td>
+                      <td>
+                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" 
+        data-bs-target="#exampleModalCenter" 
+        (click)="look(itm)">
+                          <i class="fa fa-eye"></i> View Submission
+					  </button>
+                      </td>
+											
+										</tr>
+                                </tbody>
+                            </table>
+                    </div>
+                  </div>
+                </div>
+			</div>
+			</div>
+		  </div>
+		  </div>
+		  </div>
+		  </div>
+		  </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+	<div class="modal fade bg-primary" data-bs-backdrop="static" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <section *ngIf="loader2">
+    <div class="overlay-spinner">
+    <div class="spinner"></div>
+    </div>    
+	</section>
+  	<div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+    <div class="modal-header bg-primary">
+        <h5 class="modal-title text-white" id="exampleModalLongTitle">Assignment Module</h5>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+		<div class="row g-3">
+			    <!-- Tile -->
+              <div class="col-md-12">
+				
+				<div class="p-3 bg-white rounded action-tile">
+                  <h5 class="fw-bold text-black fs-16">📢 Assignment: {{datas.AssignmentTitle}}</h5>
+				   <hr> 
+				  <div class="row">
+					<div class="fw-medium text-black">Guidelines: {{datas?.Description}} </div>
+					<small class="text-black mt-1"> Instructions: {{datas?.Instructions}}</small>
+					<div class="mt-3">
+						<a href="{{datas.FileUpload}}" target="_blank" class="btn btn-info btn-sm">
+						 <i class="fa fa-eye"></i>	Preview Assignment
+						</a>
+					</div>
+				  </div>        
+              </div>
+		</div>
+
+		 <div class="col-md-12">
+				
+				<div class="p-3 bg-white rounded action-tile">
+                  <h5 class="fw-bold text-black fs-16">Upload your Submissions Here</h5>
+				   <input type="file" class="form-control mt-1" name="FileUpload" #profile (change)="onFileSelected($event)">
+				   <button class="btn btn-sm btn-dark mt-2" (click)="Upload()">
+					Upload Submission
+				   </button>
+              </div>
+		</div>
+
+
+		 <div class="col-md-12 mt-3">
+        <div class="card shadow-sm border-0">
+          <!-- Card Header -->
+          <div class="card-header bg-primary text-white text-center fw-bold fs-16">
+            🎉 Submission & Grading
+          </div>
+  			<div class="card-body bg-light">
+            <div class="row g-3">
+				<div class="container mt-2">
+                  <div class="">
+                    	<div class="table-responsive custom-table">
+								<table class="table">
+									<thead class="thead-light">
+										<tr>
+                      <th></th>
+											<th>Asignment Title</th>
+											<th>Grading</th>
+											<th>Score</th>										
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr *ngFor="let itm of info3; let i=index">
+                      <td>
+                        {{i+1}}
+                      </td>
+											<td class="text-primary">{{itm.AssignmentTitle}}</td>
+											
+											<td>{{itm.Grading}}</td>
+											<td>{{itm.Score}}</td>
+                      <td>{{itm.EntryDate |date}}</td>
+                      <td>
+                    
+											
+										</tr>
+                                </tbody>
+                            </table>
+                    </div>
+                  </div>
+                </div>
+			</div>
+			</div>
+		  </div>
+		  </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>     
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+</div>

@@ -1,0 +1,210 @@
+<div class="row">
+<app-admin-nav></app-admin-nav>
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+<div class="breadcrumb-bar text-center">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12 col-12">
+                            <span class="text-center mb-2">
+                                <img src="assets/img/logo1.png" style="width:12%" alt="">
+                            </span>
+							<h2 class="breadcrumb-title mb-2">{{studentname}} Billing Portal</h2>
+							<nav aria-label="breadcrumb">
+								<ol class="breadcrumb justify-content-center mb-0">
+									<li class="breadcrumb-item"><a href="/AdminBoard">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">Invoicing and Bills</li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+				</div>
+</div>
+
+
+
+<div class="content">
+				<div class="container">
+					<div class="instructor-profile">
+						<div class="instructor-profile-bg">
+							<img src="assets/img/bg/card-bg-01.png" class="instructor-profile-bg-1" alt="">
+						</div>
+						<div class="row align-items-center row-gap-3">
+								<div class="col-md-6">
+									<div class="d-flex align-items-center">
+										<span class="avatar flex-shrink-0 avatar-xxl bg-light avatar-rounded me-3 border border-white border-3 position-relative">
+											<img src="assets/img/schlogo2.png" alt="assets/img">
+											<span class="verify-tick"><i class="isax isax-verify5"></i></span>
+										</span>                                       
+										<div>
+                                            
+											<h5 class="mb-1 text-white d-inline-flex align-items-center">{{name}}<a href="#" class="link-light fs-16 ms-2"><i class="isax isax-edit-2"></i></a></h5>
+											<p class="text-light">{{email}}</p>
+                                            
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="d-flex align-items-center flex-wrap gap-3 justify-content-md-end">
+										<a href="/SchoolBill" class="btn btn-white rounded-pill">School Bill</a>
+										<a href="/SchoolStore" class="btn btn-secondary rounded-pill">School Store</a>
+									</div>
+								</div>
+						</div> 
+					</div>
+          
+                    <div class="row">
+
+                      <div class="col-lg-3 theiaStickySidebar">
+                            <app-sidebar></app-sidebar>
+                      </div>
+                        <div class="col-lg-9">
+                             <div class="page-title d-flex align-items-center justify-content-between">
+								<h5 class="fw-bold text-primary"><i class="fa fa-tags"></i> {{studentname}} Bill Items <span class="badge bg-info">{{billitem.length}}</span></h5>	
+                                 <div class="col-auto">
+                                    <button class="btn btn-md btn-dark mt-0" (click)="printDiv('printSection')"> <i class="fa fa-print"></i> Print</button>
+                                    &nbsp;&nbsp;
+                                    <button class="btn btn-md btn-danger mt-0" (click)="reset()"> <i class="fa fa-refresh"></i> Reset Bill Items </button>
+                                </div>			
+                                				
+						</div>
+
+                            <div class="row">
+                                <div class="card">
+                                    <div class="card-body" id="printSection">
+                                         <span class="mt-1 mb-3">
+                                <img src="assets/img/logo1.png" alt="" style="width:30%">
+                            </span>
+                      <div class="p-4 border rounded bg-white shadow-sm">
+    <!-- Student Header -->
+    <div class="d-flex align-items-center justify-content-between flex-wrap mb-4">
+        <div class="d-flex align-items-center">
+            <i class="fa fa-user fa-2x text-primary me-3"></i>
+            <h4 class="mb-0 fw-bold text-primary">{{studentname}}</h4>
+        </div>
+        
+            <span class="text-end badge bg-light fs-10 mt-2">
+                <h6 class="text-danger" ><i class="fa fa-credit-card"></i> Bill No: {{invoiceid}}</h6>
+            </span>
+    </div>
+
+    <!-- Student Info Grid -->
+    <div class="row g-2 text-muted">
+        <div class="col-md-auto">
+            <strong class="text-dark">ID:</strong> {{info[0].StudentUsername}}
+        </div>
+        <div class="col-md-auto">
+            <strong class="text-dark">Class:</strong> {{info[0].StudentCurrentClass}}
+        </div>
+        <div class="col-md-auto">
+            <strong class="text-dark">Study Center:</strong> {{info[0].StudentStudyCenter}}
+        </div>
+        <div class="col-md-auto">
+            <strong class="text-dark">Session:</strong> {{acada[0].SessionName}}
+        </div>
+        <div class="col-md-auto">
+            <strong class="text-dark">Term:</strong> {{acada[0].SectionName}}
+        </div>
+    </div>
+
+    <!-- Divider -->
+    <hr class="my-3">
+
+    <!-- Invoice Info -->
+    <div class="d-flex align-items-center">
+        <h6 class="fw-bold mb-0 me-2">
+            <i class="fa fa-tags me-1"></i> Total Invoice Bill:
+        </h6>
+        <span class="badge bg-primary fs-12">NGN {{totalpay | number:'1.0-1'}}</span>
+    </div>
+</div>
+
+
+                                <div class="table-responsive custom-table mt-4">
+                                        <table class="table">
+                                            <thead class="thead-light">
+                                            <tr>
+                                                <th>S/N</th>
+                                                <th>Inovice ID</th>
+                                                <th>Item Description</th>                            
+                                                <th>Payable Amount</th>                            
+                                                <th></th>
+                                                <th></th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr *ngFor="let itm of billitem | paginate: { itemsPerPage: pageSize, currentPage: currentPage, totalItems: totalItems } let i=index;">
+                                                <td class="text-black fw-normal">{{i+1}}</td>
+                                                <td class="text-black fw-normal">{{itm.InvoiceId}}</td>
+                                                <td class="text-black fw-normal">{{itm.ItemDescription}}
+                                                </td>                                                  
+                                                <td class="text-left"> <span class="badge bg-primary">NGN {{itm.Amount | number:'1.0-1'}} </span></td>               
+                                                <td>
+                                                    <button class="btn btn-sm btn-danger" (click)="DeleteBillItem(itm.ItemId)">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                                        
+                                        </table>
+                                                            <!-- <div class=" mt-4 d-flex justify-content-center align-items-center" >
+                                                    <pagination-controls (pageChange)="onPageChange($event)"></pagination-controls>
+                                                </div> -->
+                                        </div>
+                                        <hr>
+                                            <div class="card py-3 bg-light" style="padding:20px">
+                                                  <h5>Invoice Payment History</h5>
+                                            <div class="d-flex align-items-center mt-3">
+                                                    <h6 class="fw-bold mb-0 me-2 fs-12">
+                                                        <i class="fa fa-credit-card me-1"></i> Total Amount Paid :
+                                                    </h6>
+                                                    <span class="badge bg-primary fs-10">NGN {{paidamount | number:'1.0-1'}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="table-responsive custom-table mt-4">
+                                        <table class="table">
+                                            <thead class="thead-light">
+                                            <tr>
+                                                <th>S/N</th>
+                                                <th>Inovice ID</th>
+                                                <th>Amount Paid</th>                            
+                                                <th>Payment Date</th>                            
+                                                <th>Pay Method</th>
+                                                <th></th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr *ngFor="let itm of payment | paginate: { itemsPerPage: pageSize, currentPage: currentPage, totalItems: totalItems } let i=index;">
+                                                <td class="text-black fw-normal">{{i+1}}</td>
+                                                <td class="text-black fw-normal">{{itm.InvoiceId}}</td>
+                                                                                               <td class="text-left"> <span class="badge bg-primary">NGN {{itm.AmountPaid | number:'1.0-1'}} </span></td>               
+
+                                                <td class="text-black fw-normal">{{itm.PaymentDate|date}}
+                                                </td>   
+                                                <td class="text-black fw-normal">{{itm.PaymentMethod}}</td>    
+                                                <td>
+                                                    <button class="btn btn-sm btn-success">
+                                                        <i class="fa fa-check-circle"></i>
+                                                    </button>
+                                                </td>                                           
+                                            </tr>
+                                            </tbody>
+                                                        
+                                        </table>
+                                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+</div>
+    

@@ -1,0 +1,63 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-student-nav></app-student-nav>
+    <app-studentbread></app-studentbread>
+    <div class="content">
+		<div class="container">
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-student-sidebar></app-student-sidebar>
+                    </div>
+					   <div class="col-lg-9">
+                             <div class="row">
+					  <div class="">              
+						<div class="card">
+              
+                         
+							<div class="card-header bg-primary d-flex justify-content-between align-items-center">
+                                <h6 class="fw-bold text-light mb-1">
+                                    <i class="fa fa-tags"></i> Marketplace Payment History
+                                </h6>
+
+                                
+                            </div>
+                             <div class="card-body">
+                               <span class="mb-3 text-center"  style="cursor: pointer;">
+                                   <img src="assets/img/logo1.png" style="width:20%" alt="">
+                                </span>
+                                       <div class="table-responsive custom-table mt-2 mb-2">
+                                                    <table class="table" style="font-size: 9px !important;">
+                                                        <thead class="thead-light">
+                        <tr>
+                           <th>S/N</th><th>Order Date</th><th>Total Payment</th><th>Cart Items</th> 
+                           <th></th> 
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let itm of info2; let i=index">
+                          
+                            <td>{{i+1}}</td>
+                            <td class="text-start">{{itm.OrderDate | date}}</td>
+                            <td>₦ {{itm.TotalPrice |number}}</td>
+                            <td>{{itm.NumberOfItems |number}} Items</td>
+                             <td>
+                                <a  class="btn btn-primary btn-sm " href="MyOrders?ref={{itm.PaymentRef}}" > <i class="fa fa-eye"></i> View</a>
+                            </td>  
+                           
+                                                
+                        </tr>            
+                    </tbody>
+                </table>
+            </div>
+                            </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,127 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-teacher-nav-bar></app-teacher-nav-bar>
+	<app-bread-cumb></app-bread-cumb>
+    <div class="content">
+		<div class="container">
+			<app-hero-section></app-hero-section>
+
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-teacher-side-bar></app-teacher-side-bar>
+                    </div>
+					<div class="col-lg-9">
+                        <div class="page-title bg-primary p-3 d-flex align-items-center justify-content-between">
+								<h5 class="fw-bold text-white">Assessment Portal</h5>
+								<div>
+									<a href="#" class="btn btn-light text-black" data-bs-toggle="modal" data-bs-target="#add_quiz">Create Assignment</a>
+								</div>
+						</div>
+
+                <div class="container">
+                  <div class="">
+                    	<div class="table-responsive custom-table">
+								<table class="table">
+									<thead class="thead-light">
+										<tr>
+                      <th></th>
+											<th>Asignment Title</th>
+											<th>Description</th>
+											<th>Entry Date</th>										
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr *ngFor="let itm of info; let i=index">
+                      <td>
+                        {{i+1}}
+                      </td>
+											<td><a href="Submission?Details={{itm.AssignmentTitle}}" class="text-primary">{{itm.AssignmentTitle}}</a></td>
+											
+											<td>{{itm.Description}}</td>
+                      <td>{{itm.entrydate |date}}</td>
+                      <td>
+                        <a href="Submission?Details={{itm.AssignmentTitle}}" class="btn btn-primary btn-sm">
+                          <i class="fa fa-eye"></i> View Submission
+                        </a>
+                      </td>
+											
+										</tr>
+                                </tbody>
+                            </table>
+                    </div>
+                  </div>
+                </div>
+<!-- NgFor -->
+</div>
+</div>
+        </div>
+        </div>
+
+
+		<!-- Add Question -->
+            <div class="modal fade bg-primary" id="add_quiz" data-bs-backdrop="static">
+				<div class="modal-dialog modal-dialog-centered modal-lg">
+					<section *ngIf="loader2">
+                        <div class="overlay-spinner">
+                            <div class="spinner"></div>
+                        </div>    
+                    </section>
+                    <div class="modal-content">
+						
+						<div>
+							<div class="modal-body">
+<div class="container ">
+  <div class="card shadow-lg rounded">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0 text-white">📘 Create Assignment</h5>
+    </div>
+    <div class="card-body">
+      <form id="assignmentForm">
+        
+        <!-- Assignment Title -->
+        <div class="mb-3">
+          <label for="assignmentTitle" class="form-label">Assignment Title</label>
+          <input type="text" class="form-control" #name id="assignmentTitle" name="AssignmentTitle" placeholder="Enter assignment title" required>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea class="form-control" id="description" #describe name="Description" rows="3" placeholder="Enter assignment description"></textarea>
+        </div>
+
+        <!-- Instructions -->
+        <div class="mb-3">
+          <label for="instructions" class="form-label">Instructions</label>
+          <textarea class="form-control" id="instructions" #instruction name="Instructions" rows="3" placeholder="Enter assignment instructions"></textarea>
+        </div>
+
+        <!-- File Upload -->
+        <div class="mb-3">
+          <label for="fileUpload" class="form-label">Upload File</label>
+          <input type="file" class="form-control" id="fileUpload" name="FileUpload" #profile (change)="onFileSelected($event)">
+        </div>
+        
+        <!-- Submit -->
+        <div class="d-grid">
+          <button type="submit" class="btn btn-success" (click)="Upload(name.value,describe.value,instruction.value)">✅ Save Assignment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+                            </div>
+							<div class="modal-footer">
+								<button class="btn bg-gray-100 rounded-pill me-2" type="button" data-bs-dismiss="modal">Cancel</button>
+							</div>
+						</div>
+					</div>
+				</div>
+            </div>

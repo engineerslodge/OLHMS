@@ -1,0 +1,348 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-teacher-nav-bar></app-teacher-nav-bar>
+	<app-bread-cumb></app-bread-cumb>
+    <div class="content">
+		<div class="container">
+			<app-hero-section></app-hero-section>
+
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-teacher-side-bar></app-teacher-side-bar>
+                    </div>
+					<div class="col-lg-9">
+						  <div class="container text-center mb-5">
+    <img src="assets/img/cel.png" class="img-fluid mb-3" alt="Cartoon Welcome" style="max-width:350px;">
+    <h3 class="mb-2" style="color:#ff6f61; font-weight:700;">Hi, {{names}}! 👋</h3>
+  <p style="font-size:1.1rem; color:#151414;">
+  Welcome, Teacher! This page lets you manage <strong>Quizzes</strong> and <strong>CBT Exams</strong>, and also view student <strong>responses</strong>. Start by selecting any subject or assessment below to get started.
+</p>
+
+	</div>
+                        <div class="page-title d-flex bg-primary p-4 align-items-center justify-content-between">
+								<h5 class="fw-bold text-white">Quiz</h5>
+								<div>
+									<a href="#" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#add_quiz">Add Quiz</a>
+								</div>
+						</div>
+ <!-- <div class="row justify-content-end">
+								<div class="col-md-6">
+									<div class="input-icon mb-3">
+										<span class="input-icon-addon">
+											<i class="isax isax-search-normal-14"></i>
+										</span>
+										<input type="email" class="form-control form-control-md" placeholder="Search"  #searchText (input)="onInputChange2(searchText.value)">
+									</div>
+								</div>
+							</div> -->
+							
+                        <div class="border rounded-2 p-3 mb-3 bg-light" *ngFor="let itm of getMCQ">
+								<div class="row align-items-center">
+									<div class="col-md-8">
+										<div>
+											<h6 class="mb-2"><a href="QuizResult?ref={{itm.newCode}}">{{itm.QuizName}} ({{itm.CourseId}})</a></h6>
+											<div class="question-info d-flex align-items-center">
+												<p class="d-flex align-items-center fs-14 me-2 pe-2 border-end mb-0"><i class="isax isax-message-question5 text-primary-soft me-2"></i>{{itm.Questions}} Questions</p>
+												<p class="d-flex align-items-center fs-14 mb-0"><i class="isax isax-clock5 text-secondary-soft me-2"></i>Due Date:  {{itm.durations |date}}</p>
+											</div>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="d-flex align-items-center justify-content-end mt-2 mt-md-0">
+											<a href="QuizResult?ref={{itm.newCode}}" class="text-info fw-bold text-decoration-underline fs-12 fw-medium me-3">View Results</a>
+											
+											<a  href="javascript:void(0)" class="text-primary fw-bold text-decoration-underline fs-12 fw-medium me-3" (click)="GetID(itm.newCode)" data-bs-toggle="modal"  data-bs-target="#edit_quiz" >Add Questions</a>
+
+											<!-- <a href="javascript:void(0)" class="d-inline-flex fs-14 me-1 action-icon" ><i class="fa fa-plus-circle fa-3 text-success"></i></a> -->
+
+
+											<a href="javascript:void(0)" class="d-inline-flex fs-14 action-icon" (click)="del(itm.Id)" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="isax isax-trash text-danger"></i></a>
+										</div>
+									</div>
+								</div>
+							</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+
+
+
+		<!-- Add Question -->
+<div class="modal fade" id="add_quiz">
+				<div class="modal-dialog modal-dialog-centered modal-lg">
+					<section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="fw-bold">Add New Quiz</h5>
+							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+								<i class="isax isax-close-circle5"></i>
+							</button>
+						</div>
+						<div>
+							<div class="modal-body pb-0">
+								<div class="mb-3">
+									<label class="form-label">Exam Subjects <span class="text-danger"> *</span></label>
+									<select class="form-control" #courseid>			
+										<option value="{{itm.Title}}" *ngFor="let itm of subjects">{{itm.Title}}</option>
+										
+									</select>
+								</div>
+								<div class="mb-3">
+									<label class="form-label">Exam  Title <span class="text-danger"> *</span></label>
+									<input type="text" class="form-control" #name>
+								</div>
+								<div class="row">
+									<!-- <div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">No of Questions <span class="text-danger"> *</span></label>
+											<input type="number" class="form-control" #question>
+										</div>
+									</div> -->
+									<!-- <div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Total Marks <span class="text-danger"> *</span></label>
+											<input type="text" class="form-control" #marks>
+										</div>
+									</div> -->
+									<!-- <div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Pass Mark <span class="text-danger"> *</span></label>
+											<input type="number" class="form-control" #passmark>
+										</div>
+									</div> -->
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Duration <span class="text-danger"> *</span></label>
+											<div class="input-icon-end position-relative">
+												<input type="date" class="form-control timepicker" placeholder="dd/mm/yyyy" value="02-05-2024" #duration>
+												
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="modal-footer">
+								<button class="btn bg-gray-100 rounded-pill me-2" type="button" data-bs-dismiss="modal">Cancel</button>
+								<button class="btn btn-secondary rounded-pill" type="submit" (click)="Add(courseid.value,name.value,'','',duration.value)">Add Quiz</button>
+							</div>
+						</div>
+					</div>
+				</div>
+</div>
+			<!-- /Add Question -->
+
+				<!-- Delete Modal -->
+			<div class="modal fade" id="delete_modal">
+				<div class="modal-dialog modal-dialog-centered">
+					<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+					<div class="modal-content">
+						<div class="modal-body text-center custom-modal-body">
+							<span class="avatar avatar-lg bg-danger-transparent rounded-circle mb-2">
+								<i class="isax isax-trash fs-24 text-danger"></i>
+							</span>
+							<div>
+								<h4 class="mb-2">Delete Quiz</h4>
+								<p class="mb-3">Are you sure you want to delete Quiz?</p>
+								<div class="d-flex align-items-center justify-content-center">
+									<a href="javascript:void(0);" class="btn bg-gray-100 rounded-pill me-2" data-bs-dismiss="modal">Cancel</a>
+									<a href="javascript:void(0);" (click)="DeleteMCq()" class="btn btn-secondary rounded-pill">Yes, Delete</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- /Delete Modal -->
+
+
+			
+			<!-- Edit Question -->
+			<div class="modal fade bg-primary" data-bs-backdrop="static" id="edit_quiz">
+				<div class="modal-dialog modal-dialog-centered modal-lg">
+<section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="fw-bold"> <i class="fa fa-plus-circle"></i> Add Quiz</h5>
+							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+								<i class="isax isax-close-circle5"></i>
+							</button>
+						   </div>
+							<div class="modal-body pb-0" style="overflow: scroll;">
+								<div class="row">
+  <!-- Question -->
+	<div class="col-md-12 mb-3">
+		<label for="">Select Question Type</label>
+		<select name="" class="form-control" id="" #questionType (change)="onQuestionTypeChange($event)">
+		    <option value="SCWthI">--Select--</option>
+			<option value="SCWI">Single Choice With Images</option>
+			<option value="SCWthI">Single Choice Without Images</option>
+			<option value="MCWI">Mulitple Choice Questions With Images</option>
+			<option value="MCWthI">Mulitple Choice Questions Without  Images</option>
+			<option value="BWI">True/False Choice Questions With Images</option>
+		    <option value="BWthI">True/False Choice Questions Without Images</option>
+			<option value="GWI">German Choice Questions With Images</option>
+		    <option value="GWthI">German Choice Questions Without Images</option>
+			<option value="SWI">Spell Questions With Images</option>
+		    <option value="SWthI">Spell Questions Without Images</option>
+		</select>
+  	</div>
+
+  <div class="col-md-12 mb-3">
+    <label>Question</label>
+    <input type="text" class="form-control" #questions placeholder="Enter question text">
+    <button type="button" class="btn btn-outline-secondary btn-sm mt-2" *ngIf="qid" (click)="questionImage.click()">Attach Image</button>
+    <input type="file" #questionImage accept="image/*"  hidden (change)="onImageSelected($event, 'question')">
+	<small *ngIf="selectedImages.question" class="text-success">
+        ✅ {{ selectedImages.question.name }}
+      </small>
+  </div>
+
+  <!-- Option A -->
+  <div class="col-md-6 mb-3" [ngClass]="{'hidden': hidenoneboola}">
+    <label>Option A</label>
+    <input type="text" class="form-control" #a placeholder="Enter option A">
+    <button type="button" class="btn btn-outline-secondary btn-sm mt-2" *ngIf="hideopta" (click)="optionAImage.click()">Attach Image</button>
+    <input type="file" #optionAImage accept="image/*" hidden (change)="onImageSelected($event, 'a')"> <small *ngIf="selectedImages.question" class="text-success">
+        ✅ {{ selectedImages.a.name }}
+      </small>
+  </div>
+
+  <!-- Option B -->
+  <div class="col-md-6 mb-3" [ngClass]="{'hidden': hidenoneboolb}">
+    <label>Option B</label>
+    <input type="text" class="form-control" #b placeholder="Enter option B">
+    <button type="button" class="btn btn-outline-secondary btn-sm mt-2" *ngIf="hideoptb" (click)="optionBImage.click()">Attach Image</button>
+    <input type="file" #optionBImage accept="image/*" hidden (change)="onImageSelected($event, 'b')">
+	<small *ngIf="selectedImages.question" class="text-success">
+        ✅ {{ selectedImages.b.name }}
+      </small>
+  </div>
+
+  <!-- Option C -->
+  <div class="col-md-6 mb-3" [ngClass]="{'hidden': hidenoneboolc}">
+    <label>Option C</label>
+    <input type="text" class="form-control" #c placeholder="Enter option C">
+    <button type="button" class="btn btn-outline-secondary btn-sm mt-2" *ngIf="hideoptc" (click)="optionCImage.click()">Attach Image</button>
+    <input type="file" #optionCImage accept="image/*" hidden (change)="onImageSelected($event, 'c')">
+	<small *ngIf="selectedImages.question" class="text-success">
+        ✅ {{ selectedImages.c.name }}
+      </small>
+  </div>
+
+  <!-- Option D -->
+  <div class="col-md-6 mb-3" [ngClass]="{'hidden': hidenoneboold}">
+    <label>Option D</label>
+    <input type="text" class="form-control" #d placeholder="Enter option D">
+    <button type="button" class="btn btn-outline-secondary btn-sm mt-2" *ngIf="hideoptd" (click)="optionDImage.click()">Attach Image</button>
+    <input type="file" #optionDImage accept="image/*" hidden (change)="onImageSelected($event, 'd')">
+	<small *ngIf="selectedImages.question" class="text-success">
+        ✅ {{ selectedImages.d.name }}
+      </small>
+  </div>
+
+  <!-- Single Choice Answer -->
+<div class="col-md-12 mb-3" [ngClass]="{'hidden': hidenoneboole}" >
+  <label>German Expected Answer</label>
+<input 
+  type="text" 
+  class="form-control" 
+  [(ngModel)]="german" 
+  placeholder="German Question Answer"
+/>
+
+</div>
+
+  <!-- Correct Answer -->
+<!-- Single Choice Answer -->
+<div class="col-md-12 mb-3" [ngClass]="{'hidden': hideanswer}">
+  <label>Correct Answer</label>
+  <select class="form-control" #answer>
+    <option value="OptionA">Option A</option>
+    <option value="OptionB">Option B</option>
+    <option value="OptionC">Option C</option>
+    <option value="OptionD">Option D</option>
+  </select>
+</div>
+
+<!-- Multiple Choice Answer -->
+<div class="col-md-12 mb-3" *ngIf="selectedQuestionType.includes('MC')" [ngClass]="{'hidden': !hideanswer}">
+  <label>Correct Answer(s)</label>
+  <div class="form-check" *ngFor="let option of ['A','B','C','D']">
+    <input type="checkbox" class="form-check-input"
+           [id]="'option'+option"
+           [value]="option"
+           (change)="onMultipleAnswerChange($event)">
+    <label class="form-check-label" [for]="'option'+option">
+      Option {{option}}
+    </label>
+  </div>
+  <small class="text-success mt-1">
+    Selected Answers: {{ selectedAnswers.join(', ') }}
+  </small>
+</div>
+
+<!-- Single Choice (existing dropdown) -->
+
+
+
+  <div class="col-md-12 mt-2">
+	<button class="btn btn-secondary rounded-pill" type="submit" (click)="PostNow2(questions.value,a.value,b.value,c.value,d.value,answer.value)">Save Changes</button>
+  </div>
+  
+</div>
+
+							   
+								<hr>
+								<div class="row">
+									<div class="col-md-12">
+										<table class="table table-responsive">
+									<thead class="thead-light">
+										<tr>
+											<th>Quiz Questions</th>
+											<th>Action</th>
+										</tr>
+									</thead>
+									<tbody >
+										<tr class="" *ngFor="let itm of getdata; let i=index">
+											<td class="text-primary fw-medium">
+												{{i+1}}. {{itm.question}}	
+												<br> <small>Answers : 	{{itm.answer}}</small>
+											</td>											
+											<td>
+												<div class="d-flex align-items-center">
+													<a href="javascript:void(0);" class="d-inline-flex fs-14 action-icon text-danger" (click)="DeleteInfo(itm.Id)"><i class="isax isax-trash"></i> &nbsp;Delete</a>
+												</div>
+											</td>
+										</tr>
+																		
+									</tbody>
+								</table>
+									</div>
+								</div>
+							</div>
+
+							<div class="modal-footer bg-light">
+								<button class="btn bg-gray-100 rounded-pill me-2" type="button" data-bs-dismiss="modal">Cancel</button>
+							</div>						
+					</div>
+				</div>
+			</div>
+			<!-- /Edit Question -->

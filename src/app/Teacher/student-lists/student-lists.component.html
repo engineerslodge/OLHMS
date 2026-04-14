@@ -1,0 +1,171 @@
+<div class="row">
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-teacher-nav-bar></app-teacher-nav-bar>
+	<app-bread-cumb></app-bread-cumb>
+    <div class="content">
+		<div class="container">
+			<app-hero-section></app-hero-section>
+
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-teacher-side-bar></app-teacher-side-bar>
+                    </div>
+                    <div class="col-lg-9">
+							<div class="row mb-3">
+							<div class="container bg-primary p-3" style="border-radius: 10px;">
+								<h6 class="text-white">📒 Student Registry</h6>
+							</div>
+						</div>
+                        <div class="row justify-content-end">
+								<div class="col-md-4">
+									<div class="input-icon mb-3">
+										<span class="input-icon-addon">
+											<i class="isax isax-search-normal-14"></i>
+										</span>
+										<input type="email" class="form-control form-control-md" placeholder="Search"  #searchText (input)="onInputChange2(searchText.value)">
+									</div>
+								</div>
+							</div>
+							<div class="table-responsive custom-table">
+								<table class="table">
+									<thead class="thead-light">
+										<tr>
+											<th>Student ID</th>
+											<th>Student Name</th>
+											<th>Enroll Class</th>
+											<!-- <th>Gender</th> -->
+											<th>Date of Birth</th>
+                                            <th>Parent Phone</th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr *ngFor="let itm of info; let i=index">
+											<td><a href="StudentsView?Details={{itm.StudentUsername}}" class="text-primary">{{itm.StudentUsername}}</a></td>
+											<td>
+												<div class="d-flex align-items-center">
+													<a href="StudentsView?Details={{itm.StudentUsername}}" class="avatar avatar-md avatar-rounded flex-shrink-0 me-2">
+														<img src="{{itm.passport_url}}" alt="">
+													</a>
+													<a href="StudentsView?Details={{itm.StudentUsername}}"><p class="fs-14">
+                                                        {{itm.full_name}}
+                                                    </p></a>
+												</div>
+											</td>
+											<td>{{itm.StudentCurrentClass}}</td>
+                                            <!-- <td>{{itm.sex}}</td> -->
+                                            <td>{{itm.date_of_birth |date}}</td>
+                                             <td>{{itm.father_mobile }}</td>
+											<td>
+												<div class="d-flex align-items-center">
+													<a href="StudentsView?Details={{itm.StudentUsername}}" class="d-inline-flex fs-14 me-1 action-icon"><i class="isax isax-eye"></i></a>
+													<a href="#" data-bs-toggle="modal" (click)="getid(itm.StudentUsername)" data-bs-target="#exampleModalCenter" class="d-inline-flex fs-14 action-icon"><i class="isax isax-messages-3"></i></a>
+
+													<a href="#" data-bs-toggle="modal" (click)="getid(itm.StudentUsername)" data-bs-target="#exampleModalCenter2" class="d-inline-flex fs-14 action-icon"><i class="isax isax-messages-2"></i></a>
+												</div>
+											</td>
+										</tr>
+                                </tbody>
+                            </table>
+                    </div>
+            		</div>
+        </div>
+
+    </div>
+</div>
+
+
+<app-adminfooter></app-adminfooter>
+
+
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+<div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-primary">
+        <h5 class="modal-title text-white" id="exampleModalLongTitle">Parent Messaging </h5>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+       <div>
+            <div class="mb-3">
+                <label for="title" class="form-label fw-bold">Title</label>
+                <input type="text" class="form-control" id="title" name="title" placeholder="Enter announcement title" required #title>
+            </div>
+
+            <div class="mb-3">
+                <label for="content" class="form-label fw-bold">Content</label>
+               <textarea name="" class="form-control" #content rows="3" cols="3" id="" placeholder="Message Description"></textarea>
+
+            </div>            
+
+            <div class="mb-3">
+                <label for="expiresDate" class="form-label fw-bold">Expires Date</label>
+                <input type="date" class="form-control" id="expiresDate" name="expiresDate" #expires>
+            </div>         
+
+            
+
+            <button type="submit" class="btn btn-primary" (click)="CreateAnnouncement(title.value,expires.value,content.value)">Send Message</button>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>     
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+
+<div class="modal fade" id="exampleModalCenter2" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-primary">
+        <h5 class="modal-title text-white" id="exampleModalLongTitle2"> <i class="fa fa-history"></i> Message History </h5>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">       
+		<div class="row">
+			<div class="col-md-12 mb-3" *ngFor="let itm of annoucer">
+				<div class="alert alert-info" role="alert">
+					<strong><i class="fa fa-info-circle"></i> {{itm.Title}} </strong> <br> {{itm.Content}} <br>
+					<div class="d-flex text-end">
+					<small class="">
+					Entry Date : {{itm.EntryDate|date}}  - Expires : {{itm.ExpiresDate |date}}
+					</small>
+					</div>
+				
+				</div>
+			</div>
+		</div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>     
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+ 

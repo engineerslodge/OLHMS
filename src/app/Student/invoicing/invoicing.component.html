@@ -1,0 +1,121 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-student-nav></app-student-nav>
+    <app-studentbread></app-studentbread>
+    <div class="content">
+		<div class="container">
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-student-sidebar></app-student-sidebar>
+                    </div>
+					<div class="col-lg-9 container">
+                        <div class="card">
+                            <div class="card-header bg-primary">
+                                <h6 class="text-white">Student Invoice and Bills</h6>
+                            </div>
+                            <div class="card-body">
+                                <small class="text-dark mb-3">
+                                    <strong class="text-danger">To make a payment:</strong> <br>
+                                    Go to the homepage, click on <strong>"Pay Online"</strong>, enter your Invoice ID in the provided field, and follow the prompts to complete your payment.
+                                </small>
+                                       <div class="table-responsive custom-table mt-2 mb-2">
+                                                    <table class="table" style="font-size: 9px !important;">
+                                                        <thead class="thead-light">
+                        <tr>
+                           <th></th> <th>S/N</th><th>Invoice Bill</th><th>Total Payment</th><th>Paid</th><th>Balance</th><th>Term</th><th>Session</th><th>Status</th> 
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let itm of bills; let i=index">
+                           <td>
+                                <button  class="btn btn-primary btn-sm " (click)="getdata(itm.InvoiceNo)" data-bs-toggle="modal" data-bs-target="#exampleModalCenter"> <i class="fa fa-eye"></i> View</button>
+                            </td>  
+                            <td>{{i+1}}</td>
+                            <td class="text-start">{{itm.InvoiceNo}}</td>
+                            <td>₦ {{itm.TotalPayment |number}}</td>
+                            <td>₦ {{itm.PaidAmount |number}}</td>
+                            <td>₦ {{itm.Balanceamount |number}}</td>
+                            <td>{{itm.SchoolTerm}}</td>
+                            <td>{{itm.SchoolYear}}</td>
+                            <td>{{itm.IsPaid ? 'Completed' : 'Pending'}}</td>     
+                                                
+                        </tr>            
+                    </tbody>
+                </table>
+            </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade bg-mute" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-fullscreen-sm-down" role="document">
+    <div class="modal-content" >
+      
+      <!-- Optional Spinner Overlay -->
+      <section *ngIf="loader">
+        <div class="overlay-spinner">
+          <div class="spinner"></div>
+        </div>
+      </section>
+
+      <!-- Header -->
+      <div class="modal-header " style="background-color: rgb(231, 127, 24);">
+        <h5 class="modal-title" id="exampleModalLongTitle">Invoice Items</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Body with Responsive Table -->
+      <div class="modal-body">
+        <small class="text-dark mb-3">
+                                    <strong class="text-danger">To make a payment:</strong> <br>
+                                    Go to the homepage, click on <strong>"Pay Online"</strong>, enter your Invoice ID in the provided field, and follow the prompts to complete your payment.
+                                </small>
+        <div class="table-responsive mt-3">
+          <table class="table custom-table">
+            <thead class="thead-light">
+              <tr>
+                <th>S/N</th>
+                <th>Invoice ID</th>
+                <th>Item Description</th>
+                <th>Payable Amount</th>
+                <th></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let itm of billitem; let i = index;">
+                <td class="text-black fw-normal">{{ i + 1 }}</td>
+                <td class="text-black fw-normal">{{ itm.InvoiceId }}</td>
+                <td class="text-black fw-normal">{{ itm.ItemDescription }}</td>
+                <td class="text-left">
+                  <span class="badge bg-primary">NGN {{ itm.Amount | number:'1.0-1' }}</span>
+                </td>
+                <td></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h6 class="mt-4 fw-bold">Total Invoice Payment : ₦  {{totalpay |number:'1.0-1' }}</h6>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>

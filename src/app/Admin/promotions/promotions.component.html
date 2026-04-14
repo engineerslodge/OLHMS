@@ -1,0 +1,104 @@
+<div class="row">
+    <app-admin-nav></app-admin-nav>
+    <section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+<div class="breadcrumb-bar text-center">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12 col-12">
+                            <span class="text-center mb-2">
+                                <img src="assets/img/logo1.png" style="width:12%" alt="">
+                            </span>
+							<h2 class="breadcrumb-title mb-2">Administrative Portal</h2>
+							<nav aria-label="breadcrumb">
+								<ol class="breadcrumb justify-content-center mb-0">
+									<li class="breadcrumb-item"><a href="/AdminBoard">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">Admin Dashboard</li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+				</div>
+</div>
+<div class="content">
+		<div class="container">
+            <div class="row">
+                 <div class="col-lg-3 theiaStickySidebar">
+					<app-sidebar></app-sidebar>
+                    </div>
+                    <div class="col-lg-9">
+                        <div class="row mb-3">
+                            <div class="container bg-primary p-3" style="border-radius: 10px;">
+								<h6 class="text-white">OLHM School Promotion</h6>   
+                                <button class="btn btn-light btn-sm mt-2" (click)="promote()">
+                                   <i class="fa fa-plus-circle"></i> Finalize Promotion
+                                </button>
+							</div>
+                         
+                            <div class="col-md-12">
+                                <span class="d-block fs-16 text-center text-danger p-2">
+  <small>
+    Note: Please schedule each student's class before finalizing promotion in the admission portal.
+  </small>
+</span>
+
+
+                                <div class="table-responsive custom-table mt-3">
+								<table class="table">
+									<thead class="thead-primary">
+										<tr>
+											<th>SN</th>											
+											<th>Center</th>
+                                            <th>Total Student Count</th>
+											<th>Class</th>
+                                            <th>Promotion To</th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr *ngFor="let itm of info; let i=index;">
+											<td>{{i+1}}</td>			
+                                            <td class="fw-medium">{{itm.Center}} Study Center</td>								
+											<td class="fw-medium">{{itm.StudentCount}} Students</td>											
+                                            <td class="fw-medium">{{itm.Class}}</td>
+                                            <td>
+                                                <select name="" class="form-select" id="" #classR>
+                                                        <option value="Creche">Creche</option>
+                                                        <option value="Toddlers">Toddlers</option>
+                                                        <option value="Infant Community 1">Infant Community 1</option>
+                                                        <option value="Infant Community 2">Infant Community 2</option>
+                                                        <option value="Nursery 1">Nursery 1</option>
+                                                        <option value="Nursery 2">Nursery 2</option>
+                                                        <option value="Grade 1">Grade 1</option>
+                                                        <option value="Grade 2">Grade 2</option>
+                                                        <option value="Grade 3">Grade 3</option>
+                                                        <option value="Grade 4">Grade 4</option>
+                                                        <option value="Grade 5">Grade 5</option>
+                            				    </select>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-sm btn-primary" (click)="schedule(itm.Class,classR.value,itm.Center)">
+                                                  <i class="fa fa-tags"></i> Schedule Promotion
+                                                </button>
+                                            </td>
+                                          
+										</tr>
+									</tbody>
+                                   
+								</table>
+                              
+						</div>
+                            </div>
+
+                        </div>
+                    </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+

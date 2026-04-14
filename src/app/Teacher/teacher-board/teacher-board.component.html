@@ -1,0 +1,226 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-teacher-nav-bar></app-teacher-nav-bar>
+	<app-bread-cumb></app-bread-cumb>
+    <div class="content">
+		<div class="container">
+			<app-hero-section></app-hero-section>
+
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-teacher-side-bar></app-teacher-side-bar>
+                    </div>
+					<div class="col-lg-9">
+						<div class="row mb-3">
+							<div class="container bg-primary p-3" style="border-radius: 10px;">
+								<h6 class="text-white">Welcome to OLHMS Teachers Portal!</h6>
+							</div>
+						</div>
+						<div class="card bg-light quiz-ans-card">
+								<img src="assets/img/shapes/withdraw-bg1.svg" class="quiz-ans-bg1" alt="img">
+								<img src="assets/img/shapes/withdraw-bg2.svg" class="quiz-ans-bg2" alt="img">
+								<div class="card-body">
+									<div class="row align-items-center">
+										<div class="col-md-8">
+											<div>
+												<h6 class="mb-1">Assigned School Center : <span class="badge bg-secondary-transparent">{{center}} Academic Center</span>  </h6>
+												<h6 class="text-black mb-1 fw-medium">Assigned Classroom :  <span class="badge bg-info-transparent">{{class}}</span></h6>
+											</div>
+										</div>
+										<div class="col-md-4">
+											<div class="text-end">
+												<a href="/StudentLists" class="btn btn-primary rounded-pill">Enrolled Students </a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+									<div class="row">
+								<div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-primary-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/graduation.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block">Active Session</span>
+													<h5 class="fs-16 mt-1">{{info[0]?.SessionName}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-secondary-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/book.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black">Active Term</span>
+													<h5 class="fs-16 mt-1">{{info[0].SectionName}} Term</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-success-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/bookmark.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black">Next Resump. Date</span>
+													<h5 class="fs-16 mt-1">{{info[0]?.NextTermDate}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>								
+                                <div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-success-transparent text-success me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/user-tick.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black">Student InClass</span>
+													<h5 class="fs-16 mt-1">{{student.length}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div> 
+								  <div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-warning-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/bookmark.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black">Course Uploaded</span>
+													<h5 class="fs-16 mt-1">{{course.length}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div> 
+
+								 <div class="col-md-6 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-danger-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/book.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black">Quiz Submissions</span>
+													<h5 class="fs-16 mt-1">{{gettopics.length}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div> 
+								       
+					</div>
+					<div class="row">
+						<div class="container">
+						<div class="card">
+							<div class="card-header bg-primary">
+								<h6 class="fw-bold text-light mb-1">Notification Center <span class="badge bg-info">{{annoucer.length}}</span> </h6> 
+							</div>
+							<div class="card-body"  style="border-color: blue;">
+								<div class="row">									
+								<div class="col-md-12 mb-2" *ngFor="let itm of annoucer">
+									<div class="alert alert-warning alert-dismissible fade show" role="alert">
+									<strong>{{itm.Title }}!</strong>
+									<p [innerHTML]="itm.Content"></p> &nbsp;
+									<a 
+									*ngIf="itm.Attachments" 
+									href="{{ itm.Attachments }}" 
+									target="_blank" 
+									class="btn btn-sm btn-dark">
+									<i class="fa fa-eyes"></i> See Attachments
+									</a>
+
+								</div>
+								
+							</div>
+						</div>
+							</div>
+						</div>
+					</div>
+					</div>
+					<div class="row">
+						<div class="container">
+								<div class="card">
+							<div class="card-header bg-primary">
+								<div class="d-flex align-items-center flex-wrap gap-3 justify-content-between">
+										<h6 class="fw-bold text-light">Upcoming Todays' Class Session <span class="badge bg-info">{{upcoming.length}}</span> </h6> 
+										<div class="input-icon position-relative input-range-picker">
+											<span class="input-icon-addon">
+												<i class="isax isax-calendar"></i>
+											</span>
+											<input type="text" class="form-control date-range bookingrange" placeholder="Search Info"  #searchText (input)="onInputChange2(searchText.value)">
+										</div>
+									</div>
+							</div>
+							<div class="card-body">				
+									<div class="row">
+										<div class="col-md-12">
+											 <div class="table-responsive custom-table">
+										<table class="table">
+											<thead class="thead-light">
+										<tr>
+											<th>Duration</th>
+											<th>Upcoming Subject</th>
+											<th>Assigned Class</th>									
+											<th></th>
+										</tr>
+									</thead>
+									<tbody >
+										<tr class="" *ngFor="let itm of upcoming">
+											<td class="text-primary fw-medium">{{this.formatTo12Hour(itm.StartTime)}} - {{this.formatTo12Hour(itm.EndTime)}} </td>
+											<td>
+												<div>
+													<h6 class="mb-1"><a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#view_announcement">{{itm.Day}}: {{itm.Subjects}}</a></h6>
+													<small class="text-black">{{itm.Remarks}}</small>
+												</div>
+											</td>
+											<td class="fw-bold">
+												{{itm.Class}}
+											</td>
+										
+										</tr>
+																		
+									</tbody>
+								</table>
+									</div>
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+						
+					</div>
+
+					</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<app-adminfooter></app-adminfooter>

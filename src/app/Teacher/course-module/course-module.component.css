@@ -1,0 +1,117 @@
+.overlay-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 171, 171, 0.5); /* Semi-transparent background */
+    z-index: 1000; /* Ensure the spinner is on top of other elements */
+  }
+
+.spinner {
+   width: 56px;
+   height: 56px;
+   border-radius: 50%;
+   padding: 1.1px;
+   background: conic-gradient(#0000 10%,#040404) content-box;
+   -webkit-mask: repeating-conic-gradient(#0000 0deg,#000 1deg 20deg,#0000 21deg 36deg),
+        radial-gradient(farthest-side,#0000 calc(100% - 9px),#000 calc(100% - 9px));
+   -webkit-mask-composite: destination-in;
+   mask-composite: intersect;
+   animation: spinner-d55elj 1s infinite steps(10);
+}
+
+@keyframes spinner-d55elj {
+   to {
+      transform: rotate(1turn);
+   }
+}
+
+
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+  padding: 12px;
+}
+
+.course-card {
+  background: #fff7f0;
+  border: 1.4px solid #ff6969;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-height: 380px; /* taller to accommodate full image */
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+}
+
+.card-img {
+  width: 100%;
+  flex: 1; /* take all available height */
+  overflow: hidden;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fill without stretching */
+}
+
+.card-content {
+  padding: 12px;
+  text-align: center;
+  background: #fff; /* ensures content separates from image */
+}
+
+.course-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.course-subtitle {
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.card-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.btn-learn, .btn-review {
+  flex: 1;
+  padding: 8px 6px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  border-radius: 12px;
+  color: #fff;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.btn-learn {
+  background-color: #4CAF50;
+}
+
+.btn-review {
+  background-color: #29B6F6;
+}
+
+.btn-learn:hover,
+.btn-review:hover {
+  transform: scale(1.08);
+}

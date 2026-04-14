@@ -1,0 +1,178 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-student-nav></app-student-nav>
+    <app-studentbread></app-studentbread>
+    <div class="content">
+		<div class="container">
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-student-sidebar></app-student-sidebar>
+                    </div>
+					   <div class="col-lg-9">
+                             <div class="row">
+					  <div class="">
+                 <div class="mt-2 mb-3" *ngIf="items >0">
+                                <button class="btn btn-danger btn-lg" data-bs-toggle="modal" data-bs-target="#exampleModalCenter" > <i class="fa fa-shopping-cart"></i> Checkout & PayOnline</button>
+                            </div>
+						<div class="card">
+              
+                         
+							<div class="card-header bg-primary d-flex justify-content-between align-items-center">
+                                <h6 class="fw-bold text-light mb-1">
+                                    <i class="fa fa-tags"></i> Marketplace
+                                </h6>
+
+                                <span class="badge bg-light text-black" data-bs-toggle="modal" data-bs-target="#exampleModalCenter" style="cursor: pointer;">
+                                    Carts: {{items}} | Total: ₦ {{total|number}}
+                                </span>
+                            </div>
+							<div class="card-body p-2"   style="border-color: blue;">
+								 <div class="col-md-12 mb-3">
+								<input type="text" class="form-control" placeholder="Search Course title" (input)="onInputChange(search.value)" #search>
+							</div>
+
+                            <div class="row">
+
+
+                                <div class="col-xl-4 col-md-6 d-flex" *ngFor="let itm of products">
+										<div class="course-item course-item-three">
+                       <small class="badge bg-light text-danger fw-bold">
+                           <i class="fa fa-star"></i> {{itm.StockQuantity}} Items Left
+                        </small>
+												<div class="position-relative overflow-hidden rounded-3 mb-3">
+													<a href="javascript:void(0)"><img class="img-fluid rounded-3" src="{{itm.ImageUrl}}" alt="img"></a>
+													<div class="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-2">
+														<a class="fav-icon like selected" href="javascript:void(0);">
+															<i class="isax isax-heart not-filled"></i><i class="isax isax-heart5 filled-heart"></i>
+														</a>
+													</div>
+												</div>
+													
+													<h6 class="mt-3 mb-2 fw-bold"><a href="javascript:void(0)">{{itm.ProductName}}</a></h6>
+													<div class="d-flex align-items-center"><i class="fa-solid fa-star text-warning fs-12"></i><p class="fs-14 ms-1">{{itm.Description}}</p></div>
+													<div class="d-flex justify-content-between mt-3 align-items-center">
+														<h5 class="text-secondary">₦ {{itm.Price | number }}</h5>
+														<a href="javascript:void(0)" *ngIf="itm.StockQuantity>0" class="btn btn-dark btn-sm d-inline-flex align-items-center" (click)="Cart(itm.ProductId, itm.ProductName, itm.Price)">Add to Cart<i class="fs-8 fas fa-angle-right ms-2"></i></a>
+													</div>                         
+										</div>
+									</div>
+
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal -->
+<div class="modal fade bg-primary modal-lg" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  
+<!-- Loader Section -->
+<section *ngIf="loader">
+    <div class="overlay-spinner position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50 d-flex justify-content-center align-items-center z-3">
+      <div class="spinner-border text-light" style="width: 3rem; height: 3rem;" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+</section>
+
+  <!-- Modal Content -->
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content shadow-lg border-0 rounded-3">
+
+      <!-- Header -->
+      <div class="modal-header bg-gradient bg-light text-white">
+        <h6 class="modal-title fw-bold" id="exampleModalLongTitle">🛒 Product Checkout</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body px-4 py-3">
+        <div class="shoping-cart-inner">
+
+          <!-- Cart Table -->
+          <div class="table-responsive mb-4">
+            <table class="table align-middle text-nowrap">
+              <thead class="bg-primary" style="background-color: rgb(19, 19, 84);">
+                <tr>
+                  <th></th>
+                  <th>Product</th>
+                  <th>Quantity</th>
+                  <th>Subtotal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let itm of cartItems">
+                  <td>
+                    <button class="btn btn-sm btn-danger" (click)="removeFromCart(itm)">
+                      <i class="fa fa-times"></i>
+                    </button>
+                  </td>
+                  <td>
+                    <h6 class="mb-0">{{ itm.product }}</h6>
+                  </td>
+                  <td>
+                    <input type="number" class="form-control form-control-sm w-75" value="{{ itm.quantity }}" min="1" readonly>
+                  </td>
+                  <td>
+                    ₦ {{ itm.prices }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Totals Section -->
+          <div class="shoping-cart-total">
+            <h5 class="fw-semibold mb-3">🧾 Cart Totals</h5>
+            <table class="table table-borderless">
+              <tbody>
+                <tr>
+                  <td>Cart Subtotal</td>
+                  <td class="text-end">₦ {{ total | number:'1.0-1' }}</td>
+                </tr>
+                <tr>
+                  <td>Shipping and Delivery</td>
+                  <td class="text-end">₦ 0.00</td>
+                </tr>
+                <tr class="border-top fw-bold">
+                  <td>Order Total</td>
+                  <td class="text-end">₦ {{ total | number:'1.0-1' }}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Checkout Button -->
+            <div class="text-end mt-4">
+              <button class="btn btn-primary px-4 py-2 fw-semibold"
+                angular4-paystack
+                [paystackOptions]="options"
+                (paymentInit)="paymentInit()"
+                (onClose)="paymentCancel()"
+                (callback)="paymentDone($event)"
+                (click)="Checks()">
+                <i class="fa fa-credit-card me-2"></i> Proceed to Checkout
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer bg-light">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>

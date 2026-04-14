@@ -1,0 +1,159 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-student-nav></app-student-nav>
+    <app-studentbread></app-studentbread>
+    <div class="content">
+		<div class="container">
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-student-sidebar></app-student-sidebar>
+                    </div>
+					<div class="col-lg-9">
+                        <div class="card">
+                            <div class="card-header bg-primary">
+                                <h6 class="text-white">Student Profile Information</h6>
+                            </div>
+                            <div class="card-body">
+                              <!-- <a href="StudentLists" class="d-flex align-items-center mb-2"><i class="isax isax-arrow-left me-1 fw-bold"></i>Back to List</a> -->
+                                 <!-- <div class="col-md-12 text-end mb-4 mt-2">
+                         </div>  -->
+                              <div class="container py-4" #printSection>
+                                <div class="shadow-sm border-0">
+                                    <div class="card-body" style="font-size: 14px; line-height: 1.9;">
+                                    <!-- Profile Header -->
+                                    <div class="text-center mb-3">
+                                        <img src="{{passportImage}}" alt="Student Photo" class="rounded-circle" style="width: 120px; height: 120px; object-fit: cover; color:black">
+                                        <h4 class="text-primary mt-2 mb-1">{{info.full_name}}  ({{info.StudentUsername}})</h4>
+                                        <div class="text-black fw-bold">{{info.StudentCurrentClass}} • {{info.StudentEnrollType}}</div>
+
+                                        
+                                    </div>
+
+                                    <!-- Profile Sections -->
+                                    <div class="row gx-3 gy-2">
+                                        <!-- Personal Info -->
+                                        <div class="col-md-6">
+                                        <h6 class="text-secondary border-bottom pb-1">Personal Information</h6>
+                                        <div><strong>Full Name:</strong> {{info.full_name}}</div>
+                                        <div><strong>Sex:</strong> {{info.sex}}</div>
+                                        <div><strong>Date of Birth:</strong>{{info.date_of_birth|date}}</div>
+                                        <div><strong>Nationality:</strong> {{info.nationality}}</div>
+                                        <div><strong>State of Origin:</strong> {{info.state_of_origin}}</div>
+                                        <div><strong>Address:</strong> {{info.address}}</div>
+                                        <div><strong>Health Matters:</strong> {{info.health_matters}}</div>
+                                        <div><strong>Disability:</strong> {{info.disability_description}}</div>
+                                       <div>
+                                            <strong>Status: &nbsp;</strong>
+                                            <span class="badge {{ info.isActive == true || info.isActive == 'Active' ? 'bg-success' : 'bg-secondary' }}">
+                                                {{ info.isActive == true || info.isActive == 'Active' ? 'Active' : 'Inactive' }}
+                                            </span>
+                                       </div>
+
+                                        <div><strong>Study Center:</strong> {{info.StudentStudyCenter}}</div>
+
+                                        <h6 class="text-secondary border-bottom pb-1 mt-3">Education Background</h6>
+                                        <div><strong>Previous School:</strong> {{info. previous_school}}</div>
+                                        <div><strong>Previous Class:</strong> {{info.previous_class}}</div>
+
+                                        </div>
+
+                                        <!-- Family Info -->
+                                        <div class="col-md-6">
+                                        <h6 class="text-secondary border-bottom pb-1">Family & Emergency</h6>
+                                        <div><strong>Father's Name:</strong> {{info.father_name}}</div>
+                                        <div><strong>Father's Mobile:</strong> {{info.father_mobile}}</div>
+                                        <div><strong>Mother's Name:</strong> {{info.mother_name}}</div>
+                                        <div><strong>Mother's Mobile:</strong> {{info.mother_mobile}}</div>
+                                        <div><strong>Emergency Contact:</strong> {{info.emergency_contact_name}}</div>
+                                        <div><strong>Phone:</strong> {{info.emergency_contact_phone}}</div>
+                                        <div><strong>Relationship:</strong>{{info.emergency_contact_relationship}}</div>
+
+                                     
+
+                                        <h6 class="text-secondary border-bottom pb-1 mt-3">Declaration</h6>
+                                        <div><strong>Signature:</strong> {{info.declaration_signature}}</div>
+                                        <div><strong>Date:</strong> {{info.declaration_date |date}}</div>
+                                        <div><strong>Profile Created:</strong> {{info.created_at |date}}</div>
+                                        <div><strong>Student ID:</strong> {{info.StudentUsername}}</div>
+                                        </div>
+                                    </div>
+
+                                    <hr>
+                                  
+                                    <div class="row">
+  <!-- Section Header -->
+  <div class="bg-primary p-2 mb-3">
+    <h6 class="text-white mb-0">
+      <i class="bi bi-journal-check me-1"></i> Learning Activity Report ( {{this.info2[0].SectionName|titlecase}} Term - {{this.info2[0].SessionName}} Session )
+    </h6>
+  </div>
+
+  <!-- Learning Activity Blocks -->
+  <div class="col-md-12" *ngFor="let itm of infos">
+    <div class="bgl-info border rounded px-3 py-2 mb-2 shadow-sm" style="font-size: 12px;">
+      <div class="row align-items-center">
+        <!-- Course Name -->
+        <div class="col-md-7 col-12 mb-1 mb-md-0">
+          <i class="fa fa-book text-primary me-1"></i>
+          <strong class="text-primary">{{ itm.CourseName }}</strong> <br>
+           <i class="fa fas-star-fill text-warning me-1"></i> 
+          Score Point: <span class="text-black fw-semibold">{{ itm.Score }}</span>
+        </div>
+
+       
+        <!-- Performance Badge -->
+        <div class="col-md-5 col-6 text-md-end text-black fw-semibold">          
+            <i class="fa fa-graph-up me-1"></i> {{ itm.performance }}
+        
+        </div>
+      </div>
+    </div>
+  </div>
+                                    </div>
+
+                                         <div class="row mt-2">
+                                                <!-- Section Header -->
+                                                <div class="bg-secondary p-2 mb-3">
+                                                    <h6 class="text-white mb-0">
+                                                    <i class="bi bi-journal-check me-1"></i> 
+                                                        Invoices and Bills
+                                                    </h6>
+                                                </div>
+                                                  <div class="table-responsive custom-table mb-2">
+                                                    <table class="table" style="font-size: 9px !important;">
+                                                        <thead class="thead-light">
+                        <tr>
+                            <th>S/N</th><th>Invoice Bill</th><th>Total Payment</th><th>Paid</th><th>Balance</th><th>Term</th><th>Session</th><th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let itm of bills; let i=index">
+                            <td>{{i+1}}</td>
+                            <td class="text-start">{{itm.InvoiceNo}}</td>
+                            <td>₦ {{itm.TotalPayment |number}}</td>
+                            <td>₦ {{itm.PaidAmount |number}}</td>
+                            <td>₦ {{itm.Balanceamount |number}}</td>
+                            <td>{{itm.SchoolTerm}}</td>
+                            <td>{{itm.SchoolYear}}</td>
+                            <td>{{itm.IsPaid ? 'Completed' : 'Pending'}}</td>                            
+                        </tr>            
+                    </tbody>
+                </table>
+            </div>
+                                         </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,57 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-student-nav></app-student-nav>
+    <app-studentbread></app-studentbread>
+    <div class="content">
+		<div class="container">
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-student-sidebar></app-student-sidebar>
+                    </div>
+					<div class="col-lg-9 container">
+						<!-- <div class="row mb-3">
+							<div class="container bg-light p-3" style="border-radius: 10px;">
+								<h6 class="text-black">😊 Welcome to OLHMS Student Portal!</h6>
+							</div>
+						</div> -->
+                        <div class="row">
+						<div class="container">
+						<div class="card">
+							<div class="card-header bg-primary">
+								<h6 class="fw-bold text-light mb-1">School Annoucement & NewsCenter <span class="badge bg-info">{{annoucer.length}}</span> </h6> 
+							</div>
+							<div class="card-body"  style="border-color: blue;">
+								<div class="row">									
+								<div class="col-md-12 mb-2" *ngFor="let itm of annoucer">
+									<div class="alert alert-info alert-dismissible fade show" role="alert">
+									<strong>{{itm.Title }}!</strong>
+									<p [innerHTML]="itm.Content"></p>
+                                   <span> <i class="fa fa-clock fs-10 text-mute"></i> {{itm.EntryDate|date}} - {{itm.ExpiresDate|date}}</span>
+
+									<a 
+									*ngIf="itm.Attachments" 
+									href="{{ itm.Attachments }}" 
+									target="_blank" 
+									class="btn btn-sm btn-dark">
+									<i class="fa fa-eyes"></i> See Attachments
+									</a>
+
+								</div>
+								
+							</div>
+						</div>
+							</div>
+						</div>
+					</div>
+					</div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

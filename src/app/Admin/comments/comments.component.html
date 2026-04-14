@@ -1,0 +1,182 @@
+<div class="row">
+<app-admin-nav></app-admin-nav>
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+<div class="breadcrumb-bar text-center">
+	<div class="container">
+		<div class="row">
+			<div class="col-md-12 col-12">
+                <span class="text-center mb-2">
+                                <img src="assets/img/logo1.png" style="width:12%" alt="">
+                            </span>
+							<h2 class="breadcrumb-title mb-2">Student Database</h2>
+							<nav aria-label="breadcrumb">
+								<ol class="breadcrumb justify-content-center mb-0">
+									<li class="breadcrumb-item"><a href="/AdminBoard">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">Student Row</li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+				</div>
+</div>
+
+<div class="content">
+				<div class="container">
+					<div class="instructor-profile">
+						<div class="instructor-profile-bg">
+							<img src="assets/img/bg/card-bg-01.png" class="instructor-profile-bg-1" alt="">
+						</div>
+						<div class="row align-items-center row-gap-3">
+								<div class="col-md-6">
+									<div class="d-flex align-items-center">
+										<span class="avatar flex-shrink-0 avatar-xxl bg-light avatar-rounded me-3 border border-white border-3 position-relative">
+											<img src="assets/img/schlogo2.png" alt="assets/img">
+											<span class="verify-tick"><i class="isax isax-verify5"></i></span>
+										</span>                                       
+										<div>
+                                            
+											<h5 class="mb-1 text-white d-inline-flex align-items-center">{{name}}<a href="#" class="link-light fs-16 ms-2"><i class="isax isax-edit-2"></i></a></h5>
+											<p class="text-light">{{email}}</p>
+                                            
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="d-flex align-items-center flex-wrap gap-3 justify-content-md-end">
+										<a href="/SchAdmission" class="btn btn-white rounded-pill">Admission List</a>
+										<a href="#0" class="btn btn-dark rounded-pill" data-bs-toggle="modal" data-bs-target="#editProfileModal" >
+                                           <i class="fa fa-plus-circle"></i> Add New Student
+                                        </a>
+									</div>
+								</div>
+						</div> 
+					</div>
+					<div class="row">
+
+                      <div class="col-lg-3 theiaStickySidebar">
+                            <app-sidebar></app-sidebar>
+                      </div>
+                      <div class="col-lg-9">
+                        <div class="row mb-3">
+							<div class="container bg-primary p-3" style="border-radius: 10px;">
+								<h6 class="text-white">Welcome to OLHMS Principal Commment List!</h6>
+							</div>
+						</div>
+<div class="row ">                          
+                            <div class="col-md-4">
+                                <small class="text-dark">Search Students</small>
+									<div class="input-icon mb-3">
+										<span class="input-icon-addon">
+											<i class="isax isax-search-normal-14"></i>
+										</span>
+										<input type="email" class="form-control form-control-md" placeholder="Search" #searchText (input)="onInputChange2(searchText.value)" >
+									</div>
+							</div>
+                            <div class="col-md-8">
+                            <div class="row ">
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-dark mt-4" (click)="GetAllStudents()"> <i class="fa fa-plus-circle"></i> All</button>
+                                </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-danger mt-4" (click)="topaz('topaz')"><i class="fa fa-user-circle"></i> Topaz</button>
+                                </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-info mt-4"  (click)="topaz('emerald')"> <i class="fa fa-user-circle"></i> Emerald </button>
+                                </div>
+                                 <div class="col-auto">
+                                    <button class="btn btn-md btn-primary mt-4"  (click)="topaz('virtual')"><i class="fa fa-user-circle"></i> TeachSmart</button>
+                                </div>
+                            </div>
+                            	
+                            </div>
+						</div>
+                        <div class="table-responsive custom-table mt-3">
+								<table class="table">
+									<thead class="thead-light">
+										<tr>
+											<th>Student ID</th>
+											<th>Student Name</th>
+											<!-- <th>Date of Birth</th> -->
+											<th>Gender</th>
+											<th>Class</th>
+                                            <th>Active</th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr *ngFor="let itm of admission | paginate: { itemsPerPage: pageSize, currentPage: currentPage, totalItems: totalItems } let i=index;">
+											<td><a href="Details?ref={{itm.StudentUsername}}" class="text-primary fw-bold">{{itm.StudentUsername}}</a></td>
+											<td>
+												<div class="d-flex align-items-center">
+													<a href="Details?ref={{itm.StudentUsername}}" class="avatar avatar-md avatar-rounded flex-shrink-0 me-2">
+														<img src="{{itm.passport_url}}" alt="">
+													</a>
+													<a href="Details?ref={{itm.StudentUsername}}"><p class="fs-14 text-black fw-medium">{{itm.full_name}}</p></a>
+												</div>
+											</td>
+											<!-- <td>{{itm.date_of_birth |date}}</td> -->
+											<td class="fw-medium">
+												{{itm.sex}}
+											</td>
+											<td class="fw-medium">{{itm.StudentCurrentClass}}</td>
+                                          <td>
+                                                <span class="badge" [ngClass]="itm.HeadRemark ? 'bg-success' : 'bg-danger'">
+                                                    <i class="fa" [ngClass]="itm.HeadRemark ? 'fa-check-circle' : 'fa-times-circle'"></i>
+                                                    {{ itm.HeadRemark ? 'Comment Done' : 'No Comment' }}
+                                                </span>
+                                            </td>
+											<td>
+												<div class="d-flex align-items-center">
+													<a href="ViewReportCard?Id={{itm.StudentUsername}}&name={{itm.full_name}}&Class={{itm.StudentCurrentClass}}" class="d-inline-flex fs-14 me-1 action-icon"><i class="isax isax-eye"></i></a>
+													
+                                                    <a href="javascript:void(0)" class="d-inline-flex fs-14 action-icon" data-bs-toggle="modal"  data-bs-target="#exampleModalCenter" ><i class="isax isax-messages-3" (click)="getID(itm.StudentUsername)"></i></a>                                     
+												</div>
+											</td>
+										</tr>
+									</tbody>
+                                   
+								</table>
+                                  <div class=" d-flex justify-content-center align-items-center mt-2" >
+                            <pagination-controls (pageChange)="onPageChange($event)"></pagination-controls>
+                        </div>
+						</div>
+                        </div>
+                    </div>
+            </div>
+
+
+
+            <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h6 class="modal-title text-white" id="exampleModalLongTitle"> <i class="fa fa-tags"></i> Head Teacher Comments</h6>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <img src="assets/img/logo1.png" alt="" style="width:220px; margin:5px; padding:2px">
+        <div class="row mt-2">
+            <div class="col-md-12">
+                <label for="" class="mb-1 mt-1 text-black">Head Teacher Commentary </label>
+                <input type="text" class="form-control" #commentaries placeholder="..type here">
+            </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> &nbsp;
+        <button type="button" class="btn btn-primary" (click)="UpdateComments(commentaries.value)">Update Comments</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,504 @@
+<div class="row">
+<app-admin-nav></app-admin-nav>
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+<div class="breadcrumb-bar text-center">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12 col-12">
+                            <span class="text-center mb-2">
+                                <img src="assets/img/logo1.png" style="width:12%" alt="">
+                            </span>
+							<h2 class="breadcrumb-title mb-2">Student Database</h2>
+							<nav aria-label="breadcrumb">
+								<ol class="breadcrumb justify-content-center mb-0">
+									<li class="breadcrumb-item"><a href="/AdminBoard">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">Student Row</li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+				</div>
+</div>
+
+<div class="content">
+				<div class="container">
+					<div class="instructor-profile">
+						<div class="instructor-profile-bg">
+							<img src="assets/img/bg/card-bg-01.png" class="instructor-profile-bg-1" alt="">
+						</div>
+						<div class="row align-items-center row-gap-3">
+								<div class="col-md-6">
+									<div class="d-flex align-items-center">
+										<span class="avatar flex-shrink-0 avatar-xxl bg-light avatar-rounded me-3 border border-white border-3 position-relative">
+											<img src="assets/img/schlogo2.png" alt="assets/img">
+											<span class="verify-tick"><i class="isax isax-verify5"></i></span>
+										</span>                                       
+										<div>
+                                            
+											<h5 class="mb-1 text-white d-inline-flex align-items-center">{{name}}<a href="#" class="link-light fs-16 ms-2"><i class="isax isax-edit-2"></i></a></h5>
+											<p class="text-light">{{email}}</p>
+                                            
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="d-flex align-items-center flex-wrap gap-3 justify-content-md-end">
+										<a href="/SchAdmission" class="btn btn-white rounded-pill">Admission List</a>
+										<a href="#0" class="btn btn-dark rounded-pill" data-bs-toggle="modal" data-bs-target="#editProfileModal" >
+                                           <i class="fa fa-plus-circle"></i> Add New Student
+                                        </a>
+									</div>
+								</div>
+						</div> 
+					</div>
+					<div class="row">
+
+                      <div class="col-lg-3 theiaStickySidebar">
+                            <app-sidebar></app-sidebar>
+                      </div>
+                      <div class="col-lg-9">
+
+                        	<div class="row mb-3">
+							<div class="container bg-primary p-3" style="border-radius: 10px;">
+								<h6 class="text-white">Welcome to OLHMS Student List Portal!</h6>
+							</div>
+						</div>
+                        <div class="page-title bg-light p-3 d-flex align-items-center justify-content-between">
+								<h5 class="fw-bold text-primary"><i class="fa fa-user-circle"></i> OLHMS STUDENTS <span class="badge bg-info">{{admission.length}}</span></h5>
+								<div>
+									<a href="javascript:void(0);" class="btn btn-dark fw-bold d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#editProfileModal" >
+										<i class="isax isax-add-circle me-1"></i>Create Students Account
+									</a>                                    
+								</div>
+                                <div>
+									<a href="javascript:void(0);" class="btn btn-danger fw-bold d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#editProfileModal2" (click)="extract()" >
+										<i class="isax isax-add-link me-1"></i>Extract Contacts
+									</a>                                    
+								</div>
+							</div>       
+                                              
+                            <div class="row">
+                                 <div class="col-md-4 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-info-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/user-octagon.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black fw-normal">Emerald Study Center</span>
+													<h5 class="fs-24 mt-1">{{metrics2[0].EmeraldCount}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-4 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-blue-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/book-2.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black">Topaz Center</span>
+													<h5 class="fs-24 mt-1">{{metrics2[0].TopazCount}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-4 col-xl-4">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-purple-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/money-add.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black">Virtual Center</span>
+													<h5 class="fs-24 mt-1">{{metrics2[0].VirtualCount}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+							</div>
+                            <div class="col-md-4 col-xl-4" *ngFor="let itm of metrics"  style="border-color:antiquewhite">
+									<div class="card">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-primary-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/graduation.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-primary fw-bold">{{itm.StudentCurrentClass}}</span>
+													<h5 class="fs-24 mt-1">{{itm.StudentCount}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+                        </div>
+                        <div class="row ">                          
+                            <div class="col-md-4">
+                                <small class="text-dark">Search Students</small>
+									<div class="input-icon mb-3">
+										<span class="input-icon-addon">
+											<i class="isax isax-search-normal-14"></i>
+										</span>
+										<input type="email" class="form-control form-control-md" placeholder="Search" #searchText (input)="onInputChange2(searchText.value)" >
+									</div>
+							</div>
+                            <div class="col-md-8">
+                            <div class="row ">
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-dark mt-4" (click)="GetAllStudents()"> <i class="fa fa-plus-circle"></i> All</button>
+                                </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-danger mt-4" (click)="topaz('topaz')"><i class="fa fa-user-circle"></i> Topaz</button>
+                                </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-info mt-4"  (click)="topaz('emerald')"> <i class="fa fa-user-circle"></i> Emerald </button>
+                                </div>
+                                 <div class="col-auto">
+                                    <button class="btn btn-md btn-primary mt-4"  (click)="topaz('virtual')"><i class="fa fa-user-circle"></i> TeachSmart</button>
+                                </div>
+                                
+                            </div>
+                            </div>
+						</div>
+
+						<div class="table-responsive custom-table mt-3">
+								<table class="table">
+									<thead class="thead-light">
+										<tr>
+											<th>Student ID</th>
+											<th>Student Name</th>
+											<th>Date of Birth</th>
+											<th>Gender</th>
+											<th>Class</th>
+                                            <th>Active</th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr *ngFor="let itm of admission | paginate: { itemsPerPage: pageSize, currentPage: currentPage, totalItems: totalItems } let i=index;">
+											<td><a href="Details?ref={{itm.StudentUsername}}" class="text-primary fw-bold">{{itm.StudentUsername}}</a></td>
+											<td>
+												<div class="d-flex align-items-center">
+													<a href="Details?ref={{itm.StudentUsername}}" class="avatar avatar-md avatar-rounded flex-shrink-0 me-2">
+														<img src="{{itm.passport_url}}" alt="">
+													</a>
+													<a href="Details?ref={{itm.StudentUsername}}"><p class="fs-14">{{itm.full_name}}</p></a>
+												</div>
+											</td>
+											<td>{{itm.date_of_birth |date}}</td>
+											<td>
+												{{itm.sex}}
+											</td>
+											<td>{{itm.StudentCurrentClass}}</td>
+                                          <td>
+                                                <span class="badge" [ngClass]="itm.isActive ? 'bg-success' : 'bg-danger'">
+                                                    <i class="fa" [ngClass]="itm.isActive ? 'fa-check-circle' : 'fa-times-circle'"></i>
+                                                    {{ itm.isActive ? 'Active' : 'Inactive' }}
+                                                </span>
+                                            </td>
+											<td>
+												<div class="d-flex align-items-center">
+													<a href="Details?ref={{itm.StudentUsername}}" class="d-inline-flex fs-14 me-1 action-icon"><i class="isax isax-eye"></i></a>
+													
+                                                    <a href="#" class="d-inline-flex fs-14 action-icon" data-bs-toggle="modal" (click)="getid(itm.StudentUsername,itm.StudentStudyCenter)" data-bs-target="#exampleModalCenter2" ><i class="isax isax-messages-3"></i></a>
+                                        			
+                                                    <a href="javascript:voic(0)" class="d-inline-flex fs-14 action-icon" (click)="DeleteStudent(itm.id)"><i class="fa fa-trash"></i></a>
+
+												</div>
+											</td>
+										</tr>
+									</tbody>
+                                   
+								</table>
+                                  <div class=" d-flex justify-content-center align-items-center mt-2" >
+                            <pagination-controls (pageChange)="onPageChange($event)"></pagination-controls>
+                        </div>
+						</div>
+
+                      </div>
+            </div>
+    </div>
+
+
+</div>
+<app-adminfooter></app-adminfooter>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="editProfileModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+    <section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <img src="assets/img/logo1.png" class="text-center" style="width:30%" alt="">
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+     <div class="modal-body">
+          <div class="container">
+                                <!-- Child's Personal Details -->
+                                <h6 class="mb-4">Student Enrollment Portal</h6>
+                                <div class="mb-3 col-md-12">
+                                    <label>Full Name</label>
+                                    <input type="text" class="form-control" placeholder="FullName" #fnames>
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Sex</label>
+                                    <select class="form-control" #gender>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Date of Birth</label>
+                                    <input type="date" class="form-control" #dob>
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>State of Origin</label>
+                                    <input type="text" class="form-control" #origin placeholder="State of Origin ">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Nationality</label>
+                                    <input type="text" class="form-control" #nationality placeholder="Nationality">
+                                </div>
+
+                                <!-- Parent / Guardian Info -->
+                                <h6 class="mt-4 mb-3">Parent / Guardian Details</h6>
+                                <div class="mb-3 col-md-12">
+                                    <label>Father's Name</label>
+                                    <input type="text" class="form-control" #fname placeholder="Father's Name">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Father's Mobile</label>
+                                    <input type="text" class="form-control" placeholder="Father's Mobile" #fmobile>
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Mother's Name</label>
+                                    <input type="text" class="form-control" #mname placeholder="Mother's Name">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Mother's Mobile</label>
+                                    <input type="text" class="form-control" #mmobile placeholder="Mother's Mobile">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Residential Address</label>
+                                    <input type="text" class="form-control" #residentaddress placeholder="Residential Address">
+                                </div>
+                                 <div class="mb-3 col-md-12">
+                                    <label>Parent's Email</label>
+                                    <input type="text" class="form-control" #parentemail placeholder="Parent Emails">
+                                </div>
+
+                                <!-- Academic Details -->
+                                <h6 class="mt-4 mb-3">Academic Details</h6>
+                                <div class="mb-3 col-md-12">
+                                    <label>Previous School</label>
+                                    <input type="text" class="form-control" #pschool placeholder="Previous School">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Previous Class</label>
+                                   <select name="" class="form-control" id="" #classes>
+                                        <option value="Creche">Creche</option>
+                                        <option value="Toddlers">Toddlers</option>
+                                        <option value="Infant Community 1">Infant Community 1</option>
+                                        <option value="Infant Community 2">Infant Community 2</option>
+                                        <option value="Nursery 1">Nursery 1</option>
+                                        <option value="Nursery 2">Nursery 2</option>
+                                        <option value="Grade 1">Grade 1</option>
+                                        <option value="Grade 2">Grade 2</option>
+                                        <option value="Grade 3">Grade 3</option>
+                                        <option value="Grade 4">Grade 4</option>
+                                        <option value="Grade 5">Grade 5</option>
+                                   </select>
+                                </div>
+
+                                <!-- Emergency Information -->
+                                <h6 class="mt-4 mb-3">Emergency Information</h6>
+                                <div class="mb-3 col-md-12">
+                                    <label>Contact (if parents cannot be reached)</label>
+                                    <input type="text" class="form-control" #emergencyname placeholder="FullName">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Phone</label>
+                                    <input type="text" class="form-control" #emergencyphone placeholder="Phone">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Relationship</label>
+                                    <input type="text" class="form-control" #relationship placeholder="Relationship">
+                                </div>
+
+                                <!-- Health Info -->
+                                <h6 class="mt-4 mb-3">Health Information</h6>
+                                <div class="mb-3 col-md-12">
+                                    <label>Health Matters</label>
+                                    <input type="text" class="form-control" #health placeholder="Health Matters">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>State the nature of any disability or ailment</label>
+                                    <textarea class="form-control" rows="3" placeholder="State of the Nature" #disability></textarea>
+                                </div>
+
+                                <!-- Passport Photo -->
+                                <div class="mb-3 col-md-12">
+                                    <label>Passport Photo</label>
+                                    <input type="file" class="form-control" id="profilePic" #profile (change)="onFileSelected($event)">
+                                </div>
+                                <div class="mb-3 col-md-12">
+                                    <label>Enrollment Class</label>
+                                   <select name="" class="form-control" id="" #enroll>
+                                        <option value="Creche">Creche</option>
+                                        <option value="Toddlers">Toddlers</option>
+                                        <option value="Infant Community 1">Infant Community 1</option>
+                                        <option value="Infant Community 2">Infant Community 2</option>
+                                        <option value="Nursery 1">Nursery 1</option>
+                                        <option value="Nursery 2">Nursery 2</option>
+                                        <option value="Grade 1">Grade 1</option>
+                                        <option value="Grade 2">Grade 2</option>
+                                        <option value="Grade 3">Grade 3</option>
+                                        <option value="Grade 4">Grade 4</option>
+                                        <option value="Grade 5">Grade 5</option>
+                                   </select>
+                                </div>
+                                 <div class="mb-3 col-md-12">
+                                    <label>Enrollment Center</label>
+                                   <select name="" class="form-control" id="" #center>
+                                        <option value="Topaz">Topaz Center</option>
+                                        <option value="Emerald">Emerald Center</option>
+                                        <option value="Virtual">Virtual Schooling</option>                                        
+                                   </select>
+                                </div>
+                                <!-- Declaration -->
+                                <h6 class="mt-4 mb-3">Declaration</h6>
+                                <p>I declare that the information provided is true. I understand that misrepresentation may lead to withdrawal of admission.</p>
+                                <div class="mb-3 col-md-12">
+                                    <label>Signature of Parent/Guardian</label>
+                                    <input type="text" class="form-control" placeholder="Parent Name" #signature>
+                                </div>
+                                  <div class="alert alert-warning mt-1" role="alert">
+                                <strong>By continuing on this portal, you acknowledge and agree to the following terms and conditions:</strong>
+                                <ul class="mt-2 ps-4" style="list-style-type: disc;">                   
+                                    <li class="mb-1">You permit the school to photograph your child during activities for use in publications, newsletters, and digital media.</li>
+                                    <li class="mb-1">You understand and accept the admission procedure including form submission, readiness evaluation, and required documentation.</li>
+                                    <li class="mb-1">You acknowledge that the prospectus purchase is the first step toward admission and is valid for one year from the date of purchase.</li>
+                                </ul>
+                                </div>
+                                <div class="text-center mt-4">
+                                    <button type="submit" class="btn btn-primary mt-2"   (click)="submit(fnames.value,gender.value,dob.value, origin.value,nationality.value,fname.value,fmobile.value,mname.value,mmobile.value,residentaddress.value,pschool.value,classes.value,emergencyname.value,emergencyphone.value,relationship.value,health.value,disability.value,signature.value,enroll.value,center.value,parentemail.value)"><i class="fa fa-unlock"></i> Submit Application</button>                              
+                                   
+                        </div>
+                </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>        
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="editProfileModal2" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+    <section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <img src="assets/img/logo1.png" class="text-center" style="width:30%" alt="">
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+     <div class="modal-body">
+         <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <small class="mt-2 text-black fw-bold">Copy & Extract all Parent Emails for Bulk Messaging
+</small>
+                    <textarea name="" class="form-control" id="" rows="15" cols="9" [value]="parent"></textarea>
+                </div>
+                    <hr>
+                  <div class="col-md-12 mt-3">
+                    <small class="mt-2 text-black fw-bold">Copy & Extract all Parent Phones for Bulk Messaging
+</small>
+                    <textarea name="" class="form-control" id="" rows="15" cols="9" [value]="phone"></textarea>
+                </div>
+            </div>
+         </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>        
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<div class="modal fade" id="exampleModalCenter2" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+<div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-primary">
+        <h5 class="modal-title text-white" id="exampleModalLongTitle">Parent Messaging </h5>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+       <div>
+            <div class="mb-3">
+                <label for="title" class="form-label fw-bold">Title</label>
+                <input type="text" class="form-control" id="title" name="title" placeholder="Enter announcement title" required #title>
+            </div>
+
+            <div class="mb-3">
+                <label for="content" class="form-label fw-bold">Content</label>
+               <textarea name="" class="form-control" #content rows="3" cols="3" id="" placeholder="Message Description"></textarea>
+
+            </div>            
+
+            <div class="mb-3">
+                <label for="expiresDate" class="form-label fw-bold">Expires Date</label>
+                <input type="date" class="form-control" id="expiresDate" name="expiresDate" #expires>
+            </div>         
+
+            
+
+            <button type="submit" class="btn btn-primary" (click)="CreateAnnouncement(title.value,expires.value,content.value)">Send Message</button>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>     
+      </div>
+    </div>
+  </div>
+  
+</div>
+

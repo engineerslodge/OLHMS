@@ -1,0 +1,81 @@
+<div class="row">
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-teacher-nav-bar></app-teacher-nav-bar>
+	<app-bread-cumb></app-bread-cumb>
+    <div class="content">
+		<div class="container">
+			<app-hero-section></app-hero-section>
+
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-teacher-side-bar></app-teacher-side-bar>
+                    </div>
+                    <div class="col-lg-9">
+							<div class="row mb-3">
+							<div class="container bg-primary p-3" style="border-radius: 10px;">
+								<h6 class="text-white">Welcome to OLHMS Student Termly Report Card</h6>
+							</div>
+						</div>
+                        <div class="row justify-content-end">
+								<div class="col-md-4">
+									<div class="input-icon mb-3">
+										<span class="input-icon-addon">
+											<i class="isax isax-search-normal-14"></i>
+										</span>
+										<input type="email" class="form-control form-control-md" placeholder="Search"  #searchText (input)="onInputChange2(searchText.value)">
+									</div>
+								</div>
+							</div>
+							<div class="table-responsive custom-table">
+								<table class="table">
+									<thead class="thead-light">
+										<tr>
+											<th>Student ID</th>
+											<th>Student Name</th>
+											<th>Enroll Class</th>
+											<th>Gender</th>
+											<th>Date of Birth</th>
+                                            <th>Parent Phone</th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr *ngFor="let itm of info; let i=index">
+											<td><a href="StudentsView?Details={{itm.StudentUsername}}" class="text-primary">{{itm.StudentUsername}}</a></td>
+											<td>
+												<div class="d-flex align-items-center">
+													<a href="StudentsView?Details={{itm.StudentUsername}}" class="avatar avatar-md avatar-rounded flex-shrink-0 me-2">
+														<img src="{{itm.passport_url}}" alt="">
+													</a>
+													<a href="StudentsView?Details={{itm.StudentUsername}}"><p class="fs-14">
+                                                        {{itm.full_name}}
+                                                    </p></a>
+												</div>
+											</td>
+											<td>{{itm.StudentCurrentClass}}</td>
+                                            <td>{{itm.sex}}</td>
+                                            <td>{{itm.date_of_birth |date}}</td>
+                                             <td>{{itm.father_mobile }}</td>
+											<td>
+												<div class="d-flex align-items-center">
+													<a href="ShowReport?Id={{itm.StudentUsername}}&name={{itm.full_name}}&Class={{itm.StudentCurrentClass}}" (click)="smart()" class="d-inline-flex fs-14 me-1 btn btn-primary btn-sm action-icon"><i class="isax isax-eye"></i></a>
+
+													<a href="ReportSheet?Id={{itm.StudentUsername}}&name={{itm.full_name}}&Class={{itm.StudentCurrentClass}}" class="d-inline-flex fs-14 action-icon btn btn-sm btn-info"><i class="fa fa-edit"></i></a>
+												</div>
+											</td>
+										</tr>
+                                </tbody>
+                            </table>
+                    </div>
+            		</div>
+        </div>
+
+    </div>
+</div>
+
+
+<app-adminfooter></app-adminfooter>

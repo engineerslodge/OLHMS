@@ -1,0 +1,118 @@
+<div class="row">
+    	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-teacher-nav-bar></app-teacher-nav-bar>
+	<app-bread-cumb></app-bread-cumb>
+    <div class="content">
+		<div class="container">
+			<app-hero-section></app-hero-section>
+
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-teacher-side-bar></app-teacher-side-bar>
+                    </div>
+                    <div class="col-lg-9">
+                        <div class="page-title d-flex align-items-center justify-content-between">
+								<h5 class="fw-bold"><i class="fa fa-user-circle"></i> News Center and Information</h5>	
+                                 <div class="col-auto">
+                                    <button class="btn btn-md btn-primary mt-0" data-bs-toggle="modal" data-bs-target="#exampleModalCenter"> <i class="fa fa-plus-circle"></i> Create New</button>
+                                </div>							
+						</div>
+                        	<div class="row">
+						<div class="container">
+						<div class="card">
+							<div class="card-header bg-primary">
+								<h6 class="fw-bold text-light mb-1">Notification Center <span class="badge bg-info">{{annoucer.length}}</span> </h6> 
+							</div>
+							<div class="card-body"  style="border-color: blue;">
+								<div class="row">									
+								<div class="col-md-12 mb-2" *ngFor="let itm of annoucer">
+									<div class="alert alert-info alert-dismissible fade show" role="alert">
+									<strong>{{itm.Title }}!</strong>
+									<p [innerHTML]="itm.Content"></p>
+                                    <span> <i class="fa fa-clock fs-10 text-mute"></i> {{itm.EntryDate|date}} - {{itm.ExpiresDate|date}}</span>
+									<a 
+									*ngIf="itm.Attachments" 
+									href="{{ itm.Attachments }}" 
+									target="_blank" 
+									class="btn btn-sm btn-dark">
+									<i class="fa fa-eyes"></i> See Attachments
+									</a>  &nbsp;
+                                    <button 
+									class="btn btn-sm btn-danger mb-1 mt-1" (click)="del(itm.Id)">
+									<i class="fa fa-trash fs-10"></i> Delete
+                                </button>
+
+								</div>
+								
+							</div>
+						</div>
+							</div>
+						</div>
+					</div>
+					</div>
+                    </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<app-adminfooter></app-adminfooter>
+
+
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Create an Announcement</h5>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+       <div>
+            <div class="mb-3">
+                <label for="title" class="form-label fw-bold">Title</label>
+                <input type="text" class="form-control" id="title" name="title" placeholder="Enter announcement title" required #title>
+            </div>
+
+            <div class="mb-3">
+                <label for="content" class="form-label fw-bold">Content</label>
+                <st-editor [config]="config" id="myTextArea" [(ngModel)]="editorContent"></st-editor>
+
+            </div>            
+
+            <div class="mb-3">
+                <label for="expiresDate" class="form-label fw-bold">Expires Date</label>
+                <input type="date" class="form-control" id="expiresDate" name="expiresDate" #expires>
+            </div>
+
+            <div class="mb-3">
+                <label for="attachments" class="form-label fw-bold">Attachments</label>
+                <input type="file" class="form-control" id="attachments" name="attachments" placeholder="File names or URLs" #profile (change)="onFileSelected($event)">
+            </div>
+
+            
+
+            <button type="submit" class="btn btn-primary" (click)="CreateAnnouncement(title.value,expires.value)">Submit Announcement</button>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>     
+      </div>
+    </div>
+  </div>
+  
+</div>

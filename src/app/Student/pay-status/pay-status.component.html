@@ -1,0 +1,56 @@
+  <!-- preloader area start -->
+  <div class="preloader" *ngIf="loader">
+    <div class="preloader-inner">
+        <div class="spinner">
+            <div class="dot1"></div>
+            <div class="dot2"></div>
+        </div>
+    </div>
+</div>
+<!-- Payment Successful Card -->
+<div class="container mt-50 mb-50" *ngIf="show">
+    <div class="card shadow-lg border-0 rounded-lg" style="max-width: 500px; margin: 0 auto;">
+      <div class="card-body text-center">
+        <!-- Success Icon -->
+        <i class="fas fa-check-circle fa-5x text-success mb-3 fs-34"></i>
+        
+        <!-- Success Message -->
+        <h3 class="card-title text-success font-weight-bold fw-bold">Payment Successful!</h3>
+        <p class="card-text text-muted mb-4" style="font-size: 1.1rem;">Thank you for your payment. Your order has been successfully processed. You can now track your order or view details.</p>
+        
+        <!-- Payment Details Button -->
+        <a href="MyOrders?ref={{trf}}" class="btn btn-lg btn-gradient btn-success rounded-pill px-5">
+          View Order Details
+        </a>
+        <!-- <a 
+        [href]="whatsappLink"
+        target="_blank"
+        class="btn btn-lg btn-dark mt-10 rounded-pill px-5">
+        <i class="fab fa-whatsapp"></i> Finalize Delivery Plans
+      </a>
+       -->
+     
+      </div>
+    </div>
+  </div>
+  
+  <!-- Payment Failed Card -->
+<div class="container mt-30  mb-30" *ngIf="!show">
+    <div class="card shadow-lg border-0 rounded-lg" style="max-width: 500px; margin: 0 auto;">
+      <div class="card-body text-center">
+        <!-- Failure Icon -->
+        <i class="fas fa-times-circle fa-5x text-danger mb-3"></i>
+        
+        <!-- Failure Message -->
+        <h3 class="card-title text-danger font-weight-bold">Payment Failed</h3>
+        <p class="card-text text-muted mb-4" style="font-size: 1.1rem;">Oops! Something went wrong with your payment. Please try again or contact support if the issue persists.</p>
+        
+        <!-- Retry Button -->
+        <a href="/StoreProduct" class="btn btn-lg btn btn-danger rounded-pill px-5">
+          Retry Checkout Again
+        </a>
+      </div>
+    </div>
+  </div>
+  
+ 

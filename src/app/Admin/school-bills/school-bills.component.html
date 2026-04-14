@@ -1,0 +1,484 @@
+<div class="row">
+<app-admin-nav></app-admin-nav>
+<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+<div class="breadcrumb-bar text-center">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12 col-12">
+                            <span class="text-center mb-2">
+                                <img src="assets/img/logo1.png" style="width:12%" alt="">
+                            </span>
+							<h2 class="breadcrumb-title mb-2">Billing Portal</h2>
+							<nav aria-label="breadcrumb">
+								<ol class="breadcrumb justify-content-center mb-0">
+									<li class="breadcrumb-item"><a href="/AdminBoard">Home</a></li>
+									<li class="breadcrumb-item active" aria-current="page">Invoicing and Bills</li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+				</div>
+</div>
+
+
+<div class="content">
+				<div class="container">
+					<div class="instructor-profile">
+						<div class="instructor-profile-bg">
+							<img src="assets/img/bg/card-bg-01.png" class="instructor-profile-bg-1" alt="">
+						</div>
+						<div class="row align-items-center row-gap-3">
+								<div class="col-md-6">
+									<div class="d-flex align-items-center">
+										<span class="avatar flex-shrink-0 avatar-xxl bg-light avatar-rounded me-3 border border-white border-3 position-relative">
+											<img src="assets/img/schlogo2.png" alt="assets/img">
+											<span class="verify-tick"><i class="isax isax-verify5"></i></span>
+										</span>                                       
+										<div>
+                                            
+											<h5 class="mb-1 text-white d-inline-flex align-items-center">{{name}}<a href="#" class="link-light fs-16 ms-2"><i class="isax isax-edit-2"></i></a></h5>
+											<p class="text-light">{{email}}</p>
+                                            
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="d-flex align-items-center flex-wrap gap-3 justify-content-md-end">
+										<a href="/SchAdmission" class="btn btn-white rounded-pill">Admission List</a>
+										<a href="SchStudent" class="btn btn-secondary rounded-pill">Student Database</a>
+									</div>
+								</div>
+						</div> 
+					</div>
+          
+          <div class="row">
+            		<div class="col-md-6 col-xl-4 ">
+									<div class="card bg-primary text-white">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-primary-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/graduation.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block">Active Session</span>
+													<h5 class="fs-16 mt-1 text-white">{{info2[0]?.SessionName}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6 col-xl-4">
+									<div class="card bg-danger text-white">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-secondary-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/book.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block">Active Term</span>
+													<h5 class="fs-16 mt-1 text-white">{{info2[0].SectionName}} Term</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6 col-xl-4">
+									<div class="card bg-success text-white">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-success-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/bookmark.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block">Next Resump. Date</span>
+													<h5 class="fs-16 mt-1 text-white">{{info2[0]?.NextTermDate}}</h5>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>	
+          </div>
+                    <div class="row">
+
+                      <div class="col-lg-3 theiaStickySidebar">
+                            <app-sidebar></app-sidebar>
+                      </div>
+                        <div class="col-lg-9">
+                        <div class="page-title d-flex align-items-center justify-content-between">
+								<h5 class="fw-bold"><i class="fa fa-credit-card"></i> Billing & Invoices <span class="badge bg-info">{{bills.length}}</span></h5>	
+                                 <div class="col-auto">
+                                    <button class="btn btn-md btn-info mt-0" data-bs-toggle="modal" data-bs-target="#exampleModalCenter"> <i class="fa fa-credit-card"></i> Create New Invoice</button>
+                                    &nbsp;&nbsp;
+                                    <button class="btn btn-md btn-dark mt-0" data-bs-toggle="modal" data-bs-target="#exampleModalCenter2"> <i class="fa fa-credit-card"></i> Create Bill Items </button>
+                                </div>			
+                                				
+						</div>
+
+            <div class="row">
+							 <div class="col-md-6 col-xl-4">
+									<div class="card bg-light">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-info-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/user-octagon.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black fw-normal">Payment Expected</span>
+												 <h6 class="fs-15 fw-bold mt-1">NGN {{ totalpay | number:'1.1-1' }}</h6>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6 col-xl-4">
+									<div class="card bg-light">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-blue-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/book-2.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black">Payment Received</span>
+												  <h6 class="fs-15 fw-bold mt-1">NGN {{ totalamt | number:'1.1-1' }}</h6>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6 col-xl-4">
+									<div class="card bg-light">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<span class="icon-box bg-purple-transparent me-2 me-xxl-3 flex-shrink-0">
+													<img src="assets/img/icon/money-add.svg" alt="">
+												</span>
+												<div>
+													<span class="d-block text-black">Payment Outstanding</span>
+												 <h6 class="fs-15 fw-bold mt-1">NGN {{ totalbalance | number:'1.1-1' }}</h6>
+												</div>
+											</div>
+										</div>
+									</div>
+							</div>            
+					</div>
+				
+                         <div class="row ">                          
+                            <div class="col-md-4">
+                                <small class="text-dark">Search Students By Name</small>
+									<div class="input-icon mb-3">
+										<span class="input-icon-addon">
+											<i class="isax isax-search-normal-14"></i>  
+										</span>
+										<input type="email" class="form-control form-control-md" placeholder="Search" #searchText (input)="onInputChange2(searchText.value)" >
+									</div>
+							</div>
+              <div class="col-md-8">
+                            <div class="row ">
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-dark mt-4" (click)="GetTopInvoices()"> <i class="fa fa-plus-circle"></i> All</button>
+                                </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-danger mt-4" (click)="topaz('topaz')"><i class="fa fa-user-circle"></i> Topaz</button>
+                                </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-info mt-4"  (click)="topaz('emerald')"> <i class="fa fa-user-circle"></i> Emerald </button>
+                                </div>
+                                 <div class="col-auto">
+                                    <button class="btn btn-md btn-primary mt-4"  (click)="topaz('virtual')"><i class="fa fa-user-circle"></i> TeachSmart</button>
+                                </div>
+                            </div>
+
+                            
+                            </div>
+						</div>
+                 <small class="text-center text-danger">
+                  Parents will receive a Payment/Invoice/Bill Code from School Admin, which they must use on the PayOnline page to complete their online payment.
+                  </small>
+
+             <div class="container mt-4">
+                <div class="table-responsive custom-table">
+                      <table class="table">
+                        <thead class="thead-light">
+                          <tr>
+                            <th></th>
+                            <th>Bill No.</th>
+                            <th>Name</th>
+                            <th>Student ID </th>
+                            <th>Total Payment</th>
+                            <th>Total Paid</th>
+                            <th>Total Balance</th>
+                            <th></th>
+                            <th></th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let itm of bills | paginate: { itemsPerPage: pageSize, currentPage: currentPage, totalItems: totalItems } let i=index;">
+                            <td>{{i+1}}</td>
+                            <td class="text-black fw-normal fs-10">
+                               {{itm.InvoiceNo}}
+
+                            </td>
+                            <td class="text-black fs-10">{{itm.StudentName}}</td>
+                            <td class="text-black fs-10">{{itm.StudentId}}</td>
+                            <td class="text-center"><span class="badge bg-primary">NGN {{itm.TotalPayment | number:'1.0-1'}}</span></td>
+                            <td class="text-center"> <span class="badge bg-info">NGN {{itm.PaidAmount | number:'1.0-1'}} </span></td>
+                            <td class="text-center"><span class="badge bg-danger">NGN {{itm.Balanceamount | number:'1.0-1'}}</span></td>
+                            <td>
+                              <div class="d-flex align-items-center">
+                                <a href="/SchoolBillItems?Inv={{itm.InvoiceNo}}&ID={{itm.StudentId}}&IDN={{itm.StudentName}}" class="d-inline-flex fs-14 me-1 action-icon"><i class="isax isax-eye"></i></a>
+                                
+                                                    <a href="javascript:void(0)"  (click)="DeleteInvoices(itm.InvoiceNo)" class="d-inline-flex fs-14 action-icon"><i class="fa fa-trash"></i></a>
+
+                              </div>
+                            </td>
+                          </tr>
+                        </tbody>
+                                      
+                      </table>
+                                          <div class=" mt-4 d-flex justify-content-center align-items-center" >
+                                  <pagination-controls (pageChange)="onPageChange($event)"></pagination-controls>
+                              </div>
+                    </div>
+            </div>
+							
+                      </div>
+                    
+                    </div>
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <img src="assets/img/logo1.png" style="width:30%" alt="">        
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">      
+        <div class="container my-1">
+            <div class="row">
+                 <div class="p-4 shadow rounded bg-light">
+  <h4 class="mb-4 fw-bold">Create New Invoice</h4>
+
+  <div class="row g-3">
+     <!-- Student Name -->
+    <div class="col-md-6">
+      <label for="studentName" class="form-label fw-semibold">Student Name</label>
+      <select class="form-select" id="schoolType" name="SchoolType" required #id>
+        <option value="" selected disabled>Select Student Name</option>
+        <option value="{{itm.StudentUsername}}"  *ngFor="let itm of info">{{itm.full_name}}</option>
+      </select>
+    </div>
+
+    <!-- School Term -->
+    <div class="col-md-6">
+      <label for="schoolTerm" class="form-label fw-semibold">School Term</label>
+      <select class="form-select" id="schoolTerm" name="SchoolTerm" #term required>
+        <option value="" selected disabled>Select Term</option>
+        <option value="First">First</option>
+        <option value="Second">Second</option>
+        <option value="Third">Third</option>
+      </select>
+    </div>
+
+    <!-- School Year -->
+    <div class="col-md-6">
+      <label for="schoolYear" class="form-label fw-semibold">School Year</label>
+      <select class="form-select" id="schoolTerm" name="SchoolTerm" required #year> 
+        <option value="" >Select School Year</option>
+        <option value="{{itm.Name}}" *ngFor="let itm of yeardata">{{itm.Name}} Session</option>
+        
+      </select>    </div>
+
+    <!-- School Type -->
+    <div class="col-md-6">
+      <label for="schoolType" class="form-label fw-semibold">School Type</label>
+      <select class="form-select" id="schoolType" name="SchoolType" required #type>
+        <option value="" selected disabled>Select School Type</option>
+        <option value="Topaz">Topaz</option>
+        <option value="Emerald">Emerald</option>
+        <option value="Virtual">Teach Smart(Virtual)</option>
+      </select>
+    </div>
+
+    <!-- Payment Status -->
+ 
+  </div>
+
+  <!-- Submit Button -->
+  <div class="mt-4">
+    <button type="submit" class="btn btn-primary" (click)="CreateInvoice(id.value,term.value,year.value,type.value)">Create Invoice</button>
+  </div>
+</div>
+   
+            </div>
+        </div>  
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>     
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="exampleModalCenter2" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <section *ngIf="loader2">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <img src="assets/img/logo1.png" style="width:30%" alt="">        
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">      
+        <div class="container my-1">
+            <div class="row">
+                 <div class="p-4 shadow rounded bg-light">
+                <h4 class="mb-4 fw-bold">Create Bill Items</h4>
+
+                <div class="row g-3">
+                  <!-- Student Name -->
+                  <div class="col-md-4">
+                    <label for="studentName" class="form-label fw-semibold">Class Bill</label>
+                    <select class="form-select" id="schoolType" name="SchoolType" required #billclass>
+                      <option value="" selected disabled>Select Class</option>
+                      <option value="{{itm.studentcurrentclass}}"  *ngFor="let itm of class">{{itm.studentcurrentclass}}</option>
+                    </select>
+                  </div>
+                  <!-- School Type -->
+                  <div class="col-md-4">
+                    <label for="schoolType" class="form-label fw-semibold">School Type</label>
+                    <select class="form-select" id="schoolType" name="SchoolType" required #billtype>
+                      <option value="" selected disabled>Select School Type</option>
+                      <option value="Topaz">Topaz</option>
+                      <option value="Emerald">Emerald</option>
+                      <option value="Virtual">Teach Smart(Virtual)</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="schoolType" class="form-label fw-semibold">Bill Items</label>
+                    <input type="text" class="form-control" placeholder="Bill Item" #billitem>
+                  </div>
+              <div class="col-md-4">
+                    <label for="schoolType" class="form-label fw-semibold">Bill Amount</label>
+                    <input type="number" class="form-control" placeholder="Bill Amount" #billamount>
+                  </div>
+                  <!-- Payment Status -->
+                    <div class="mt-4">
+                      <button type="submit" class="btn btn-primary" (click)="CreateInvoiceBill(billclass.value,billtype.value,billitem.value,billamount.value)">Create Bill Items</button>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+              
+              </div> 
+                <!-- table -->
+             
+							  
+           </div>
+            <div class="row mt-3">
+            <div class="p-4 shadow rounded bg-light">
+            <div class="row ">                          
+                            <div class="col-md-4">
+                                <small class="text-dark">Search Bill By Class</small>
+									<div class="input-icon mb-3">
+										<span class="input-icon-addon">
+											<i class="isax isax-search-normal-14"></i>  
+										</span>
+										<input type="email" class="form-control form-control-md" placeholder="Search" #searchText2 (input)="onInputChange3(searchText2.value)" >
+									</div>
+							</div>
+              <div class="col-md-8">
+                            <div class="row ">
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-dark mt-4" (click)="GetTopInvoicesBills()"> <i class="fa fa-plus-circle"></i> All</button>
+                                </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-danger mt-4" (click)="topaz2('topaz')"><i class="fa fa-user-circle"></i> Topaz</button>
+                                </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-md btn-info mt-4"  (click)="topaz2('emerald')"> <i class="fa fa-user-circle"></i> Emerald </button>
+                                </div>
+                                 <div class="col-auto">
+                                    <button class="btn btn-md btn-primary mt-4"  (click)="topaz2('virtual')"><i class="fa fa-user-circle"></i> TeachSmart</button>
+                                </div>
+                            </div>
+
+                            
+                            </div>
+						</div>
+            <div class="row mt-4">
+                        <div class="table-responsive custom-table">
+                      <table class="table">
+                        <thead class="thead-light">
+                          <tr>
+                            <th></th>
+                            <th>Bill Items</th>
+                            <th>School Type</th>
+                            <th>Term</th>
+                            <th>Session </th>
+                            <th>Class</th>
+                            <th>Bill-Amount</th>                           
+                            <th></th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let itm of items | paginate: { itemsPerPage: pageSize, currentPage: currentPage, totalItems: totalItems } let i=index;">
+                            <td>{{i+1}}</td>
+                            <td class="text-black fw-bold">{{itm.BillName}} 
+                            </td>
+                            <td> <span class="badge bg-dark">{{itm.SchoolType}}</span></td>
+                            <td class="text-black">{{itm.Term}}</td>
+                             <td class="text-black">{{itm.Session}}</td>
+                            <td class="text-black">{{itm.Class}}</td>
+                            <td><span class="badge bg-primary">NGN {{itm.BillAmount | number:'1.0-1'}}</span></td>                           
+                            <td>
+                              <div class="d-flex align-items-center">
+                                <a href="javascript:void(0)"  (click)="DeleteBillItems(itm.Id)" class="d-inline-flex fs-14 action-icon"><i class="fa fa-trash"></i></a>
+                              </div>
+                            </td>
+                          </tr>
+                        </tbody>
+                                      
+                      </table>
+                                          <div class=" mt-4 d-flex justify-content-center align-items-center" >
+                                  <pagination-controls (pageChange)="onPageChange($event)"></pagination-controls>
+                              </div>
+                    </div>
+            </div>
+            </div>
+            </div>
+        </div>  
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>     
+      </div>
+    </div>
+  </div>
+</div>

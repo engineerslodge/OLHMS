@@ -1,0 +1,99 @@
+<div class="row">
+	<section *ngIf="loader">
+    <div class="overlay-spinner">
+        <div class="spinner"></div>
+    </div>    
+</section>
+    <app-student-nav></app-student-nav>
+    <app-studentbread></app-studentbread>
+    <div class="content">
+		<div class="container">
+
+					<div class="row">
+                    <div class="col-lg-3 theiaStickySidebar">
+					<app-student-sidebar></app-student-sidebar>
+                    </div>
+					<div class="col-lg-9 container">
+                     <div class="row">
+					  <div class="">
+						<div class="card">
+							<div class="card-header bg-primary">
+								<h6 class="fw-bold text-light mb-1">{{class}} Learning Modules <span class="badge bg-info">{{course.length}}</span> </h6> 
+							</div>
+							<div class="card-body p-2"   style="border-color: blue;">
+								<div class="col-md-12 mb-3">
+  <label class="text-dark mb-2">Filter By Academic Term</label> <br>
+
+  <div class="btn-group" role="group" aria-label="Academic Term Filter">
+
+    <button type="button" class="btn btn-primary" (click)="Filter('First')">
+      <i class="fa fa-star me-1"></i> First Term
+    </button>
+
+    <button type="button" class="btn btn-success" (click)="Filter('Second')">
+      <i class="fa fa-leaf me-1"></i> Second Term
+    </button>
+
+    <button type="button" class="btn btn-warning text-dark" (click)="Filter('Third')">
+      <i class="fa fa-sun me-1"></i> Third Term
+    </button>
+
+  </div>
+							</div>
+								 <div class="col-md-12 mb-3">
+								<input type="text" class="form-control" placeholder="Search Course title" (input)="onInputChange(search.value)" #search>
+							</div>
+							
+
+
+							   <div class="row">
+					<div class="col-xl-4 col-md-6" *ngFor="let itm of course">
+											<div class="course-item-two course-item mx-0">
+												<div class="course-img">
+													<a href="LearningView?Id={{itm.CourseID}}">
+														<img src="{{itm.imageurl}}" alt="img" class="img-fluid">  
+													</a>
+													<div class="position-absolute start-0 top-0 d-flex align-items-start w-100 z-index-2 p-3">
+														<div class="badge text-bg-danger">{{itm.courseterm}} Term</div>
+														<a href="javascript:void(0);" class="fav-icon ms-auto"><i class="isax isax-heart"></i></a>
+													</div>
+												</div>
+												<div class="course-content ">
+													<div class="d-flex justify-content-between mb-2">
+														<div class="d-flex align-items-center">
+															
+															<div class="">
+																<a href="javascript:void(0)" class="link-default text-black fs-10">
+                                                              {{itm.Entrydate|date}}
+                                                                </a>
+															</div>
+														</div>
+														<span class="badge badge-light rounded-pill bg-light d-inline-flex align-items-center fs-9 fw-medium mb-0">
+															{{itm.Class}}
+														</span>
+													</div>
+			<h6 class=" mb-2 fs-16 fw-bold"><a href="LearningView?Id={{itm.CourseID}}">{{itm.Topic}}</a></h6>
+			<p class=" mb-3 fs-10 text-info fw-bold">
+                                                             📱 {{itm.Subject}} 
+                                                    </p>
+		    <div class="d-flex align-items-center justify-content-between">
+														<h6 class="text-secondary mb-0">{{itm.Type}}</h6>
+			<a href="LearningView?Id={{itm.CourseID}}" class="btn btn-dark btn-sm d-inline-flex align-items-center">View Course<i class="isax isax-arrow-right-3 ms-1"></i></a>
+													</div>
+												</div>
+											</div>
+										</div>
+                                    </div>
+
+                            </div>
+							
+                        </div>
+                       </div>
+                    </div>
+            </div>
+        </div>
+
+		
+    
+	</div>
+
